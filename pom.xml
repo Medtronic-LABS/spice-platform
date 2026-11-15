@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aggregator for building the SPICE Java services in one go. Expects the service repositories
+     checked out next to this one (see scripts/clone-all.sh). It adds no code of its own. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.mdtlabs.coreplatform</groupId>
+	<artifactId>spice-platform</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>spice-platform</name>
+
+	<!-- The reactor orders these by dependency, so common-service is built first. -->
+	<modules>
+		<module>../spice-common-service</module>
+		<module>../spice-user-service</module>
+		<module>../spice-service</module>
+		<module>../spice-notification-service</module>
+		<module>../spice-offline-service</module>
+		<module>../spice-cfr-service</module>
+		<module>../spice-fhir-mapper</module>
+	</modules>
+
+	<profiles>
+		<!-- The FHIR server is a HAPI fork with its own parent and a long build, so it is opt-in. -->
+		<profile>
+			<id>with-fhir-server</id>
+			<modules>
+				<module>../spice-fhir-server</module>
+			</modules>
+		</profile>
+	</profiles>
+</project>

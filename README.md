@@ -20,13 +20,37 @@ more than one service repository.
 | `spice-web` | Web application |
 | `spice-mobile` | Android application |
 
+## Build everything
+
+Needs JDK 25 and Maven 3.9 or newer.
+
+```bash
+git clone https://github.com/Medtronic-LABS/spice-platform.git
+cd spice-platform
+scripts/clone-all.sh          # clones the other repositories next to this one (--ssh for SSH)
+scripts/build-all.sh          # builds and installs the Java services, common-service first
+```
+
+`build-all.sh` skips tests by default. Options: `--with-tests`, and `--with-fhir-server` to include the
+FHIR server (a HAPI fork with its own parent, so it is off by default). `spice-web` (Node) and
+`spice-mobile` (Android) are built in their own repositories.
+
+The root `pom.xml` is a plain aggregator over the sibling checkouts; the services keep their own poms.
+
+## Versions
+
+- Java 25, Maven 3.9+, Spring Boot 3.5.x for all Java services except the FHIR server (HAPI parent).
+- The services depend on `com.mdtlabs.coreplatform:common-service:0.0.2-SNAPSHOT`, which the aggregator
+  builds from source. Tagged releases of common-service are published separately (see its README).
+
 ## Planned contents
 
-- `ci-templates/`: shared GitHub Actions workflow templates
-- Aggregator build and shared dependency versions
 - One `docker-compose` file for the full stack
+- Key generation script
 - Seed data: reference data and synthetic sample data
 - Quickstart and documentation
+
+`ci-templates/` holds the shared GitHub Actions workflow templates.
 
 ## Contributing
 
