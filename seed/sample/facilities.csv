@@ -1,0 +1,4 @@
+name,type,address,latitude,longitude,postal_code,district,upazila,unions
+Riverton North Community Clinic,Community Clinic,"1 Mill Road, Riverton North",10.5001,20.5001,9001,Riverton,Riverton North,Riverton North Union 1
+Riverton Upazila Health Complex,Upazila Health Complex,"10 Market Street, Riverton South",10.5101,20.5101,9002,Riverton,Riverton South,"Riverton South Union 1;Riverton South Union 2"
+Lakeside General Hospital,General Hospital,"5 Harbour Avenue, Lakeside East",10.6001,20.6001,9003,Lakeside,Lakeside East,"Lakeside East Union 1;Lakeside East Union 2"
