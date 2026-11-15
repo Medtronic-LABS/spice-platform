@@ -256,6 +256,109 @@ services:
       retries: 18
       start_period: 60s
 
+  # ---- sync profile: docker compose --profile sync up --build
+  # The mobile app downloads and uploads its data through offline-service, which uses RabbitMQ. Email and SMS are
+  # off, so notification-service starts but sends nothing.
+  rabbitmq:
+    profiles: ["sync"]
+    image: rabbitmq:4.4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBIT_MQ_USERNAME:-spice}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_MQ_PASSWORD:-spice}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  notificationservice:
+    profiles: ["sync"]
+    build:
+      context: ../spice-notification-service
+    environment:
+      <<: *service-env
+      SERVER_REGION: ${SERVER_REGION:-local}
+      ENABLE_SMS_NOTIFICATION: "false"
+      ENABLE_SMS_NOTIFICATION_TWILIO: "false"
+      ENABLE_SMS_NOTIFICATION_SNS: "false"
+      ENABLE_SMS_NOTIFICATION_DIGIMILES: "false"
+      MAIL_SEND: "false"
+      SHEDLOCK_EMAIL_START: PT30S
+      SHEDLOCK_EMAIL_STOP: PT02M
+      SHEDLOCK_SMS_START: PT30S
+      SHEDLOCK_SMS_STOP: PT02M
+      # Unset placeholders in the service's config stop it at start-up; none of these is used while email and SMS are off.
+      AWS_ACCESS_KEY: ""
+      AWS_SECRET_KEY: ""
+      DIGIMILES_SMS_URL: ""
+      DIGIMILES_SMS_USERNAME: ""
+      DIGIMILES_SMS_PASSWORD: ""
+      DIGIMILES_SMS_SENDER: ""
+      DIGIMILES_SMS_TYPE: ""
+      DIGIMILES_SMS_DLR: ""
+      FILE_DIR_PATH: ""
+      MAIL_HOST: ""
+      MAIL_USER: ""
+      MAIL_PASSWORD: ""
+      MAIL_FROM: ""
+    depends_on: *depends-on-data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8084 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  offlineservice:
+    profiles: ["sync"]
+    build:
+      context: ../spice-offline-service
+    environment:
+      <<: *service-env
+      CQL_SERVICE: http://cqlservice:8094
+      SPICE_SERVICE: http://spiceservice:8087
+      RABBIT_MQ_HOST: rabbitmq
+      RABBIT_MQ_PORT: "5672"
+      RABBIT_MQ_USERNAME: ${RABBIT_MQ_USERNAME:-spice}
+      RABBIT_MQ_PASSWORD: ${RABBIT_MQ_PASSWORD:-spice}
+      RABBIT_MQ_EXCHANGE_NAME: SPICE_EXCHANGE
+      RABBIT_MQ_GROUP: SPICE_GROUP
+      RABBIT_CONSUMER_CHANNEL: RabbitMQConsumerService
+      RABBIT_PRODUCER_CHANNEL: RabbitMQProducerService-out-0
+      # Queue the sync work through RabbitMQ, not AWS SQS.
+      IS_RABBITMQ_SQS_ENABLED: "true"
+      IS_AWS_SQS_ENABLED: "false"
+      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser@test.com}
+      JOB_USER_PASSWORD: ${JOB_USER_PASSWORD:-}
+      SMART_ANC_ENABLED: "false"
+      SHEDLOCK_OUTBOUND_START: PT24H
+      SHEDLOCK_OUTBOUND_STOP: PT25H
+      # Unset placeholders in the service's config stop it at start-up; none of these is used without AWS (see the
+      # cloud-settings issue).
+      AWS_ENVIRONMENT: ""
+      # The AWS client is created at start-up even when SQS is off, and needs a region to do that; no AWS call is made.
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY: ""
+      AWS_SECRET_KEY: ""
+      CONSENT_FORM_BUCKET_FOLDER: ""
+      SQS_REQUEST_QUEUE_NAME: ""
+      SQS_REQUEST_QUEUE_URL: ""
+      SQS_RESPONSE_QUEUE_NAME: ""
+      SQS_RESPONSE_QUEUE_URL: ""
+    depends_on:
+      <<: *depends-on-data
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8093 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 60s
+
   # nginx in front of the services, serving the built spice-web application.
   gateway:
     build:
@@ -283,3 +386,4 @@ volumes:
   redis_data:
   cql:
   valueset:
+  rabbitmq_data:
