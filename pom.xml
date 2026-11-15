@@ -20,14 +20,4 @@
 		<module>../spice-cfr-service</module>
 		<module>../spice-fhir-mapper</module>
 	</modules>
-
-	<profiles>
-		<!-- The FHIR server is a HAPI fork with its own parent and a long build, so it is opt-in. -->
-		<profile>
-			<id>with-fhir-server</id>
-			<modules>
-				<module>../spice-fhir-server</module>
-			</modules>
-		</profile>
-	</profiles>
 </project>

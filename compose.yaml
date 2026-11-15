@@ -151,6 +151,111 @@ services:
       retries: 18
       start_period: 40s
 
+  # ---- fhir profile: docker compose --profile fhir up --build (needs scripts/build-all.sh --with-fhir-server)
+  # One-shot: the FHIR server keeps its data in its own database next to the main one.
+  fhirdb-init:
+    profiles: ["fhir"]
+    image: postgres:18-alpine
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${DATABASE_NAME:-uhis_db}
+      PGUSER: ${DATABASE_USERNAME:-spice}
+      PGPASSWORD: ${DATABASE_PASSWORD:-spice}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "-c", "psql -tAc \"SELECT 1 FROM pg_database WHERE datname='fhir_db'\" | grep -q 1 || psql -c 'CREATE DATABASE fhir_db'"]
+
+  # The FHIR server image is distroless (no shell), so fhirserver-ready below does the waiting.
+  fhirserver:
+    profiles: ["fhir"]
+    build:
+      context: ../spice-fhir-server
+    environment:
+      FHIR_SERVER_PORT: "8091"
+      FHIR_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fhir_db?serverTimezone=UTC
+      FHIR_DATASOURCE_USERNAME: ${DATABASE_USERNAME:-spice}
+      FHIR_DATASOURCE_PASSWORD: ${DATABASE_PASSWORD:-spice}
+      FHIR_SERVER_AUTH_ENABLED: "true"
+      APP_VALIDATE_TOKEN_API: http://authservice:8089/authenticate
+      HAPI_FHIR_ADVANCED_LUCENE_INDEXING: "false"
+      HAPI_FHIR_CORS_ALLOW_CREDENTIALS: "true"
+      HAPI_FHIR_CORS_ALLOWED_ORIGIN: "*"
+      HAPI_FHIR_TESTER_HOME_SERVER_ADDRESS: http://fhirserver:8091/fhir/
+      FHIR_SUBSCRIPTION_RESTHOOK_ENABLED: "true"
+      # Single partition. The server defaults to multi-district mode (a district per URL path, with seeded
+      # districts); these two settings pin every operation to partition 0 instead. They must be set before the
+      # first start: a migration reads them once to decide whether to keep the seeded districts.
+      FHIR_PARTITION_REQUEST_TENANT: "false"
+      FHIR_PARTITION_PER_DISTRICT_RES_ID: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      fhirdb-init:
+        condition: service_completed_successfully
+
+  # One-shot: exits once the FHIR server answers, so services that need it can wait on it.
+  fhirserver-ready:
+    profiles: ["fhir"]
+    image: curlimages/curl:8.23.0
+    restart: "no"
+    depends_on:
+      - fhirserver
+    entrypoint: ["sh", "-c", "until code=$$(curl -s -o /dev/null -w '%{http_code}' http://fhirserver:8091/fhir/metadata); [ \"$$code\" = 200 ] || [ \"$$code\" = 401 ]; do sleep 5; done"]
+
+  cqlservice:
+    profiles: ["fhir"]
+    build:
+      context: ../spice-service/cql-service
+    environment:
+      <<: *service-env
+      HAPI_SERVER_URL: http://fhirserver:8091/fhir/
+      CQL_PATH: /cql
+      VALUESET_PATH: /valueset
+    volumes:
+      - cql:/cql
+      - valueset:/valueset
+    depends_on:
+      <<: *depends-on-data
+      fhirserver-ready:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8094 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  fhirmapper:
+    profiles: ["fhir"]
+    build:
+      context: ../spice-fhir-mapper
+    environment:
+      <<: *service-env
+      HAPI_SERVER_URL: http://fhirserver:8091/fhir/
+      HAPI_IDENTIFIER_URL: http://mdtlabs.com/
+      CQL_SERVICE: http://cqlservice:8094
+      SPICE_SERVICE: http://spiceservice:8087
+      NOTIFICATION_SERVICE: http://notificationservice:8084
+      SMART_ANC_ENABLED: "false"
+      LAB_TEST_INTENSIFICATION_LIST: ""
+      PRESCRIPTION_PREDICTION_DAYS: "3"
+      TB_CONFIRMATION_LAB_TEST_ID: "204"
+      # The job user is seeded by the user-service migrations; the password has to match the seeded one.
+      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser@test.com}
+      JOB_USER_PASSWORD: ${JOB_USER_PASSWORD:-}
+    depends_on:
+      <<: *depends-on-data
+      fhirserver-ready:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8092 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 60s
+
   # nginx in front of the services, serving the built spice-web application.
   gateway:
     build:
@@ -176,3 +281,5 @@ services:
 volumes:
   postgres_data:
   redis_data:
+  cql:
+  valueset:
