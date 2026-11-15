@@ -5,7 +5,11 @@
 #   cp .env.example .env                              # optional, every value has a default
 #   docker compose up --build                         # then open http://localhost:8080
 #
-# Only the gateway publishes a port. Not covered yet: FHIR, sync and reports (later profiles).
+# Only the gateway publishes a port.
+#
+# Profiles (add with --profile NAME): fhir (FHIR server, mapper, CQL: facilities and users) and sync (RabbitMQ,
+# offline-service, notification-service: the mobile app); sync needs fhir. There is no reporting profile: reporting
+# depends on the ETL, which is not part of this set yet.
 name: spice
 
 x-service-env: &service-env

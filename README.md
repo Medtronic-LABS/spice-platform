@@ -37,6 +37,24 @@ FHIR server (a HAPI fork with its own parent, so it is off by default; the `fhir
 
 The root `pom.xml` is a plain aggregator over the sibling checkouts; the services keep their own poms.
 
+## Run the stack
+
+Needs Docker with Compose. Build the services first (the service Dockerfiles copy the built jars):
+
+```bash
+scripts/clone-all.sh
+scripts/build-all.sh --with-fhir-server      # leave the flag out if you only need the core profile
+cp .env.example .env                         # optional; set PASSWORD_HASH_KEY and JOB_USER_PASSWORD (see the file)
+docker compose up --build                                  # core: web app, auth, user, admin and spice services
+docker compose --profile fhir up --build                   # adds the FHIR server, mapper and CQL service
+docker compose --profile fhir --profile sync up --build    # adds RabbitMQ, offline and notification services (mobile app)
+```
+
+The web app is then at http://localhost:8080. The `sync` profile needs `fhir`. There is no reporting profile:
+reporting depends on the ETL, which is not part of this set yet.
+
+Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
+
 ## Versions
 
 - Java 25, Maven 3.9+, Spring Boot 3.5.x for all Java services except the FHIR server (HAPI parent).
