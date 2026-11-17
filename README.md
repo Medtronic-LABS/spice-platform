@@ -57,7 +57,23 @@ Sample data (locations, facilities and users) is in [seed/sample](seed/sample/RE
 
 ## Versions
 
-- Java 25, Maven 3.9+, Spring Boot 3.5.x for all Java services except the FHIR server (HAPI parent).
+| Component | Version | Set in |
+|---|---|---|
+| Java services (common, user, spice, notification, offline, cfr, fhir-mapper) | Java 25, Spring Boot 3.5.16, Maven 3.9+ | each repo's `pom.xml` parent |
+| `spice-fhir-server` | Java 25, HAPI FHIR 8.10.0 (its own parent) | its `pom.xml` |
+| `spice-mobile` | JDK 21 to build | `.github/workflows/ci.yml` |
+| `spice-web` | Node 22 in CI | `.github/workflows/ci.yml` |
+
+Policy:
+
+- **One Spring Boot version.** All Java services stay on the same Spring Boot release. A bump goes to every
+  service, common-service first, and `scripts/build-all.sh` must pass before the last one merges.
+- **No shared BOM for now.** The common Spring Boot parent already pins the shared dependencies. Add a BOM
+  only if services start to drift on a dependency the parent does not manage.
+- **The FHIR server follows HAPI.** It is upgraded on its own schedule, by HAPI release, not with Spring Boot.
+- **Java: LTS releases only.** A bump changes the `pom.xml` files, every CI workflow and this table in the same pull request.
+- **Patch updates** (Spring Boot 3.5.x, HAPI patch releases) go in as needed. **Minor and major updates** get an issue first.
+- **CI is the reference.** If this table and a workflow disagree, fix the table.
 - The services depend on `com.mdtlabs.coreplatform:common-service:0.0.2-SNAPSHOT`, which the aggregator
   builds from source. Tagged releases of common-service are published separately (see its README).
 
