@@ -56,15 +56,22 @@ reporting depends on the ETL, which is not part of this set yet.
 
 Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
 
-### Reference seed (opt-in)
+### Seed sets (opt-in)
 
-A new database starts with the two system roles and the open URIs only. To get the roles, API permissions, menus, workflows, form
-metadata and medical lookups, load the reference seed into the running stack; the Bangladesh programme data (its country, roles,
-designations, menus, consent terms) is a separate set that needs the reference one first:
+A new database starts with the two system roles and the open URIs only. Load the reference set for the roles, API permissions, default
+menus, workflows, form metadata and medical lookups that are not tied to a programme. Role names are hard-coded in the services, so
+each programme's roles, menus and permissions are a separate set, loaded after `reference` in any order:
+
+| Set | Holds |
+|---|---|
+| `reference` | generic roles (admin tiers, nurse, CHW, reporting), their permissions, default menus, workflows, forms, lookups |
+| `bangladesh` | the country, its programme roles, designations, country menus, consent terms, facility types |
+| `africa` | the cadres of the original SPICE Africa platform (HRIO, Health Coach, Provider and others) |
+| `sierra-leone` | Sierra Leone role names, their permissions and one menu (the migrations hold no role rows for them) |
 
 ```bash
 scripts/seed.sh load reference
-scripts/seed.sh load bangladesh      # only for a Bangladesh deployment
+scripts/seed.sh load bangladesh      # for a Bangladesh deployment; add africa or sierra-leone the same way
 ```
 
 Each file is one transaction of plain INSERTs, so load a set once; a repeat fails and changes nothing. Sign out and in again afterwards.
