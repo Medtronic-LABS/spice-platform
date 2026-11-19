@@ -56,6 +56,21 @@ reporting depends on the ETL, which is not part of this set yet.
 
 Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
 
+### Reference seed (opt-in)
+
+A new database starts with the two system roles and the open URIs only. To get the roles, API permissions, menus, workflows, form
+metadata and medical lookups, load the reference seed into the running stack; the Bangladesh programme data (its country, roles,
+designations, menus, consent terms) is a separate set that needs the reference one first:
+
+```bash
+scripts/seed.sh load reference
+scripts/seed.sh load bangladesh      # only for a Bangladesh deployment
+```
+
+Each file is one transaction of plain INSERTs, so load a set once; a repeat fails and changes nothing. Sign out and in again afterwards.
+`seed/*.sql` are generated from the user-service migrations by `scripts/seed.sh generate` (needs Docker); run it again when a migration
+that adds reference data arrives from UHIS.
+
 ## Versions
 
 | Component | Version | Set in |

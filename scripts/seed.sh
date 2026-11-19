@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# Opt-in reference seed: the rows a new install needs beyond what the backend starts on (roles, API permissions, menus,
+# workflows, form metadata, medical lookups), kept apart from the Bangladesh programme data.
+#
+#   scripts/seed.sh load [reference|bangladesh|all]   apply seed/<set>.sql to the running stack's database (default: all)
+#   scripts/seed.sh generate                          rebuild seed/*.sql from the user-service migrations
+#
+# Nothing here runs on start-up or from a migration: a stack with no seed still boots and logs in. Load a set once, on a
+# database that has not had it yet (the files are plain INSERTs in one transaction, so a repeat fails and changes nothing).
+# `bangladesh` needs `reference` first. `generate` needs the sibling spice-user-service checkout and Docker (a throwaway
+# Postgres and the Flyway image); it is only for maintainers, after a migration arrives from UHIS.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+seed="${root}/seed"
+migrations="${root}/../spice-user-service/user-service/src/main/resources/db/migration"
+
+# Roles of the Bangladesh programme. Everything else in the role table is generic.
+bd_roles="'SHASTIYA_KORMI','AREA_MANAGER','DIVISIONAL_MANAGER','PO','FO','CHCP','HE','HO','TECHNICAL_TELECOUNSELOR','NON_TECHNICAL_TELECOUNSELOR','MIGRATION_IMPERSONATOR'"
+# Tables whose rows belong to a country, so they go to the Bangladesh set. Roles, permissions and menus are split by row.
+bd_tables="country country_role country_classification country_customization designation health_facility_type user_terms_and_conditions organization"
+
+mode="${1:-}"
+
+if [[ "${mode}" == "load" ]]; then
+  which="${2:-all}"
+  case "${which}" in reference) sets=(reference) ;; bangladesh) sets=(bangladesh) ;; all) sets=(reference bangladesh) ;;
+    *) echo "usage: $0 load [reference|bangladesh|all]" >&2; exit 2 ;; esac
+  [[ -f "${root}/.env" ]] && set -a && . "${root}/.env" && set +a
+  for s in "${sets[@]}"; do
+    echo "loading ${s}"
+    docker compose -f "${root}/compose.yaml" exec -T postgres \
+        psql -U "${DATABASE_USERNAME:-spice}" -d "${DATABASE_NAME:-uhis_db}" -v ON_ERROR_STOP=1 -q -1 <"${seed}/${s}.sql" >/dev/null
+  done
+  echo "done. Sign out and in again so the new roles and menus are picked up."
+  exit 0
+fi
+
+[[ "${mode}" == "generate" ]] || { echo "usage: $0 load [set] | generate" >&2; exit 2; }
+[[ -d "${migrations}" ]] || { echo "spice-user-service is not next to spice-platform (scripts/clone-all.sh)." >&2; exit 1; }
+
+pg="seed-pg-$$"
+cleanup() { docker rm -f "${pg}" "${pg}-fw" >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+psql_() { docker exec -i "${pg}" psql -U postgres -v ON_ERROR_STOP=1 -q -At "$@"; }
+# Data-only dump, without Flyway's table, psql-only lines, and the search_path reset (it would leak into the session).
+dump() {
+  local db="$1"; shift
+  docker exec "${pg}" pg_dump -U postgres -d "${db}" --data-only --no-owner --no-privileges --column-inserts --rows-per-insert=200 \
+    --exclude-table=flyway_schema_history "$@" \
+    | grep -v -E '^\\(un)?restrict ' | grep -v -E "^SELECT pg_catalog.set_config\('search_path'" \
+    | grep -v -E '^-- Dumped (from|by)' | grep -v -E '^SET transaction_timeout'
+}
+
+docker run -d --name "${pg}" -e POSTGRES_PASSWORD=pw "${PG_IMAGE:-postgres:18-alpine}" >/dev/null
+until docker exec "${pg}" pg_isready -U postgres >/dev/null 2>&1; do sleep 1; done
+sleep 2
+psql_ -c "CREATE DATABASE migrated" >/dev/null
+docker create --name "${pg}-fw" --network "container:${pg}" flyway/flyway:11 \
+  -url=jdbc:postgresql://localhost:5432/migrated -user=postgres -password=pw -outOfOrder=true -validateOnMigrate=false migrate >/dev/null
+docker cp "${migrations}/." "${pg}-fw:/flyway/sql/"
+docker start -a "${pg}-fw" 2>&1 | grep -E "Successfully applied|ERROR" || true
+
+# What every install gets anyway (baseline): the two system roles and the open URIs. The first-run installer makes the accounts.
+# Replica mode lets the clean-up delete in any order; the load into a real database checks the foreign keys.
+psql_ -d migrated <<'SQL'
+SET session_replication_role = replica;
+DELETE FROM user_role; DELETE FROM user_organization; DELETE FROM "user";
+DELETE FROM role WHERE name IN ('SUPER_USER', 'JOB_USER');
+DELETE FROM api_role_permission WHERE type = 'OPEN_URI';
+-- Permission rows are matched by (method, api, service_name), never by id: the baseline already used ids 1 to 34.
+ALTER TABLE api_role_permission DROP COLUMN id;
+SQL
+psql_ -c "CREATE DATABASE ref TEMPLATE migrated" -c "CREATE DATABASE bd TEMPLATE migrated" >/dev/null
+
+# Reference: everything country-independent, with the Bangladesh roles taken out of roles, permissions and menus.
+{
+  echo "-- SPICE reference seed: roles, API permissions, menus, workflows, form metadata and medical lookups, with nothing"
+  echo "-- tied to a country or to the Bangladesh programme. Opt-in: scripts/seed.sh load reference. Generated by"
+  echo "-- scripts/seed.sh generate from the user-service migrations, do not edit by hand."
+  psql_ -d ref <<SQL
+SET session_replication_role = replica;
+$(for t in ${bd_tables}; do echo "DELETE FROM ${t};"; done)
+DELETE FROM role WHERE name IN (${bd_roles});
+DELETE FROM menu WHERE country_id IS NOT NULL OR role_name IN (${bd_roles});
+UPDATE api_role_permission SET roles = ARRAY(SELECT r FROM unnest(roles) r WHERE r NOT IN (${bd_roles}));
+DELETE FROM api_role_permission WHERE cardinality(roles) = 0;
+SQL
+  dump ref
+} >"${seed}/reference.sql"
+
+# Bangladesh: the country tables, its roles, the menus tied to the country, and the permission rows its roles add.
+{
+  echo "-- SPICE Bangladesh programme seed: the country, its roles and designations, menus, consent terms and facility types."
+  echo "-- Needs the reference seed first. Opt-in: scripts/seed.sh load bangladesh. Generated by scripts/seed.sh generate."
+  psql_ -d bd <<SQL
+SET session_replication_role = replica;
+DELETE FROM role WHERE name NOT IN (${bd_roles});
+DELETE FROM menu WHERE country_id IS NULL;
+SQL
+  dump bd $(for t in ${bd_tables} role menu; do echo "--table=${t}"; done)
+  echo "-- Permissions: rows that only Bangladesh roles use, and the Bangladesh roles added to rows the reference set holds."
+  psql_ -d bd -c "
+    SELECT format('INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES (%L, %L, %L, %L, %L, 1, 1);',
+                  method, api, roles::text, type, service_name)
+    FROM api_role_permission WHERE roles <@ ARRAY[${bd_roles}]::varchar[] AND type <> 'OPEN_URI' ORDER BY method, api, service_name"
+  psql_ -d bd -c "
+    SELECT format('UPDATE public.api_role_permission SET roles = roles || %L::varchar[] WHERE method = %L AND api = %L AND service_name IS NOT DISTINCT FROM %L;',
+                  ARRAY(SELECT r FROM unnest(roles) r WHERE r IN (${bd_roles}))::text, method, api, service_name)
+    FROM api_role_permission WHERE roles && ARRAY[${bd_roles}]::varchar[] AND NOT roles <@ ARRAY[${bd_roles}]::varchar[] AND type <> 'OPEN_URI' ORDER BY method, api, service_name"
+} >"${seed}/bangladesh.sql"
+
+wc -l "${seed}/reference.sql" "${seed}/bangladesh.sql"
