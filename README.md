@@ -44,7 +44,7 @@ Needs Docker with Compose. Build the services first (the service Dockerfiles cop
 ```bash
 scripts/clone-all.sh
 scripts/build-all.sh --with-fhir-server      # leave the flag out if you only need the core profile
-scripts/init-env.sh                          # creates .env: asks for the super user's name and password, generates the keys
+scripts/init-env.sh                          # creates .env: asks for the super user's name and password, generates the keys (including the auth key pair in keys/auth)
 docker compose up --build                                  # core: web app, auth, user, admin and spice services
 docker compose --profile fhir up --build                   # adds the FHIR server, mapper and CQL service
 docker compose --profile fhir --profile sync up --build    # adds RabbitMQ, offline and notification services (mobile app)

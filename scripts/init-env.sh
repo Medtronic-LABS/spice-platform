@@ -57,6 +57,8 @@ set_var SUPER_USER_EMAIL "${email}"
 set_var JOB_USER_PASSWORD "${job_credential}"
 set_var PASSWORD_HASH_KEY "${key}"
 
+"${root}/scripts/generate-keys.sh"
+
 umask 077
 cp "${tmp}" "${env_file}"
 echo "Created ${env_file#"${PWD}/"}. Super user: ${username}, with the password you entered."

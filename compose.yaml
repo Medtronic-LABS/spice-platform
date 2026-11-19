@@ -2,7 +2,7 @@
 # Boots to an empty database; the user-service Flyway migrations create the schema on first start.
 #
 #   scripts/clone-all.sh && scripts/build-all.sh     # the service Dockerfiles copy target/*.jar
-#   cp .env.example .env                              # optional, every value has a default
+#   scripts/init-env.sh                               # creates .env and the auth key pair (keys/auth)
 #   docker compose up --build                         # then open http://localhost:8080
 #
 # Only the gateway publishes a port.
@@ -65,6 +65,10 @@ services:
       context: ../spice-user-service/auth-service
     environment:
       <<: *service-env
+      PRIVATE_KEY_PATH: /run/secrets/auth-key/private_key.der
+      PUBLIC_KEY_PATH: /run/secrets/auth-key/public_key.der
+    volumes:
+      - ./keys/auth:/run/secrets/auth-key:ro
     depends_on: *depends-on-data
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8089 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3"]
