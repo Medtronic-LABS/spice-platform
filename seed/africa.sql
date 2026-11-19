@@ -27,18 +27,18 @@ SET row_security = off;
 --
 
 INSERT INTO public.role (id, name, level, display_name, suite_access_name, group_name, created_by, updated_by, created_at, updated_at, is_active, is_deleted, app_types) VALUES
-	(7, 'COMMUNITY_HEALTH_PROMOTER', 40, 'Community Health Promoter', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(12, 'COMMUNITY_HEALTH_ASSISTANT', 40, 'Community Health Assistant', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(20, 'HEALTH_COACH', 40, 'Health Coach', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(21, 'HEALTH_SCREENER', 40, 'Health Screener', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(22, 'COUNSELOR', 40, 'Counselor', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(23, 'PROVIDER', 40, 'Provider', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(24, 'HRIO', 40, 'HRIO', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(25, 'LAB_TECHNICIAN', 40, 'Lab Technician', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(27, 'NUTRITIONIST', 40, 'Nutritionist', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(28, 'PHARMACIST', 40, 'Pharmacist', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(29, 'PHYSICIAN_PRESCRIBER', 40, 'Physician Prescriber', 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}'),
-	(30, 'RED_RISK_USER', 40, NULL, 'mob', 'SPICE', 1, 1, '2026-11-19 17:36:49.174599+00', '2026-11-19 17:36:50.8955+00', false, true, '{COMMUNITY}');
+	(7, 'COMMUNITY_HEALTH_PROMOTER', 40, 'Community Health Promoter', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(12, 'COMMUNITY_HEALTH_ASSISTANT', 40, 'Community Health Assistant', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(20, 'HEALTH_COACH', 40, 'Health Coach', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(21, 'HEALTH_SCREENER', 40, 'Health Screener', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(22, 'COUNSELOR', 40, 'Counselor', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(23, 'PROVIDER', 40, 'Provider', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(24, 'HRIO', 40, 'HRIO', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(25, 'LAB_TECHNICIAN', 40, 'Lab Technician', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(27, 'NUTRITIONIST', 40, 'Nutritionist', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(28, 'PHARMACIST', 40, 'Pharmacist', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(29, 'PHYSICIAN_PRESCRIBER', 40, 'Physician Prescriber', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}'),
+	(30, 'RED_RISK_USER', 40, NULL, 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}');
 
 
 --
