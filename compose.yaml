@@ -79,6 +79,12 @@ services:
     environment:
       <<: *service-env
       APP_VERSION: ${APP_VERSION:-0.0.0}
+      # A new database has no accounts: user-service creates these two on first start (scripts/init-env.sh fills them in).
+      SUPER_USER_NAME: ${SUPER_USER_NAME:-}
+      SUPER_USER_PASSWORD: ${SUPER_USER_PASSWORD:-}
+      SUPER_USER_EMAIL: ${SUPER_USER_EMAIL:-}
+      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser}
+      JOB_USER_PASSWORD: ${JOB_USER_PASSWORD:-}
       FHIR_SERVICE: http://fhirmapper:8092
       NOTIFICATION_SERVICE: http://notificationservice:8084
       OFFLINE_SERVICE: http://offlineservice:8093
@@ -136,7 +142,7 @@ services:
       IN_APP_ANALYTICS_BUCKET_FOLDER: ""
       SERVER_REGION: ${SERVER_REGION:-local}
       # Must equal the username that the user-service migrations seed for the job user.
-      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser@test.com}
+      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser}
       SMART_ANC_ENABLED: "false"
       VERSION_CODE: "1"
       VERSION_CHECK_EXEMPT_USERS: ""
@@ -247,7 +253,7 @@ services:
       PRESCRIPTION_PREDICTION_DAYS: "3"
       TB_CONFIRMATION_LAB_TEST_ID: "204"
       # The job user is seeded by the user-service migrations; the password has to match the seeded one.
-      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser@test.com}
+      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser}
       JOB_USER_PASSWORD: ${JOB_USER_PASSWORD:-}
     depends_on:
       <<: *depends-on-data
@@ -335,7 +341,7 @@ services:
       # Queue the sync work through RabbitMQ, not AWS SQS.
       IS_RABBITMQ_SQS_ENABLED: "true"
       IS_AWS_SQS_ENABLED: "false"
-      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser@test.com}
+      JOB_USER_NAME: ${JOB_USER_NAME:-jobuser}
       JOB_USER_PASSWORD: ${JOB_USER_PASSWORD:-}
       SMART_ANC_ENABLED: "false"
       SHEDLOCK_OUTBOUND_START: PT24H

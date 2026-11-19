@@ -23,9 +23,9 @@ exist, so it can be run again.
 
 ```bash
 pip install requests
-export SPICE_USERNAME=<an administrator>      # that may create facilities and users
+export SPICE_USERNAME=<an administrator>      # that may create facilities and users: the super user you gave scripts/init-env.sh
 export SPICE_PASSWORD=<its password>
-export SPICE_SALT=<the web build's password hash key>   # REACT_APP_PASSWORD_HASH_KEY
+export SPICE_SALT=<the web build's password hash key>   # PASSWORD_HASH_KEY in .env
 python3 load_sample_data.py                   # SPICE_URL defaults to http://localhost:8080
 ```
 

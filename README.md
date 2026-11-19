@@ -44,13 +44,14 @@ Needs Docker with Compose. Build the services first (the service Dockerfiles cop
 ```bash
 scripts/clone-all.sh
 scripts/build-all.sh --with-fhir-server      # leave the flag out if you only need the core profile
-cp .env.example .env                         # optional; set PASSWORD_HASH_KEY and JOB_USER_PASSWORD (see the file)
+scripts/init-env.sh                          # creates .env: asks for the super user's name and password, generates the keys
 docker compose up --build                                  # core: web app, auth, user, admin and spice services
 docker compose --profile fhir up --build                   # adds the FHIR server, mapper and CQL service
 docker compose --profile fhir --profile sync up --build    # adds RabbitMQ, offline and notification services (mobile app)
 ```
 
-The web app is then at http://localhost:8080. The `sync` profile needs `fhir`. There is no reporting profile:
+The web app is then at http://localhost:8080; log in as the super user you gave `init-env.sh`. A new database has no accounts,
+menus or countries until you create or load them (see [seed/sample](seed/sample/README.md)). The `sync` profile needs `fhir`. There is no reporting profile:
 reporting depends on the ETL, which is not part of this set yet.
 
 Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
