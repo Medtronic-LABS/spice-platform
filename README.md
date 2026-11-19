@@ -9,16 +9,16 @@ more than one service repository.
 
 | Repository | What it is |
 |---|---|
-| `spice-common-service` | Shared Java library used by the backend services |
-| `spice-user-service` | User and authentication services |
-| `spice-service` | Core, admin and CQL services |
-| `spice-notification-service` | Notifications |
-| `spice-offline-service` | Offline sync |
-| `spice-cfr-service` | Reporting service |
-| `spice-fhir-mapper` | Maps SPICE data to FHIR |
-| `spice-fhir-server` | FHIR server (HAPI-based) |
-| `spice-web` | Web application |
-| `spice-mobile` | Android application |
+| [`spice-common-service`](https://github.com/Medtronic-LABS/spice-common-service) | Shared Java library used by the backend services |
+| [`spice-user-service`](https://github.com/Medtronic-LABS/spice-user-service) | User and authentication services |
+| [`spice-service`](https://github.com/Medtronic-LABS/spice-service) | Core, admin and CQL services |
+| [`spice-notification-service`](https://github.com/Medtronic-LABS/spice-notification-service) | Notifications |
+| [`spice-offline-service`](https://github.com/Medtronic-LABS/spice-offline-service) | Offline sync |
+| [`spice-cfr-service`](https://github.com/Medtronic-LABS/spice-cfr-service) | Reporting service |
+| [`spice-fhir-mapper`](https://github.com/Medtronic-LABS/spice-fhir-mapper) | Maps SPICE data to FHIR |
+| [`spice-fhir-server`](https://github.com/Medtronic-LABS/spice-fhir-server) | FHIR server (HAPI-based) |
+| [`spice-web`](https://github.com/Medtronic-LABS/spice-web) | Web application |
+| [`spice-mobile`](https://github.com/Medtronic-LABS/spice-mobile) | Android application |
 
 ## Build everything
 
