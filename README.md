@@ -56,6 +56,28 @@ reporting depends on the ETL, which is not part of this set yet.
 
 Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
 
+### Seed sets (opt-in)
+
+A new database starts with the two system roles and the open URIs only. Load the reference set for the roles, API permissions, default
+menus, workflows, form metadata and medical lookups that are not tied to a programme. Role names are hard-coded in the services, so
+each programme's roles, menus and permissions are a separate set, loaded after `reference` in any order:
+
+| Set | Holds |
+|---|---|
+| `reference` | generic roles (admin tiers, nurse, CHW, reporting), their permissions, default menus, workflows, forms, lookups |
+| `bangladesh` | the country, its programme roles, designations, country menus, consent terms, facility types |
+| `africa` | the cadres of the original SPICE Africa platform (HRIO, Health Coach, Provider and others) |
+| `sierra-leone` | Sierra Leone role names, their permissions and one menu (the migrations hold no role rows for them) |
+
+```bash
+scripts/seed.sh load reference
+scripts/seed.sh load bangladesh      # for a Bangladesh deployment; add africa or sierra-leone the same way
+```
+
+Each file is one transaction of plain INSERTs, so load a set once; a repeat fails and changes nothing. Sign out and in again afterwards.
+`seed/*.sql` are generated from the user-service migrations by `scripts/seed.sh generate` (needs Docker); run it again when a migration
+that adds reference data arrives from UHIS.
+
 ## Versions
 
 | Component | Version | Set in |
