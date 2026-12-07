@@ -47,8 +47,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-          cache: maven
-          cache-dependency-path: "**/pom.xml"
+          # No Maven cache: the images and the build fill the runner disk, and saving the cache then fails.
 
       - name: Build the services
         working-directory: spice-platform
