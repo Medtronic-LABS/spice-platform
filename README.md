@@ -112,3 +112,7 @@ Policy:
 ## Contributing
 
 Changes go through pull requests. Each pull request refers to an issue.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
