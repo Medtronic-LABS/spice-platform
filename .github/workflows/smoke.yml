@@ -1,0 +1,99 @@
+name: Smoke test
+
+# Fresh clone to a running stack with seed and sample data, then scripts/smoke_test.py (platform issue 23).
+# Manual and nightly only for now: it builds every service from source, which takes a while, and it needs a token
+# to check out the other repositories while they are private. Add a pull_request trigger once the run time is known.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSE_PROJECT_NAME: smoke
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The compose build contexts are siblings of spice-platform (../spice-*), so check everything out side by side.
+      - uses: actions/checkout@v7
+        with:
+          path: spice-platform
+      # The web gateway needs spice-web. The sample loader creates facilities through fhir-mapper, so the fhir profile
+      # (and spice-fhir-server) is part of the stack. The mobile app is not needed.
+      - name: Check out the other repositories
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SPICE_REPOS_TOKEN }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "Secret SPICE_REPOS_TOKEN (read access to the Medtronic-LABS spice-* repositories) is not set." >&2; exit 1; }
+          for repo in spice-common-service spice-user-service spice-service spice-notification-service \
+                      spice-offline-service spice-cfr-service spice-fhir-mapper spice-fhir-server spice-web; do
+            git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/Medtronic-LABS/${repo}.git" "$repo"
+            git -C "$repo" remote set-url origin "https://github.com/Medtronic-LABS/${repo}.git"
+          done
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: "**/pom.xml"
+
+      - name: Build the services
+        working-directory: spice-platform
+        run: scripts/build-all.sh --with-fhir-server
+
+      - name: Create .env and keys
+        working-directory: spice-platform
+        run: |
+          password="$(openssl rand -hex 16)"
+          echo "::add-mask::${password}"
+          echo "SPICE_PASSWORD=${password}" >> "$GITHUB_ENV"
+          ADMIN_USERNAME=admin ADMIN_PASSWORD="${password}" scripts/init-env.sh
+          echo "SPICE_USERNAME=admin" >> "$GITHUB_ENV"
+          echo "SPICE_SALT=$(sed -n 's/^PASSWORD_HASH_KEY=//p' .env)" >> "$GITHUB_ENV"
+
+      - name: Start the stack
+        working-directory: spice-platform
+        run: docker compose --profile fhir --profile sync up --build -d --wait --wait-timeout 900
+
+      - name: Load seed sets
+        working-directory: spice-platform
+        run: scripts/seed.sh load reference africa bangladesh
+
+      # Roles loaded after the first login are not seen until the role cache is cleared.
+      - name: Clear the Redis role cache
+        working-directory: spice-platform
+        run: |
+          docker compose exec -T redis redis-cli eval \
+            "for _,k in ipairs(redis.call('keys','*')) do if not string.find(k,'spice:login',1,true) then redis.call('del',k) end end return 1" 0
+
+      - name: Load sample data
+        working-directory: spice-platform
+        run: |
+          pip install --quiet requests
+          python3 scripts/smoke_test.py upload
+          python3 seed/sample/load_sample_data.py
+
+      - name: Smoke test
+        working-directory: spice-platform
+        run: python3 scripts/smoke_test.py check
+
+      - name: Service logs
+        if: failure()
+        working-directory: spice-platform
+        run: docker compose --profile fhir --profile sync logs --no-color --tail 200
+
+      - name: Stop the stack
+        if: always()
+        working-directory: spice-platform
+        run: docker compose --profile fhir --profile sync down -v

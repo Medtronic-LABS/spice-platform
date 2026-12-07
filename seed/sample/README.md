@@ -46,3 +46,12 @@ sample users a password directly (`DEMO_PASSWORD`, default `Spice@2026demo`).
 The roles decide the app: a web login with a CHCP or NURSE user is refused, and the other way round for HO.
 
 These are sample accounts with a published password. Do not use them, or this password, on a real installation.
+
+## 3. Smoke test
+
+`scripts/smoke_test.py check` logs in as the sample users and calls the main APIs (static data, facility and user lists,
+and the sync health and failed sync APIs), and exits 1 if any check fails. Run it after the steps above with the same
+`SPICE_*` variables. `scripts/smoke_test.py upload` uploads `locations.xlsx`, which the sample loader needs first.
+
+The `Smoke test` GitHub workflow does all of this on a fresh checkout (manual and nightly). It needs a repository secret
+`SPICE_REPOS_TOKEN` with read access to the other `spice-*` repositories while they are private.
