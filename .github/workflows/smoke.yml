@@ -5,6 +5,8 @@ name: Smoke test
 # to check out the other repositories while they are private. Add a pull_request trigger once the run time is known.
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/smoke-test-ci] # TEMPORARY: first run before the workflow is on main, remove
   schedule:
     - cron: "0 2 * * *"
 
