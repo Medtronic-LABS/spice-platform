@@ -111,6 +111,8 @@ Policy:
 
 ## Contributing
 
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; commits are signed off under the DCO.
+
 Changes go through pull requests. Each pull request refers to an issue.
 
 ## License
