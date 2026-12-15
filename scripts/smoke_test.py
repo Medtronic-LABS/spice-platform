@@ -69,8 +69,9 @@ def check(name, ok, detail=""):
 
 
 def expect(name, response, status=200, success_flag=True):
-    ok = response.status_code == status
-    if ok and success_flag and status == 200:
+    statuses = status if isinstance(status, tuple) else (status,)
+    ok = response.status_code in statuses
+    if ok and success_flag and statuses == (200,):
         try:
             body = response.json()
             ok = not (isinstance(body, dict) and body.get("status") is False)
@@ -108,11 +109,15 @@ def run_checks():
         expect("static-data user-data (mobile)", nurse.call("POST", "/spice-service/static-data/user-data", json={}))
         expect("static-data form-data (mobile)",
                nurse.call("POST", "/spice-service/static-data/form-data", json={"workflowIds": [1]}))
-        expect("static-data menu (mobile)", nurse.call("POST", "/spice-service/static-data/menu", json={}))
     if ho:
-        expect("facility list (HO)", ho.call("POST", "/admin-service/healthfacility/list-full", json={
+        # The side menu is a web-only call; the permission row does not include the mobile roles.
+        expect("static-data menu (HO, web)", ho.call("POST", "/spice-service/static-data/menu", json={}))
+    if admin:
+        # list-full is not called by the web or mobile clients; the permission row is SUPER_ADMIN and SHASTIYA_KORMI.
+        expect("facility list (admin)", admin.call("POST", "/admin-service/healthfacility/list-full", json={
             "limit": 5, "skip": None, "countryId": 1, "tenantIds": [], "healthFacilityTypes": [], "districtIds": [],
             "chiefdomIds": [], "userBased": False, "searchTerm": "", "includesDisabled": True}))
+    if ho:
         expect("user list (HO)", ho.call("POST", "/user-service/user/admin-users", json={
             "countryId": 1, "tenantIds": [], "includesDisabled": True, "roleNames": [], "skip": 0, "limit": 5,
             "searchTerm": "", "userBased": False, "tenantBased": False}))
@@ -127,10 +132,11 @@ def run_checks():
         if r.status_code == 200:
             check("sync health names the requested user", r.json().get("userId") == uid)
         expect("sync health of an unknown user (admin)", admin.call("GET", f"{sync}/health/users/999999"), 404)
+        # The permission filter denies with 401 before the controller's own 403.
         if ho:
-            expect("sync health is admin-only (HO)", ho.call("GET", f"{sync}/health/users/{uid}"), 403)
+            expect("sync health is admin-only (HO)", ho.call("GET", f"{sync}/health/users/{uid}"), (401, 403))
         if nurse:
-            expect("sync health is admin-only (mobile)", nurse.call("GET", f"{sync}/health/users/{uid}"), 403)
+            expect("sync health is admin-only (mobile)", nurse.call("GET", f"{sync}/health/users/{uid}"), (401, 403))
 
     print(f"\n{len(failures)} check(s) failed" if failures else "\nall checks passed")
     return 1 if failures else 0
