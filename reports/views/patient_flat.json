@@ -1,0 +1,48 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "patient_flat",
+  "resource": "Patient",
+  "status": "active",
+  "select": [
+    {
+      "column": [
+        {
+          "name": "id",
+          "path": "getResourceKey()"
+        },
+        {
+          "name": "last_updated",
+          "path": "meta.lastUpdated"
+        },
+        {
+          "name": "identifier",
+          "path": "identifier.where(system.endsWith('patient-id')).value.first()"
+        },
+        {
+          "name": "name",
+          "path": "name.text.first()"
+        },
+        {
+          "name": "gender",
+          "path": "gender"
+        },
+        {
+          "name": "birth_date",
+          "path": "birthDate"
+        },
+        {
+          "name": "phone",
+          "path": "telecom.where(system='phone').value.first()"
+        },
+        {
+          "name": "active",
+          "path": "active"
+        },
+        {
+          "name": "practitioner_ref",
+          "path": "generalPractitioner.reference.first()"
+        }
+      ]
+    }
+  ]
+}

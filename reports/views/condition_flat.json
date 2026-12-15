@@ -1,0 +1,44 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "condition_flat",
+  "resource": "Condition",
+  "status": "active",
+  "select": [
+    {
+      "column": [
+        {
+          "name": "id",
+          "path": "getResourceKey()"
+        },
+        {
+          "name": "last_updated",
+          "path": "meta.lastUpdated"
+        },
+        {
+          "name": "diagnosis",
+          "path": "identifier.first().value"
+        },
+        {
+          "name": "clinical_status",
+          "path": "clinicalStatus.text"
+        },
+        {
+          "name": "verification_status",
+          "path": "verificationStatus.text"
+        },
+        {
+          "name": "code_text",
+          "path": "code.text"
+        },
+        {
+          "name": "subject_ref",
+          "path": "subject.reference"
+        },
+        {
+          "name": "asserter_ref",
+          "path": "asserter.reference"
+        }
+      ]
+    }
+  ]
+}

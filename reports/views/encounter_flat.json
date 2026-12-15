@@ -1,0 +1,56 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "encounter_flat",
+  "resource": "Encounter",
+  "status": "active",
+  "select": [
+    {
+      "column": [
+        {
+          "name": "id",
+          "path": "getResourceKey()"
+        },
+        {
+          "name": "last_updated",
+          "path": "meta.lastUpdated"
+        },
+        {
+          "name": "encounter_type",
+          "path": "identifier.where(system.endsWith('encounter-type')).value.first()"
+        },
+        {
+          "name": "status",
+          "path": "status"
+        },
+        {
+          "name": "subject_ref",
+          "path": "subject.reference"
+        },
+        {
+          "name": "period_start",
+          "path": "period.start"
+        },
+        {
+          "name": "period_end",
+          "path": "period.end"
+        },
+        {
+          "name": "org_ref",
+          "path": "serviceProvider.reference"
+        },
+        {
+          "name": "screening_result",
+          "path": "extension.where(url.endsWith('assessment-custom-status')).value.ofType(string).first()"
+        },
+        {
+          "name": "ncd_patient_status",
+          "path": "extension.where(url.endsWith('ncd-patient-status')).value.ofType(string).first()"
+        },
+        {
+          "name": "is_initial_review",
+          "path": "identifier.where(system.endsWith('ncd-is-initial-review')).value.first()"
+        }
+      ]
+    }
+  ]
+}

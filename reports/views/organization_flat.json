@@ -1,0 +1,40 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "organization_flat",
+  "resource": "Organization",
+  "status": "active",
+  "select": [
+    {
+      "column": [
+        {
+          "name": "id",
+          "path": "getResourceKey()"
+        },
+        {
+          "name": "name",
+          "path": "name"
+        },
+        {
+          "name": "facility_type",
+          "path": "type.coding.code.first()"
+        },
+        {
+          "name": "district",
+          "path": "address.district.first()"
+        },
+        {
+          "name": "address_text",
+          "path": "address.text.first()"
+        },
+        {
+          "name": "postal_code",
+          "path": "address.postalCode.first()"
+        },
+        {
+          "name": "active",
+          "path": "active"
+        }
+      ]
+    }
+  ]
+}

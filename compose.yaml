@@ -374,6 +374,65 @@ services:
       start_period: 60s
 
   # nginx in front of the services, serving the built spice-web application.
+  # ---- reports profile: docker compose --profile fhir --profile reports up --build (see docs/reports.md)
+  # One-shot: creates the read-only role the engine reads the FHIR database with, plus the databases for the flat
+  # tables and for Metabase. It waits for the FHIR server because the tables it grants on are created by its first start.
+  reportsdb-init:
+    profiles: ["reports"]
+    image: postgres:18-alpine
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGUSER: ${DATABASE_USERNAME:-spice}
+      PGPASSWORD: ${DATABASE_PASSWORD:-spice}
+      REPORTS_RO_PASSWORD: ${REPORTS_RO_PASSWORD:-reports}
+    volumes:
+      - ./reports/init-db.sh:/init-db.sh:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      fhirserver-ready:
+        condition: service_completed_successfully
+    command: ["sh", "/init-db.sh"]
+
+  # Flattens the FHIR server's database into the flat schema of reports_db, then again every REPORTS_REFRESH_SECONDS.
+  # The connections stay on the compose network, where the database has no TLS, hence sslmode=disable.
+  reportsengine:
+    profiles: ["reports"]
+    build:
+      context: ./reports/engine
+    environment:
+      FHIR_PIPES_HAPI_DATABASE_URL: postgres://reports_ro:${REPORTS_RO_PASSWORD:-reports}@postgres:5432/fhir_db?sslmode=disable
+      FHIR_PIPES_DATABASE_URL: postgres://${DATABASE_USERNAME:-spice}:${DATABASE_PASSWORD:-spice}@postgres:5432/reports_db?sslmode=disable
+      REPORTS_REFRESH_SECONDS: ${REPORTS_REFRESH_SECONDS:-900}
+    volumes:
+      - ./reports/fhir-pipes.toml:/etc/reports/fhir-pipes.toml:ro
+      - ./reports/views:/etc/reports/views:ro
+      - ./reports/refresh-loop.sh:/usr/local/bin/refresh-loop.sh:ro
+      - reports_data:/data
+    entrypoint: ["sh", "/usr/local/bin/refresh-loop.sh"]
+    depends_on:
+      reportsdb-init:
+        condition: service_completed_successfully
+
+  # Metabase Open Source (AGPL). Its own settings live in metabase_db; the flat tables are added as a data source by
+  # reports/metabase/provision.py.
+  metabase:
+    profiles: ["reports"]
+    image: metabase/metabase:v0.65.9.1
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: postgres
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: metabase_db
+      MB_DB_USER: ${DATABASE_USERNAME:-spice}
+      MB_DB_PASS: ${DATABASE_PASSWORD:-spice}
+    ports:
+      - "${METABASE_PORT:-3000}:3000"
+    depends_on:
+      reportsdb-init:
+        condition: service_completed_successfully
+
   gateway:
     build:
       context: ../spice-web
@@ -398,6 +457,7 @@ services:
 volumes:
   postgres_data:
   redis_data:
+  reports_data:
   cql:
   valueset:
   rabbitmq_data:

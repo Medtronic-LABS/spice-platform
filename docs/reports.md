@@ -1,8 +1,7 @@
 # Reports: flatten FHIR data and chart it in Metabase
 
-Status: **design, not implemented.** Tracked in [#77](https://github.com/Medtronic-LABS/spice-platform/issues/77).
-This page records what a proof of concept showed, so the `reports` compose profile can be built on facts. It will turn into
-the user documentation for the profile when that lands.
+Status: **first version of the profile is in; dashboards, indexes and CI are still to do.** Tracked in [#77](https://github.com/Medtronic-LABS/spice-platform/issues/77).
+This page records what a proof of concept showed, which the `reports` compose profile is built on, and how to run the profile.
 
 ## The pattern
 
@@ -74,20 +73,67 @@ Where the project stands, from the maintainers' own repositories:
 | FHIR organizations carry no hierarchy | Build a location lookup (district, facility, village) from the location data in the app database, not from FHIR |
 | Some screening encounters point at a household or have no subject | "Screened patients" cannot be counted from FHIR alone; chart encounters instead, or take the count from the app database |
 
-## Proposed layout
+## Running it
+
+The profile needs the `fhir` profile too, because it reads the FHIR server's database:
+
+```bash
+docker compose --profile fhir --profile reports up -d --build
+```
+
+| Service | What it does |
+|---|---|
+| `reportsdb-init` | One-shot. Creates a read-only database role for the engine, `reports_db` for the flat tables, and `metabase_db` for Metabase's own settings. |
+| `reportsengine` | Builds `fhir-pipes-rs` from a pinned commit (see `reports/engine/Dockerfile`) and refreshes the `flat` schema of `reports_db` every `REPORTS_REFRESH_SECONDS` (default 900). It reads HAPI's tables with the read-only role and loads only what changed. |
+| `metabase` | Metabase Open Source on port `METABASE_PORT` (default 3000). |
+
+Once, after the first start, set up Metabase and add the starter questions (choose your own admin email and password):
+
+```bash
+METABASE_ADMIN_EMAIL=you@example.org METABASE_ADMIN_PASSWORD=<12+ characters> python3 reports/metabase/provision.py
+```
+
+Notes:
+
+- `fhir-pipes-rs` is experimental and unsupported by its maintainers, and it reads the FHIR server's internal tables. It was
+  checked here against the FHIR server this stack ships (HAPI 8.10.0). Re-check it whenever either side is upgraded.
+  `fhir-data-pipes` is the documented fallback; the same views run on it.
+- The engine skips its map-tile and Location steps, which need extra tools and are not part of this profile.
+- The read-only password defaults to `reports`; the database is not published outside the compose network, but set
+  `REPORTS_RO_PASSWORD` in `.env` on any shared machine.
+- Metabase Open Source is AGPL-licensed and ships with its own sample content next to the questions this profile adds.
+
+### Smoke test
+
+`reports/smoke_test.py` posts 10 synthetic resources to the FHIR server, refreshes, and checks the flat tables. It then
+updates one Observation and deletes another through the FHIR API, refreshes again, and checks that both changes carried
+through. It needs the FHIR server reachable from the host and without authentication, which
+`reports/compose.test.yaml` sets up. That file is for a throwaway test stack only:
+
+```bash
+docker compose -f compose.yaml -f reports/compose.test.yaml --profile fhir --profile reports up -d --build
+python3 reports/smoke_test.py
+```
+
+## Layout
 
 ```
 reports/
-  views/        ViewDefinition JSON, one per resource type
-  sql/          flat-schema indexes, location lookup, cascade views
-  metabase/     provisioning script (connection, questions, dashboard); secrets come from .env
-compose.yaml    adds the `reports` profile: flatten service + Metabase
-docs/reports.md this page
+  views/               ViewDefinition JSON, one per resource type
+  engine/Dockerfile    builds the engine from a pinned commit
+  fhir-pipes.toml      the engine's settings (connection strings come from the environment)
+  init-db.sh           creates the read-only role and the databases
+  refresh-loop.sh      the engine's refresh loop
+  metabase/provision.py  Metabase setup: admin, data source, starter questions
+  smoke_test.py, compose.test.yaml
+compose.yaml           the `reports` profile
+docs/reports.md        this page
 ```
 
-- The flatten engine sits behind one compose service so it can be replaced without touching `views/`, `sql/` or `metabase/`.
-- Nothing sensitive is committed: no connection details, no Metabase exports. The provisioning script creates everything
+- The flatten engine sits behind one compose service so it can be replaced without touching `views/` or `metabase/`.
+- Nothing sensitive is committed: no connection details and no Metabase exports. The provisioning script creates everything
   through the Metabase API.
+- Not done yet: the `sql/` folder (indexes, location lookup, cascade views) and a starter dashboard.
 
 ## Open decisions
 
@@ -95,7 +141,7 @@ docs/reports.md this page
    views and SQL do not depend on the choice (the same ViewDefinitions ran unchanged on both). Conditions:
    - pin an exact version and build it from a pinned commit in CI, not from a prebuilt binary alone;
    - say in the user docs that the engine is experimental and name the fallback;
-   - test the direct database read on the HAPI version the stack ships before the profile is merged;
+   - test the direct database read on the HAPI version the stack ships (done for 8.10.0, see the smoke test);
    - ask the maintainers when `fhir-pipes-rs` becomes the supported path, and whether Spice using it now is welcome;
    - keep the engine behind one compose service so it can be swapped.
 2. **Metabase.** Check its licence terms and the limits of its open-source edition (for example row-level access control)
@@ -106,7 +152,7 @@ docs/reports.md this page
 
 ## Next steps
 
-1. This page.
-2. The `reports` profile: flatten service, views, SQL, Metabase.
-3. The Metabase provisioning script and starter dashboard.
-4. A smoke test that loads synthetic data and checks the flat tables.
+1. The synthetic clinical data generator (#13), which replaces the 10 hard-coded resources in the smoke test.
+2. A `sql/` folder with flat-schema indexes, the location lookup and the care-cascade views, and a starter dashboard.
+3. Run the smoke test in CI.
+4. Ask the `fhir-pipes-rs` maintainers about support.

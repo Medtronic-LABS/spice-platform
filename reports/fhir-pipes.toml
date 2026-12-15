@@ -1,0 +1,16 @@
+# Flattens the FHIR server's database into Postgres tables (schema "flat" in reports_db).
+# The connection strings come from the environment, never from this file:
+#   FHIR_PIPES_HAPI_DATABASE_URL  the FHIR server's database, read-only
+#   FHIR_PIPES_DATABASE_URL       the reports database the tables are written to
+data = "/data"
+views = "/etc/reports/views"
+
+[server]
+base = "http://fhirserver:8091/fhir"
+name = "spice"
+kind = "hapi"
+fetch = "hapi-db"
+
+[database]
+schema = "flat"
+mode = "upsert"

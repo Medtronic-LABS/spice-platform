@@ -1,0 +1,60 @@
+{
+  "resourceType": "ViewDefinition",
+  "name": "observation_flat",
+  "resource": "Observation",
+  "status": "active",
+  "select": [
+    {
+      "column": [
+        {
+          "name": "id",
+          "path": "getResourceKey()"
+        },
+        {
+          "name": "last_updated",
+          "path": "meta.lastUpdated"
+        },
+        {
+          "name": "obs_type",
+          "path": "identifier.where(system.endsWith('observation-type')).value.first()"
+        },
+        {
+          "name": "code_text",
+          "path": "code.text"
+        },
+        {
+          "name": "status",
+          "path": "status"
+        },
+        {
+          "name": "encounter_ref",
+          "path": "encounter.reference"
+        },
+        {
+          "name": "performer_ref",
+          "path": "performer.reference.first()"
+        },
+        {
+          "name": "effective",
+          "path": "effective.ofType(dateTime)"
+        },
+        {
+          "name": "value_quantity",
+          "path": "value.ofType(Quantity).value"
+        },
+        {
+          "name": "value_string",
+          "path": "value.ofType(string)"
+        },
+        {
+          "name": "value_datetime",
+          "path": "value.ofType(dateTime)"
+        },
+        {
+          "name": "value_boolean",
+          "path": "value.ofType(boolean)"
+        }
+      ]
+    }
+  ]
+}

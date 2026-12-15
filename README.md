@@ -52,7 +52,7 @@ docker compose --profile fhir --profile sync up --build    # adds RabbitMQ, offl
 
 The web app is then at http://localhost:8080; log in as the super user you gave `init-env.sh`. A new database has no accounts,
 menus or countries until you create or load them (see [seed/sample](seed/sample/README.md)). The `sync` profile needs `fhir`. There is no reporting profile:
-reporting depends on the ETL, which is not part of this set yet. A reports profile is designed in [docs/reports.md](docs/reports.md) (#77).
+reporting depends on the ETL, which is not part of this set yet. A `reports` profile (the FHIR data flattened into Postgres tables, with Metabase) is described in [docs/reports.md](docs/reports.md) (#77).
 
 Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
 

@@ -1,0 +1,9 @@
+# For the reports smoke test only: publishes the FHIR server on localhost (port FHIR_TEST_PORT, default 8091) and switches its authentication off so the
+# test can write resources. Never use it on a stack that holds real data.
+#   docker compose -f compose.yaml -f reports/compose.test.yaml --profile fhir --profile reports up -d --build
+services:
+  fhirserver:
+    ports:
+      - "127.0.0.1:${FHIR_TEST_PORT:-8091}:8091"
+    environment:
+      FHIR_SERVER_AUTH_ENABLED: "false"
