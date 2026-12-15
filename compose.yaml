@@ -408,6 +408,7 @@ services:
     volumes:
       - ./reports/fhir-pipes.toml:/etc/reports/fhir-pipes.toml:ro
       - ./reports/views:/etc/reports/views:ro
+      - ./reports/sql:/etc/reports/sql:ro
       - ./reports/refresh-loop.sh:/usr/local/bin/refresh-loop.sh:ro
       - reports_data:/data
     entrypoint: ["sh", "/usr/local/bin/refresh-loop.sh"]

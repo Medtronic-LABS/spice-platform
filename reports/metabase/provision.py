@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sets up a fresh Metabase of the reports profile: the first admin user, the flat tables as a data source, and a few
-starter questions. Run once, after `docker compose ... up`; it stops if Metabase is already set up.
+starter questions on a dashboard. Run once, after `docker compose ... up`; it stops if Metabase is already set up.
 
 Environment:
   METABASE_URL             default http://localhost:3000
@@ -18,19 +18,26 @@ import urllib.request
 
 URL = os.environ.get("METABASE_URL", "http://localhost:3000").rstrip("/")
 
+# The questions read the views in sql/02_views.sql (schema "reports"); all of them go on the dashboard.
 QUESTIONS = [
     ("Encounters by type", "bar",
      "select coalesce(encounter_type, 'unknown') as encounter_type, count(*) as encounters\n"
-     "from flat.encounter_flat group by 1 order by 2 desc"),
+     "from reports.encounter group by 1 order by 2 desc"),
     ("Patients by gender", "pie",
      "select coalesce(gender, 'unknown') as gender, count(*) as patients from flat.patient_flat group by 1"),
-    ("Observations per month", "line",
-     "select date_trunc('month', nullif(effective, '')::timestamptz)::date as month, count(*) as observations\n"
-     "from flat.observation_flat group by 1 order by 1"),
+    ("Encounters per month, by type", "bar",
+     "select month, encounter_type, encounters from reports.encounters_by_month order by month"),
+    ("Patients by encounter type", "bar",
+     "select encounter_type, patients from reports.patients_by_encounter_type order by patients desc"),
     ("Encounters by facility", "bar",
-     "select coalesce(o.name, 'unknown') as facility, count(*) as encounters\n"
-     "from flat.encounter_flat e left join flat.organization_flat o on e.org_ref = 'Organization/' || o.id\n"
-     "group by 1 order by 2 desc"),
+     "select coalesce(facility, 'unknown') as facility, count(*) as encounters\n"
+     "from reports.encounter group by 1 order by 2 desc"),
+    ("Encounters by district", "bar",
+     "select coalesce(district, 'unknown') as district, count(*) as encounters\n"
+     "from reports.encounter group by 1 order by 2 desc"),
+    ("Observations per month", "line",
+     "select date_trunc('month', observed_at)::date as month, count(*) as observations\n"
+     "from reports.observation where observed_at is not null group by 1 order by 1"),
 ]
 
 
@@ -76,12 +83,17 @@ def main():
             "user": os.environ.get("DATABASE_USERNAME", "spice"),
             "password": os.environ.get("DATABASE_PASSWORD", "spice")}}, session=session)
     collection = call("POST", "collection", {"name": "SPICE reports"}, session)
+    cards = []
     for name, display, query in QUESTIONS:
-        call("POST", "card", {"name": name, "display": display, "collection_id": collection["id"],
-                              "visualization_settings": {},
-                              "dataset_query": {"type": "native", "database": db["id"], "native": {"query": query}}},
-             session)
-    print(f"Metabase is ready at {URL}: {len(QUESTIONS)} questions in the collection 'SPICE reports'.")
+        cards.append(call("POST", "card", {
+            "name": name, "display": display, "collection_id": collection["id"], "visualization_settings": {},
+            "dataset_query": {"type": "native", "database": db["id"], "native": {"query": query}}}, session)["id"])
+    dashboard = call("POST", "dashboard", {"name": "SPICE overview", "collection_id": collection["id"]}, session)
+    # Two cards per row on Metabase's 24-column grid.
+    call("PUT", f"dashboard/{dashboard['id']}", {"dashcards": [
+        {"id": -(i + 1), "card_id": card, "row": (i // 2) * 6, "col": (i % 2) * 12, "size_x": 12, "size_y": 6}
+        for i, card in enumerate(cards)]}, session)
+    print(f"Metabase is ready at {URL}: {len(QUESTIONS)} questions and the dashboard 'SPICE overview' in the collection 'SPICE reports'.")
     print("Tables appear after the first refresh; use 'Sync database schema now' in the admin settings if they are missing.")
 
 

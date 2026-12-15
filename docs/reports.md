@@ -1,6 +1,6 @@
 # Reports: flatten FHIR data and chart it in Metabase
 
-Status: **first version of the profile is in; dashboards, indexes and CI are still to do.** Tracked in [#77](https://github.com/Medtronic-LABS/spice-platform/issues/77).
+Status: **the profile, indexes, views and a starter dashboard are in; CI and the care-cascade views are still to do.** Tracked in [#77](https://github.com/Medtronic-LABS/spice-platform/issues/77).
 This page records what a proof of concept showed, which the `reports` compose profile is built on, and how to run the profile.
 
 ## The pattern
@@ -87,7 +87,7 @@ docker compose --profile fhir --profile reports up -d --build
 | `reportsengine` | Builds `fhir-pipes-rs` from a pinned commit (see `reports/engine/Dockerfile`) and refreshes the `flat` schema of `reports_db` every `REPORTS_REFRESH_SECONDS` (default 900). It reads HAPI's tables with the read-only role and loads only what changed. |
 | `metabase` | Metabase Open Source on port `METABASE_PORT` (default 3000). |
 
-Once, after the first start, set up Metabase and add the starter questions (choose your own admin email and password):
+Once, after the first start, set up Metabase and add the starter questions and the "SPICE overview" dashboard (choose your own admin email and password):
 
 ```bash
 METABASE_ADMIN_EMAIL=you@example.org METABASE_ADMIN_PASSWORD=<12+ characters> python3 reports/metabase/provision.py
@@ -95,6 +95,10 @@ METABASE_ADMIN_EMAIL=you@example.org METABASE_ADMIN_PASSWORD=<12+ characters> py
 
 Notes:
 
+- After every refresh the engine applies the files in `reports/sql/` in name order: indexes on the flat tables, then the
+  `reports` schema with typed views (`encounter`, `observation`, `encounters_by_month`, `patients_by_encounter_type`). The
+  flat tables hold every column as text; the views cast to dates and numbers once, so Metabase questions should read the
+  views. The files are idempotent; add your own as `03_*.sql` and so on.
 - `fhir-pipes-rs` is experimental and unsupported by its maintainers, and it reads the FHIR server's internal tables. It was
   checked here against the FHIR server this stack ships (HAPI 8.10.0). Re-check it whenever either side is upgraded.
   `fhir-data-pipes` is the documented fallback; the same views run on it.
@@ -120,11 +124,12 @@ python3 reports/smoke_test.py
 ```
 reports/
   views/               ViewDefinition JSON, one per resource type
+  sql/                 indexes and reporting views, applied after every refresh
   engine/Dockerfile    builds the engine from a pinned commit
   fhir-pipes.toml      the engine's settings (connection strings come from the environment)
   init-db.sh           creates the read-only role and the databases
   refresh-loop.sh      the engine's refresh loop
-  metabase/provision.py  Metabase setup: admin, data source, starter questions
+  metabase/provision.py  Metabase setup: admin, data source, starter questions and dashboard
   smoke_test.py, compose.test.yaml
 compose.yaml           the `reports` profile
 docs/reports.md        this page
@@ -133,7 +138,7 @@ docs/reports.md        this page
 - The flatten engine sits behind one compose service so it can be replaced without touching `views/` or `metabase/`.
 - Nothing sensitive is committed: no connection details and no Metabase exports. The provisioning script creates everything
   through the Metabase API.
-- Not done yet: the `sql/` folder (indexes, location lookup, cascade views) and a starter dashboard.
+- Not done yet: the location lookup and the care-cascade views (they need the NCD identifiers and sample data).
 
 ## Open decisions
 
@@ -153,6 +158,6 @@ docs/reports.md        this page
 ## Next steps
 
 1. The synthetic clinical data generator (#13), which replaces the 10 hard-coded resources in the smoke test.
-2. A `sql/` folder with flat-schema indexes, the location lookup and the care-cascade views, and a starter dashboard.
+2. The location lookup and the care-cascade views in `sql/`, and cascade charts on the dashboard.
 3. Run the smoke test in CI.
 4. Ask the `fhir-pipes-rs` maintainers about support.

@@ -11,6 +11,6 @@ RUN git clone https://github.com/ohs-foundation/fhir-pipes-rs.git /src \
 
 # Same Debian release as the rust image, so the binary finds the glibc it was linked against.
 FROM debian:trixie-slim
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /src/target/release/fhir-pipes /usr/local/bin/fhir-pipes
