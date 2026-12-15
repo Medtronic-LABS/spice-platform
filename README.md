@@ -74,7 +74,7 @@ scripts/seed.sh load reference
 scripts/seed.sh load bangladesh      # for a Bangladesh deployment; add africa or sierra-leone the same way
 ```
 
-Each file is one transaction of plain INSERTs, so load a set once; a repeat fails and changes nothing. Sign out and in again afterwards.
+Each file is one transaction. Load a set on a database that has not had it yet: it skips rows that already exist and merges API permission roles, but it deletes a role or menu row that a newer migration created under another id. Sign out and in again afterwards.
 `seed/*.sql` are generated from the user-service migrations by `scripts/seed.sh generate` (needs Docker); run it again when a migration
 that adds reference data arrives from UHIS.
 

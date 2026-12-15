@@ -6,7 +6,7 @@
 #   scripts/seed.sh generate                                              rebuild seed/*.sql from the user-service migrations
 #
 # Nothing here runs on start-up or from a migration: a stack with no seed still boots and logs in. Load a set once, on a
-# database that has not had it yet (a repeat fails and changes nothing). `reference` goes first; the programme sets can
+# database that has not had it yet (a repeat is harmless: existing rows are skipped). `reference` goes first; the programme sets can
 # follow in any order.
 #
 # Role names are hard-coded in the services, so a role belongs to the programme whose code paths use it. The lists below
@@ -61,9 +61,31 @@ psql_() { docker exec -i "${pg}" psql -U postgres -v ON_ERROR_STOP=1 -q -At "$@"
 dump() {
   local db="$1"; shift
   docker exec "${pg}" pg_dump -U postgres -d "${db}" --data-only --no-owner --no-privileges --column-inserts --rows-per-insert=200 \
-    --exclude-table=flyway_schema_history "$@" \
+    --exclude-table=flyway_schema_history --exclude-table='*_backup' --on-conflict-do-nothing "$@" \
     | grep -v -E '^\\(un)?restrict ' | grep -v -E "^SELECT pg_catalog.set_config\('search_path'" \
     | grep -v -E '^-- Dumped (from|by)' | grep -v -E '^SET transaction_timeout'
+}
+
+# A migration that arrives after the baseline may already have created a role or menu row, under an id the dump does not use.
+# These deletes clear those rows (same name, other id) so the dump's rows load; they assume the set is loaded on a fresh install.
+clear_rows() {
+  psql_ -d "$1" -c "
+    SELECT format('DELETE FROM public.role WHERE name = %L AND id <> %s;', name, id) FROM role ORDER BY id"
+  psql_ -d "$1" -c "
+    SELECT format('DELETE FROM public.menu WHERE role_name = %L AND country_id IS NOT DISTINCT FROM %s AND id <> %s;',
+                  role_name, coalesce(country_id::text, 'NULL'), id) FROM menu ORDER BY id"
+}
+# Permission rows as upserts on (api, service_name, method) that merge role lists, so any load order and any earlier migration works.
+# $1 database, $2 role names to keep (SQL list; all when empty).
+perm_upserts() {
+  local keep="${2:-}" roles="roles" where="type <> 'OPEN_URI'"
+  if [[ -n "${keep}" ]]; then
+    roles="ARRAY(SELECT r FROM unnest(roles) r WHERE r IN (${keep}))"; where="${where} AND roles && ARRAY[${keep}]::varchar[]"
+  fi
+  psql_ -d "$1" -c "
+    SELECT format('INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES (%L, %L, %L, %L, %L, 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);',
+                  method, api, (${roles})::text, type, service_name)
+    FROM api_role_permission WHERE ${where} ORDER BY service_name, api, method"
 }
 
 docker run -d --name "${pg}" -e POSTGRES_PASSWORD=pw "${PG_IMAGE:-postgres:18-alpine}" >/dev/null
@@ -124,7 +146,10 @@ DELETE FROM menu WHERE country_id IS NOT NULL OR role_name IN (${all_programme})
 UPDATE api_role_permission SET roles = ARRAY(SELECT r FROM unnest(roles) r WHERE r NOT IN (${all_programme}));
 DELETE FROM api_role_permission WHERE cardinality(roles) = 0;
 SQL
-  dump ref
+  clear_rows ref
+  dump ref --exclude-table=api_role_permission
+  echo "-- API permissions, merged into any rows a migration already created."
+  perm_upserts ref
 } >"${seed}/reference.sql"
 
 # A programme set: its role rows (when the migrations have them), its menus, any extra tables, and the permission rows it
@@ -139,14 +164,12 @@ SET session_replication_role = replica;
 DELETE FROM role WHERE name NOT IN (${names});
 DELETE FROM menu WHERE NOT (${menu_where});
 SQL
+    clear_rows "${name}"
     local args=(--table=role --table=menu) t
     for t in "$@"; do args+=("--table=${t}"); done
     dump "${name}" "${args[@]}"
     echo "-- Permissions this set adds, merged into the rows the reference set holds."
-    psql_ -d "${name}" -c "
-      SELECT format('INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES (%L, %L, %L, %L, %L, 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r);',
-                    method, api, ARRAY(SELECT r FROM unnest(roles) r WHERE r IN (${names}))::text, type, service_name)
-      FROM api_role_permission WHERE roles && ARRAY[${names}]::varchar[] AND type <> 'OPEN_URI' ORDER BY service_name, api, method"
+    perm_upserts "${name}" "${names}"
   }
 }
 emit_set bangladesh "${bd_roles}" \
