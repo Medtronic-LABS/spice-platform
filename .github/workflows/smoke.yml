@@ -23,6 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # The images and the build fill the runner disk (issue 84). Drop toolchains this job does not use.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/powershell /usr/local/.ghcup
+          docker system prune -af >/dev/null
+          df -h /
       # The compose build contexts are siblings of spice-platform (../spice-*), so check everything out side by side.
       - uses: actions/checkout@v7
         with:
