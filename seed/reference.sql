@@ -22,13 +22,15 @@ DELETE FROM public.role WHERE name = 'INSIGHTS_DEVELOPER' AND id <> 32;
 DELETE FROM public.role WHERE name = 'INSIGHTS_SUPER_ADMIN' AND id <> 33;
 DELETE FROM public.role WHERE name = 'CHW' AND id <> 34;
 DELETE FROM public.role WHERE name = 'MULTI_DISTRICT_ADMIN' AND id <> 46;
+DELETE FROM public.role WHERE name = 'PROGRAM_ADMIN' AND id <> 47;
 DELETE FROM public.menu WHERE role_name = 'HEALTH_FACILITY_ADMIN' AND country_id IS NOT DISTINCT FROM NULL AND id <> 11;
 DELETE FROM public.menu WHERE role_name = 'CHW' AND country_id IS NOT DISTINCT FROM NULL AND id <> 12;
 DELETE FROM public.menu WHERE role_name = 'SUPER_ADMIN' AND country_id IS NOT DISTINCT FROM NULL AND id <> 14;
 DELETE FROM public.menu WHERE role_name = 'SUPER_USER' AND country_id IS NOT DISTINCT FROM NULL AND id <> 15;
 DELETE FROM public.menu WHERE role_name = 'MULTI_DISTRICT_ADMIN' AND country_id IS NOT DISTINCT FROM NULL AND id <> 28;
-DELETE FROM public.menu WHERE role_name = 'NURSE' AND country_id IS NOT DISTINCT FROM NULL AND id <> 29;
-DELETE FROM public.menu WHERE role_name = 'REGION_ADMIN' AND country_id IS NOT DISTINCT FROM NULL AND id <> 30;
+DELETE FROM public.menu WHERE role_name = 'PROGRAM_ADMIN' AND country_id IS NOT DISTINCT FROM NULL AND id <> 29;
+DELETE FROM public.menu WHERE role_name = 'NURSE' AND country_id IS NOT DISTINCT FROM NULL AND id <> 30;
+DELETE FROM public.menu WHERE role_name = 'REGION_ADMIN' AND country_id IS NOT DISTINCT FROM NULL AND id <> 31;
 --
 -- PostgreSQL database dump
 --
@@ -398,6 +400,21 @@ INSERT INTO public.clinical_workflow (id, name, module_type, workflow_name, disp
 
 
 --
+-- Data for Name: clinical_workflow_manifest; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.clinical_workflow_manifest (id, clinical_workflow_id, manifest, manifest_version, created_by, updated_by, created_at, updated_at, is_active, is_deleted) VALUES
+	(4, 102, '{"slug": "pregnancyOutcome", "tile": {"labels": {"bn": "প্রসবের ফলাফল", "en": "Pregnancy Outcome"}}, "roles": {"tile": ["SK"], "dashboard": ["SK"], "listFilters": ["SK"]}, "dashboard": {"group": "RMNCH", "cardIds": ["pregnancy_outcome"]}, "linkedItems": [{"ids": ["pregnancy_outcome"], "key": "pregnancyOutcome.kpi", "name": "Pregnancy outcome", "type": "KPI"}, {"ids": ["CHILDREN_UNDER_TWO_YEARS"], "key": "pregnancyOutcome.service", "name": "Pregnancy outcome", "type": "SERVICE"}], "listFilters": [], "whenBuilderOn": {"listFilters": ["CHILDREN_UNDER_TWO_YEARS"]}}', 3, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(2, 101, '{"slug": "pwProfile", "tile": {"labels": {"bn": "গর্ভবতী রেজিস্ট্রেশন", "en": "Pregnant women registration"}}, "roles": {"tile": ["SK"], "dashboard": ["SK"], "listFilters": ["SK"]}, "dashboard": {"group": "RMNCH", "cardIds": ["pregnant_women_registration"]}, "linkedItems": [{"ids": ["pregnant_women_registration"], "key": "pwProfile.kpi", "name": "Pregnant woman registration", "type": "KPI"}, {"ids": ["PREGNANT_WOMEN"], "key": "pwProfile.service", "name": "Pregnant woman registration", "type": "SERVICE"}], "listFilters": ["PREGNANT_WOMEN"]}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(3, 100, '{"slug": "family_planning", "tile": {"labels": {"bn": "সক্ষম দম্পতি", "en": "Family Planning"}}, "roles": {"tile": ["SK"], "dashboard": ["SK"], "listFilters": ["SK"]}, "dashboard": {"group": "RMNCH", "cardIds": ["family_planning"]}, "linkedItems": [{"ids": ["family_planning"], "key": "family_planning.kpi", "name": "Family planning", "type": "KPI"}, {"ids": ["FAMILY_PLANNING_COUNSELLING_ELIGIBLE"], "key": "family_planning.service", "name": "Family planning", "type": "SERVICE"}], "listFilters": ["FAMILY_PLANNING_COUNSELLING_ELIGIBLE"]}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(1, 4, '{"slug": "rmnch", "tile": {"subModules": {"anc": {"labels": {"bn": "এএনসি সেবা", "en": "ANC"}}, "pncChild": {"labels": {"bn": "শিশু ফলোআপ", "en": "Child Health"}}, "pncMother": {"labels": {"bn": "পিএনসি সেবা", "en": "PNC"}}}}, "roles": {"tile": ["SK"], "dashboard": ["SK"], "listFilters": ["SK"]}, "dashboard": {"group": "RMNCH", "cardIds": ["anc", "pw_registered_within_3_months_anc", "anc_3_plus", "pnc_within_72_hours", "pnc_after_72_hours", "high_risk_pregnant_women", "child_visit", "household_registered"]}, "linkedItems": [{"ids": ["anc", "pw_registered_within_3_months_anc", "anc_3_plus", "high_risk_pregnant_women"], "key": "rmnch.kpi.anc", "name": "ANC services", "type": "KPI"}, {"ids": ["pnc_within_72_hours", "pnc_after_72_hours"], "key": "rmnch.kpi.pnc", "name": "PNC services", "type": "KPI"}, {"ids": ["HIGH_RISK_PREGNANT_WOMEN", "EXPECTED_DELIVERIES", "PENDING_DELIVERIES"], "key": "rmnch.service.anc", "name": "ANC service", "type": "SERVICE"}, {"ids": ["POSTNATAL_CARE_MOTHERS"], "key": "rmnch.service.pnc", "name": "PNC services", "type": "SERVICE"}, {"ids": ["PREGNANT_WOMEN", "EXTERNAL_PREGNANT_WOMEN"], "key": "rmnch.service.pregnancy_registration", "name": "Pregnancy registration", "type": "SERVICE"}], "listFilters": ["CHILDREN_UNDER_TWO_YEARS", "PREGNANT_WOMEN", "EXTERNAL_PREGNANT_WOMEN", "HIGH_RISK_PREGNANT_WOMEN", "POSTNATAL_CARE_MOTHERS", "EXPECTED_DELIVERIES", "PENDING_DELIVERIES"], "whenBuilderOn": {"listFilters": ["PREGNANT_WOMEN", "EXTERNAL_PREGNANT_WOMEN", "HIGH_RISK_PREGNANT_WOMEN", "POSTNATAL_CARE_MOTHERS", "EXPECTED_DELIVERIES", "PENDING_DELIVERIES"]}}', 3, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(8, 104, '{"slug": "other_services", "tile": {"labels": {"bn": "সংক্রামক রোগ", "en": "Communicable Diseases"}}, "roles": {"tile": ["SK"], "dashboard": ["SK"], "listFilters": ["SK"]}, "dashboard": {"group": "CD", "cardIds": ["other_services"]}, "listFilters": ["OTHER_SERVICES"]}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(6, 23, '{"slug": "cataract", "tile": {"labels": {"bn": "ক্যাটারাক্ট", "en": "Cataract"}}, "roles": {"tile": ["FO_PO"], "dashboard": ["FO_PO"], "listFilters": ["FO_PO"]}, "dashboard": {"group": "EYE", "cardIds": ["cataract_screening", "ncd_in_cataract_camp", "referred_for_operation", "cataract_identified"]}, "linkedItems": [{"ids": ["cataract_screening", "cataract_identified", "ncd_in_cataract_camp", "referred_for_operation"], "key": "cataract.kpi", "name": "Cataract services", "type": "KPI"}, {"ids": ["CATARACT_SCREENING"], "key": "cataract.service", "name": "Cataract service", "type": "SERVICE"}], "listFilters": ["CATARACT_SCREENING"]}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(7, 21, '{"slug": "ncd", "tile": {"labels": {"bn": "এনসিডি", "en": "NCD"}}, "roles": {"tile": ["SK", "FO_PO", "CHCP", "NURSE"], "dashboard": ["SK", "FO_PO", "CHCP", "NURSE"], "listFilters": ["SK", "FO_PO"]}, "dashboard": {"group": "NCD", "cardIds": ["ncd_screening_first_service", "ncd_referred_followup", "ncd_follow_up_assessment", "total_ncd_services", "linked_to_care", "tele_total_calls", "tele_successful_calls", "tele_unsuccessful_calls", "tele_avg_call_duration", "tele_total_l2c"]}, "linkedItems": [{"ids": ["ncd_screening_first_service", "ncd_referred_followup", "ncd_follow_up_assessment", "total_ncd_services"], "key": "ncd.kpi.services", "name": "NCD services", "type": "KPI"}, {"ids": ["linked_to_care"], "key": "ncd.kpi.linkage", "name": "Linkage to care", "type": "KPI"}, {"ids": ["NCD_SERVICES"], "key": "ncd.service", "name": "NCD service", "type": "SERVICE"}, {"ids": ["REFERRED"], "key": "ncd.telesupport.referred", "name": "Referred", "type": "TELE_SUPPORT", "dependsOn": "ncd.service"}, {"ids": ["OVERDUE"], "key": "ncd.telesupport.overdue", "name": "Overdue", "type": "TELE_SUPPORT", "dependsOn": "ncd.service"}, {"ids": ["LTF"], "key": "ncd.telesupport.ltf", "name": "Lost to follow-up", "type": "TELE_SUPPORT", "dependsOn": "ncd.service"}, {"ids": ["MISSED_VISIT"], "key": "ncd.telesupport.missed_visit", "name": "Missed visit", "type": "TELE_SUPPORT", "dependsOn": "ncd.service"}, {"ids": ["tele_total_calls", "tele_successful_calls", "tele_unsuccessful_calls", "tele_avg_call_duration", "tele_total_l2c"], "key": "ncd.kpi.telesupport", "name": "Tele support KPIs", "type": "KPI", "dependsOn": "ncd.service"}], "listFilters": ["NCD_SERVICES"]}', 2, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(5, 22, '{"slug": "eye_care", "tile": {"labels": {"bn": "চক্ষু পরীক্ষা", "en": "Eye Care"}}, "roles": {"tile": ["SK", "FO_PO", "NURSE"], "dashboard": ["SK", "FO_PO", "NURSE"], "listFilters": ["SK", "FO_PO"]}, "dashboard": {"group": "EYE", "cardIds": ["total_eye_screening", "glasses_sold", "total_presbyopia_positive", "presbyopia_positive_ncd", "presbyopia_positive_eye_care_only"]}, "linkedItems": [{"ids": ["total_eye_screening", "glasses_sold", "total_presbyopia_positive", "presbyopia_positive_ncd", "presbyopia_positive_eye_care_only"], "key": "eye_care.kpi", "name": "Eye care", "type": "KPI"}, {"ids": ["EYE_SCREENING"], "key": "eye_care.service", "name": "Eye care", "type": "SERVICE"}], "listFilters": ["EYE_SCREENING"]}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false) ON CONFLICT DO NOTHING;
+
+
+--
 -- Data for Name: community_profile; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -485,28 +502,29 @@ INSERT INTO public.medical_compliance (id, name, status, display_order, is_child
 -- Data for Name: role; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.role (id, name, level, display_name, suite_access_name, group_name, created_by, updated_by, created_at, updated_at, is_active, is_deleted, app_types, geo_scope_level, is_chiefdom_scoped, is_non_community, is_telecounselor, is_hierarchy_visibility_scoped) VALUES
-	(3, 'CFR_REGION_ADMIN', 10, 'CFR Region Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(4, 'CFR_REPORT_ADMIN', 5, 'CFR Report Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(5, 'CFR_USER_HEALTH_FACILITY_ADMIN', 10, 'CFR User Health Facility Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(6, 'CFR_HEALTH_FACILITY_USER', 40, 'CFR Health Facility User', 'cfr_user', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(8, 'SUPER_ADMIN', 5, 'Super Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(9, 'REGION_ADMIN', 10, 'Region Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(13, 'CFR_DISTRICT_ADMIN', 15, 'CFR County Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(14, 'CFR_CHIEFDOM_ADMIN', 20, 'CFR Sub County Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(15, 'CFR_HEALTH_FACILITY_ADMIN', 25, 'CFR Health Facility Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(16, 'CFR_QUICKSIGHT_SPICE_ADMIN', 40, 'Quicksight spice admin', 'cfr_quicksight_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(17, 'CFR_QUICKSIGHT_TC_ADMIN', 40, 'CFR Quicksight TC Admin', 'cfr_quicksight_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(31, 'INSIGHTS_USER', 40, 'Insights User', 'insights', 'INSIGHTS', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{NON_COMMUNITY}', 'NONE', false, false, false, false),
-	(32, 'INSIGHTS_DEVELOPER', 5, 'Insights Developer', 'insights', 'INSIGHTS', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{NON_COMMUNITY}', 'NONE', false, false, false, false),
-	(33, 'INSIGHTS_SUPER_ADMIN', 5, 'Insights Super Admin', 'insights', 'INSIGHTS', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{NON_COMMUNITY}', 'NONE', false, false, false, false),
-	(10, 'DISTRICT_ADMIN', 15, 'County Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(11, 'CHIEFDOM_ADMIN', 20, 'Sub County Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(19, 'HEALTH_FACILITY_ADMIN', 25, 'Health Facility Admin', 'web', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(18, 'REPORT_ADMIN', 13, 'Report Admin', 'cfr', 'REPORTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(34, 'CHW', 40, 'Community Health Worker', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(46, 'MULTI_DISTRICT_ADMIN', 11, 'Multi-District Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'DISTRICT', false, false, false, false),
-	(26, 'NURSE', 40, 'Nurse', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, true, false, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.role (id, name, level, display_name, suite_access_name, group_name, created_by, updated_by, created_at, updated_at, is_active, is_deleted, app_types, geo_scope_level, is_chiefdom_scoped, is_non_community, is_telecounselor, is_hierarchy_visibility_scoped, is_tele_support) VALUES
+	(3, 'CFR_REGION_ADMIN', 10, 'CFR Region Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(4, 'CFR_REPORT_ADMIN', 5, 'CFR Report Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(5, 'CFR_USER_HEALTH_FACILITY_ADMIN', 10, 'CFR User Health Facility Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(6, 'CFR_HEALTH_FACILITY_USER', 40, 'CFR Health Facility User', 'cfr_user', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(8, 'SUPER_ADMIN', 5, 'Super Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(9, 'REGION_ADMIN', 10, 'Region Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(13, 'CFR_DISTRICT_ADMIN', 15, 'CFR County Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(14, 'CFR_CHIEFDOM_ADMIN', 20, 'CFR Sub County Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(15, 'CFR_HEALTH_FACILITY_ADMIN', 25, 'CFR Health Facility Admin', 'cfr_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(16, 'CFR_QUICKSIGHT_SPICE_ADMIN', 40, 'Quicksight spice admin', 'cfr_quicksight_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(17, 'CFR_QUICKSIGHT_TC_ADMIN', 40, 'CFR Quicksight TC Admin', 'cfr_quicksight_admin', 'SPICE INSIGHTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(31, 'INSIGHTS_USER', 40, 'Insights User', 'insights', 'INSIGHTS', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{NON_COMMUNITY}', 'NONE', false, false, false, false, false),
+	(32, 'INSIGHTS_DEVELOPER', 5, 'Insights Developer', 'insights', 'INSIGHTS', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{NON_COMMUNITY}', 'NONE', false, false, false, false, false),
+	(33, 'INSIGHTS_SUPER_ADMIN', 5, 'Insights Super Admin', 'insights', 'INSIGHTS', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{NON_COMMUNITY}', 'NONE', false, false, false, false, false),
+	(10, 'DISTRICT_ADMIN', 15, 'County Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(11, 'CHIEFDOM_ADMIN', 20, 'Sub County Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(19, 'HEALTH_FACILITY_ADMIN', 25, 'Health Facility Admin', 'web', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(18, 'REPORT_ADMIN', 13, 'Report Admin', 'cfr', 'REPORTS', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(34, 'CHW', 40, 'Community Health Worker', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(46, 'MULTI_DISTRICT_ADMIN', 11, 'Multi-District Admin', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'DISTRICT', false, false, false, false, false),
+	(47, 'PROGRAM_ADMIN', 6, 'Program Administrator', 'admin', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(26, 'NURSE', 40, 'Nurse', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, '{COMMUNITY}', 'NONE', false, true, false, false, true) ON CONFLICT DO NOTHING;
 
 
 --
@@ -692,6 +710,12 @@ INSERT INTO public.dosage_frequency (id, name, description, display_order, quant
 
 --
 -- Data for Name: examination; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+
+
+--
+-- Data for Name: form_definition; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 
@@ -2439,1986 +2463,50 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
   ],
   "time": 1658993682722
 }', 'other_symptoms', 3, true, false, NULL, NULL, '2024-03-07 06:12:16.225819+00', '2024-03-07 06:12:16.225819+00', '{COMMUNITY}'),
-	(24, '{
+	(101, '{"formLayout": [{"id": "clientProfileAssessment", "title": "Client Profile & Assessment", "viewType": "CardView", "familyOrder": 0, "titleCulture": "সক্ষম দম্পতি প্রোফাইল এবং মূল্যায়ন"}, {"id": "numberOfLivingChildren", "hint": "Enter Number of Living Children", "title": "Number of Living Children", "family": "clientProfileAssessment", "orderId": 1, "maxValue": 19, "minValue": 0, "viewType": "EditText", "condition": [{"targetId": "ageOfLastChild", "visibility": "visible", "greaterThanOrEqual": 1}], "fieldName": "numberOfLivingChildren", "inputType": 3, "isEnabled": true, "isSummary": true, "maxLength": 2, "visibility": "visible", "hintCulture": "জীবিত সন্তানের সংখ্যা লিখুন", "isMandatory": true, "titleCulture": "জীবিত বাচ্চার সংখ্যা", "isNeededDefault": true}, {"id": "ageOfLastChild", "hint": "DD/MM/YYYY", "title": "Age of last child", "family": "clientProfileAssessment", "maxAge": 18, "hideDob": true, "orderId": 2, "viewType": "AgeOrDob", "fieldName": "ageOfLastChild", "isEnabled": true, "isSummary": false, "visibility": "gone", "hintCulture": "দিন/মাস/বছর", "isMandatory": true, "titleCulture": "সবচেয়ে ছোট সন্তানের বয়স কত?", "isNeededDefault": true, "disableFutureDate": true}, {"id": "desireForChildrenInFuture", "title": "Desire for children in future", "family": "clientProfileAssessment", "orderId": 3, "viewType": "Spinner", "condition": [], "fieldName": "desireForChildrenInFuture", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yesWithin2Yrs", "name": "Yes  within 2 yrs", "cultureValue": "হ্যাঁ, ২ বছরের মধ্যে"}, {"id": "yesAfter2Yrs", "name": "Yes after 2 yrs", "cultureValue": "হ্যাঁ, ২ বছরের পরে"}, {"id": "noMoreChildren", "name": "No", "cultureValue": "না"}, {"id": "unsure", "name": "Unsure", "cultureValue": "সিদ্ধান্ত নেয়নি"}], "defaultValue": null, "errorMessage": "Please select Desire for children in future", "titleCulture": "আপনার কি ভবিষ্যতে সন্তান নেওয়ার ইচ্ছা আছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ভবিষ্যতে সন্তান নেওয়ার ইচ্ছা নির্বাচন করুন"}, {"id": "familyPlanningMethods", "title": "Current use of modern methods of Family Planning", "family": "clientProfileAssessment", "orderId": 4, "viewType": "Spinner", "condition": [], "fieldName": "familyPlanningMethods", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "pills", "name": "Pills", "cultureValue": "পিল"}, {"id": "injectables", "name": "Injectables", "cultureValue": "ইনজেকশন"}, {"id": "implant", "name": "Implant", "cultureValue": "নরপ্লান্ট"}, {"id": "iud", "name": "IUD", "cultureValue": "আই ইউ ডি  (গর্ভনিরোধক যন্ত্র)"}, {"id": "condoms", "name": "Condoms", "cultureValue": "কনডম"}, {"id": "sterilizationFemale", "name": "Sterilization (F)", "cultureValue": "নারী বন্ধ্যাকরণ"}, {"id": "sterilizationMale", "name": "Sterilization (M)", "cultureValue": "পুরুষ বন্ধ্যাকরণ"}, {"id": "none", "name": "None", "cultureValue": "কোনোটি নয়"}], "defaultValue": null, "errorMessage": "Please select Current use of modern methods of Family Planning", "titleCulture": "বর্তমানে আপনি পরিবার পরিকল্পনার কোন  আধুনিক পদ্ধতি ব্যাবহার করছেন?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বর্তমানে ব্যবহৃত আধুনিক পরিবার পরিকল্পনার পদ্ধতি নির্বাচন করুন"}]}', 'family_planning', 100, true, false, NULL, 1, '2025-03-04 11:33:54.828253+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(17, '{"formLayout": [{"id": "bioData", "title": "Bio Data", "viewType": "CardView", "familyOrder": 0, "titleCulture": "ব্যক্তিগত তথ্য"}, {"id": "name", "hint": "Enter Name", "title": "Name", "family": "bioData", "orderId": 0, "viewType": "EditText", "fieldName": "name", "inputType": 60, "isEnabled": true, "optionType": "personName", "visibility": "visible", "hintCulture": "নাম লিখুন", "isMandatory": true, "titleCulture": "নাম", "isNeededDefault": true}, {"id": "id_type", "title": "ID Type", "family": "bioData", "orderId": 1, "viewType": "Spinner", "condition": [{"eqList": ["nid", "brn"], "targetId": "national_id", "visibility": "visible"}], "fieldName": "id_type", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "nid", "name": "National ID", "cultureValue": "জাতীয় পরিচয় পত্র (NID)"}, {"id": "brn", "name": "BRN", "cultureValue": "জন্ম নিবন্ধন নম্বর (BRN)"}, {"id": "na", "name": "Not Available", "cultureValue": "সাথে নেই"}], "defaultValue": null, "errorMessage": "Please select ID Type", "titleCulture": "আইডির ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে আইডির ধরন নির্বাচন করুন"}, {"id": "national_id", "hint": "Enter National ID", "title": "National ID", "family": "bioData", "orderId": 2, "viewType": "EditText", "fieldName": "national_id", "inputType": 3, "isEnabled": true, "maxLength": 17, "visibility": "gone", "hintCulture": "জাতীয় পরিচয়পত্র নম্বর লিখুন", "isMandatory": true, "titleCulture": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)", "isNeededDefault": true}, {"id": "phone_number_category", "title": "Mobile number category", "family": "bioData", "orderId": 3, "viewType": "Spinner", "condition": [{"eqList": ["personal", "household_head", "family", "friend"], "targetId": "phone_number", "visibility": "visible"}], "fieldName": "phone_number_category", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "personal", "name": "Personal (Self)", "cultureValue": "ব্যাক্তিগত (নিজস্ব)"}, {"id": "household_head", "name": "Head of Household", "cultureValue": "খানা প্রধান"}, {"id": "family", "name": "Family Member", "cultureValue": "পরিবারের সদস্য"}, {"id": "friend", "name": "Friend", "cultureValue": "প্রতিবেশী/বন্ধু"}], "errorMessage": "Please select mobile number category", "titleCulture": "মোবাইল নম্বরের ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে মোবাইল নম্বরের ধরন নির্বাচন করুন"}, {"id": "phone_number", "hint": "Enter Mobile Number", "title": "Mobile Number", "family": "bioData", "naValue": 0, "orderId": 4, "viewType": "EditText", "fieldName": "phone_number", "inputType": 3, "isEnabled": true, "maxLength": 11, "minLength": 1, "optionType": "phoneNumberWithoutCountryCode", "startsWith": ["01"], "visibility": "gone", "hintCulture": "মোবাইল নম্বর লিখুন", "isMandatory": true, "titleCulture": "মোবাইল নম্বর", "isNeededDefault": true}, {"id": "date_of_birth", "hint": "DD/MM/YYYY", "title": "Date of Birth", "family": "bioData", "maxAge": 130, "orderId": 5, "viewType": "AgeOrDob", "fieldName": "date_of_birth", "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "দিন/মাস/বছর", "isMandatory": true, "titleCulture": "জন্ম তারিখ", "isNeededDefault": true, "disableFutureDate": true}, {"id": "gender", "title": "Gender", "family": "bioData", "orderId": 6, "viewType": "SingleSelectionView", "fieldName": "gender", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "male", "name": "Male", "cultureValue": "পুরুষ"}, {"id": "female", "name": "Female", "cultureValue": "নারী"}, {"id": "Other", "name": "Other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "লিঙ্গ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "guardian", "hint": "Drop down list of all registered members from the house", "title": "Guardian Name", "family": "bioData", "orderId": 7, "viewType": "Spinner", "fieldName": "guardian", "isEnabled": true, "visibility": "gone", "hintCulture": "ঘরের সকল নিবন্ধিত সদস্যদের ড্রপডাউন তালিকা", "isMandatory": true, "titleCulture": "মাতা/ অভিভাবকের নাম", "localDataCache": "guardian", "isNeededDefault": false}, {"id": "maritalStatus", "title": "Marital Status", "family": "bioData", "isInfo": "visible", "orderId": 8, "viewType": "SingleSelectionView", "fieldName": "maritalStatus", "infoTitle": "Select single if (Separated/Divorced/Partner deceased)", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "married", "name": "Married", "cultureValue": "বিবাহিত"}, {"id": "single", "name": "Single", "cultureValue": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত)"}, {"id": "unmarried", "name": "Unmarried", "cultureValue": "অবিবাহিত"}], "errorMessage": "Please select a valid option", "titleCulture": "বৈবাহিক অবস্থা", "isNeededDefault": true, "infoTitleCulture": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত) হলে ''একক'' নির্বাচন করুন", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "disability", "title": "Disability", "family": "bioData", "isInfo": "visible", "orderId": 9, "viewType": "SingleSelectionView", "fieldName": "disability", "infoTitle": "Who has great difficulty or cannot see, hear, walk, climb, do things independently", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "absent", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "এই সদস্যের কি কোনো প্রতিবন্ধকতা রয়েছে?", "isNeededDefault": true, "infoTitleCulture": "যার খুব অসুবিধা হয় অথবা সে স্বাধীনভাবে দেখতে, শুনতে, হাঁটতে, আরোহণ করতে, কিছু করতে পারে না", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "is_house_hold_head", "title": "Is Household Head", "family": "bioData", "orderId": 10, "viewType": "CheckBox", "fieldName": "is_house_hold_head", "isEnabled": true, "visibility": "gone", "isMandatory": false, "titleCulture": "খানা প্রধান কিনা", "isNeededDefault": true}, {"id": "qrCard", "title": "Scan QR Code", "viewType": "CardView", "familyOrder": 5.0, "titleCulture": "QR কোড স্ক্যান করুন"}, {"id": "qrCode", "title": "Scan QR Code", "family": "qrCard", "viewType": "QRView", "fieldName": "qrCode", "isEditable": true, "isMandatory": false, "titleCulture": "QR কোড স্ক্যান করুন", "isNeededDefault": false}]}', 'household_member_registration', NULL, true, false, NULL, 1, '2024-02-13 11:30:07.740468+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(102, '{"formLayout":[{"familyOrder":0,"id":"pregnancyDetailsAndHistory","title":"Pregnancy Details & History","titleCulture":"গর্ভাবস্থার বিবরণ এবং ইতিহাস","viewType":"CardView"},{"disableFutureDate":true,"minDays":294,"errorMessage":"This field is required","family":"pregnancyDetailsAndHistory","hint":"DD-MM-YYYY","hintCulture":"দিন-মাস-বছর","id":"lmp","isEnabled":true,"isMandatory":true,"orderId":1,"title":"LMP (Last Menstrual Period)","titleCulture":"শেষ মাসিক শুরুর তারিখ","viewType":"DatePicker","visibility":"visible","fieldName":"lmp","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"TooEarlyTitle","orderId":2,"textLabelColor":"#991b1b","textLabelStyle":"bold","title":"⚠️ Pregnancy Too Early to Assess","titleCulture":"⚠️ গর্ভাবস্থা মূল্যায়নের জন্য খুব প্রাথমিক পর্যায়","viewType":"TextLabel","visibility":"gone","fieldName":"TooEarlyTitle","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"TooEarlyDesc1","orderId":3,"textLabelColor":"#7f1d1d","title":"Pregnancy assessment can only be conducted after 6 weeks from LMP.","titleCulture":"শেষ মাসিক শুরুর তারিখ থেকে ৬ সপ্তাহ পরেই কেবল গর্ভাবস্থা মূল্যায়ন করা সম্ভব।","viewType":"TextLabel","visibility":"gone","fieldName":"TooEarlyDesc1","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"TooEarlyDesc2","orderId":4,"textLabelColor":"#7f1d1d","textLabelStyle":"bold","title":"Please revisit after 6 weeks for complete pregnancy profile assessment.","titleCulture":"সম্পূর্ণ গর্ভাবস্থা প্রোফাইল মূল্যায়নের জন্য দয়া করে ৬ সপ্তাহ পরে আবার আসুন।","viewType":"TextLabel","visibility":"gone","fieldName":"TooEarlyDesc2","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"EDDTitle","isEnabled":false,"orderId":5,"title":"👶 EDD (Expected Date of Delivery)","titleCulture":"সম্ভাব্য প্রসবের তারিখ","hint":"[Auto-calculate]\nDD-MM-YYYY","hintCulture":"দিন-মাস-বছর","viewType":"TextLabel","visibility":"gone","fieldName":"EDDTitle","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"EDD","isEnabled":false,"orderId":5,"textLabelStyle":"bold","title":"","viewType":"TextLabel","visibility":"gone","fieldName":"EDD","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"gestationalWeekTitle","isEnabled":false,"orderId":6,"title":"📅 Gestational Week","titleCulture":"গর্ভ সপ্তাহ","hint":"[Auto-calculate]\n_______ weeks","hintCulture":"[স্বয়ংক্রিয়ভাবে গণনা]\n_______ সপ্তাহ","viewType":"TextLabel","visibility":"gone","fieldName":"gestationalWeekTitle","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"gestationalWeek","isEnabled":false,"orderId":6,"textLabelColor":"#4f46e5","textLabelStyle":"bold","title":"","viewType":"TextLabel","visibility":"gone","fieldName":"gestationalWeek","isNeededDefault":false},{"family":"pregnancyDetailsAndHistory","id":"pregnancyTest","isEnabled":true,"isMandatory":true,"optionsList":[{"cultureValue":"১. হ্যাঁ – গর্ভবতী","id":"Positive","name":"Done- Positive"},{"cultureValue":"২. না","id":"NotDoneYet","name":"Not done yet"}],"orderId":7,"title":"Pregnancy Test","titleCulture":"আপনি কি গর্ভবতী নিশ্চিতকরণ পরীক্ষা করেছেন?","viewType":"Spinner","visibility":"gone","fieldName":"pregnancyTest","isNeededDefault":false},{"condition":[{"greaterThanOrEqual":"2","targetId":"parity","visibility":"visible"},{"lessThanOrEqual":"1","targetId":"livingChildren","visibility":"gone"},{"lessThanOrEqual":"1","targetId":"ageOfLastChild","visibility":"gone"}],"family":"pregnancyDetailsAndHistory","hint":"[Enter number]","hintCulture":"[সংখ্যা লিখুন]","id":"gravida","inputType":2,"isEnabled":true,"isMandatory":true,"minValue":1,"orderId":8,"maxLength":2,"maxValue":30,"title":"Gravida (Number of total pregnancies)","titleCulture":"সর্বমোট গর্ভসংখ্যা (এই গর্ভ সহ)","viewType":"EditText","visibility":"gone","fieldName":"gravida","isNeededDefault":true},{"condition":[{"greaterThanOrEqual":"1","targetId":"livingChildren","visibility":"visible"},{"lessThanOrEqual":"0","targetId":"ageOfLastChild","visibility":"gone"}],"family":"pregnancyDetailsAndHistory","hint":"[Enter number]","hintCulture":"[সংখ্যা লিখুন]","id":"parity","infoTitle":"Include both live and still births","infoTitleCulture":"জীবিত এবং মৃত (stillbirth) উভয় জন্মই অন্তর্ভুক্ত করুন","inputType":2,"isEnabled":true,"isInfo":"visible","isMandatory":true,"orderId":9,"maxLength":2,"maxValue":30,"title":"Parity (Number of total births)","titleCulture":"জন্ম সংখ্যা (মোট সন্তান জন্মদানের সংখ্যা)","viewType":"EditText","visibility":"gone","fieldName":"parity","isNeededDefault":true},{"condition":[{"greaterThanOrEqual":"1","targetId":"ageOfLastChild","visibility":"visible"}],"family":"pregnancyDetailsAndHistory","hint":"[Enter number]","hintCulture":"[সংখ্যা লিখুন]","id":"livingChildren","inputType":2,"isEnabled":true,"isMandatory":true,"orderId":10,"maxLength":2,"maxValue":30,"title":"Number of Living Children","titleCulture":"জীবিত বাচ্চার সংখ্যা","viewType":"EditText","visibility":"gone","fieldName":"livingChildren","isNeededDefault":true},{"disableFutureDate":true,"family":"pregnancyDetailsAndHistory","id":"ageOfLastChild","isEnabled":true,"isMandatory":true,"orderId":11,"hideDob":true,"title":"Age of last child","titleCulture":"সবচেয়ে ছোট সন্তানের বয়স কত?","hint":"DD/MM/YYYY","hintCulture":"দিন/মাস/বছর","viewType":"AgeOrDob","visibility":"gone","fieldName":"ageOfLastChild","isNeededDefault":false}],"time":1771328934559}', 'pwProfile', 101, true, false, NULL, 1, '2026-02-23 04:33:40.106666+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(103, '{"formLayout":[{"familyOrder":1,"id":"ancServicesBirthPreparedness","title":"ANC services and Birth Preparedness","titleCulture":"ANC সেবা এবং প্রসবের প্রস্তুতি","viewType":"CardView"},{"family":"ancServicesBirthPreparedness","id":"ancVisitsOtherProviders","orderId":1,"isSummary":false,"viewType":"EditText","inputType":3,"isMandatory":true,"isEnabled":true,"title":"No. of ANC visits conducted with other providers","titleCulture":"অন্য কোন সেবাকেন্দ্র/সেবাদাতার কাছ থেকে কতবার এএনসি সেবা নিয়েছেন?","errorMessage":"Please enter a valid number","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ মান লিখুন","maxLength":2,"minValue":0,"fieldName":"ancVisitsOtherProviders","isNeededDefault":false},{"familyOrder":2,"id":"pregnancyOutcome","title":"Pregnancy Outcome","titleCulture":"ডেলিভারি রেজিস্ট্রেশন","viewType":"CardView"},{"family":"pregnancyOutcome","id":"pregnancyOutcomeType","orderId":1,"isSummary":false,"viewType":"Spinner","isMandatory":true,"isEnabled":true,"title":"Pregnancy Outcome","titleCulture":"গর্ভাবস্থার ফলাফল","errorMessage":"Please select pregnancy outcome","cultureErrorMessage":"অনুগ্রহ করে গর্ভাবস্থার ফলাফল নির্বাচন করুন","visibility":"visible","optionsList":[{"id":"maternalDeath","name":"Maternal Death","cultureValue":"মাতৃমৃত্যু"},{"id":"liveBirth","name":"Delivery outcome","cultureValue":"প্রসবের ফলাফল"},{"id":"abortion","name":"Abortion","cultureValue":"গর্ভপাত"}],"condition":[{"eq":"abortion","targetId":"abortion","visibility":"visible"},{"eq":"maternalDeath","targetId":"maternalDeath","visibility":"visible"},{"eq":"liveBirth","targetId":"deliveryOutcomes","visibility":"visible"}],"fieldName":"pregnancyOutcomeType","isNeededDefault":true},{"familyOrder":3,"id":"maternalDeath","title":"Maternal Death","titleCulture":"মাতৃমৃত্যু","viewType":"CardView","visibility":"gone"},{"family":"maternalDeath","id":"timeOfDeath","orderId":1,"isSummary":false,"viewType":"Spinner","isEnabled":true,"isMandatory":true,"title":"Time of death","titleCulture":"মৃত্যুর সময়","errorMessage":"Please select time of death","cultureErrorMessage":"অনুগ্রহ করে মৃত্যুর সময় নির্বাচন করুন","visibility":"visible","optionsList":[{"id":"beforeDelivery","name":"Before delivery","cultureValue":"প্রসবের পূর্বে"},{"id":"duringChildbirth","name":"During childbirth","cultureValue":"প্রসবের সময়"},{"id":"within42DaysAfterDelivery","name":"Within 42 days after Delivery","cultureValue":"প্রসবের ৪২ দিনের মধ্যে"}],"condition":[{"eq":"beforeDelivery","targetId":"gestationMonthAtDeath","visibility":"visible"},{"eqList":["duringChildbirth","within42DaysAfterDelivery"],"targetId":"deliveryOutcomes","visibility":"visible"},{"eqList":["beforeDelivery","within42DaysAfterDelivery","duringChildbirth"],"targetId":"causeOfDeath","visibility":"visible"}],"fieldName":"timeOfDeath","isNeededDefault":true},{"family":"maternalDeath","id":"gestationMonthAtDeath","orderId":2,"isSummary":false,"viewType":"EditText","inputType":2,"isMandatory":true,"isEnabled":true,"title":"Gestation month at the time of death","titleCulture":"মৃত্যুর সময় গর্ভকাল (মাস)","errorMessage":"Please enter gestation month","cultureErrorMessage":"অনুগ্রহ করে গর্ভকাল (মাস) লিখুন","visibility":"gone","hint":"Enter gestation month","hintCulture":"গর্ভকাল (মাস) লিখুন","maxLength":2,"minValue":1,"maxValue":10,"fieldName":"gestationMonthAtDeath","isNeededDefault":false},{"family":"maternalDeath","id":"causeOfDeath","orderId":3,"isSummary":false,"isMandatory":true,"viewType":"DialogCheckbox","isEnabled":true,"title":"Cause of death","titleCulture":"মাতৃমৃত্যুর কারণ","errorMessage":"Please select cause of death","cultureErrorMessage":"অনুগ্রহ করে মাতৃমৃত্যুর কারণ নির্বাচন করুন","visibility":"gone","hint":"Cause of death","hintCulture":"মাতৃমৃত্যুর কারণ নির্বাচন করুন","optionsList":[{"id":"excessiveBleeding","name":"Excessive bleeding","cultureValue":"অতিরিক্ত রক্তক্ষরণ"},{"id":"infection","name":"Infection","cultureValue":"সংক্রমণ"},{"id":"hypertensiveDisorder","name":"Hypertensive disorder (Eclampsia)","cultureValue":"উচ্চ রক্তচাপজনিত জটিলতা (ইক্ল্যাম্পসিয়া)"},{"id":"obstructedLabor","name":"Obstructed labor","cultureValue":"বাধাগ্রস্থ প্রসব"},{"id":"uterineRupture","name":"Uterine rupture","cultureValue":"জরায়ু ফেটে যাওয়া"},{"id":"unsafeAbortion","name":"Unsafe abortion","cultureValue":"অনিরাপদ গর্ভপাত"},{"id":"severeAnemia","name":"Severe Anemia","cultureValue":"মারাত্মক রক্তস্বল্পতা"},{"id":"otherMedicalComplications","name":"Other medical complications","cultureValue":"অন্যান্য চিকিৎসাজনিত জটিলতা"}],"condition":[],"fieldName":"causeOfDeath","isNeededDefault":false},{"familyOrder":4,"id":"abortion","title":"Abortion","titleCulture":"গর্ভপাত","viewType":"CardView","visibility":"gone"},{"family":"abortion","id":"gestationMonthAtAbortion","orderId":1,"isSummary":false,"viewType":"EditText","inputType":2,"isEnabled":true,"isMandatory":true,"title":"Gestation month at the time of abortion","titleCulture":"গর্ভপাতের সময় গর্ভকাল মাস","errorMessage":"Please enter gestation month (must be less than 6 months)","cultureErrorMessage":"অনুগ্রহ করে গর্ভকাল (মাস) লিখুন (৬ মাসের কম হতে হবে)","visibility":"visible","hint":"Enter gestation month","hintCulture":"গর্ভকাল (মাস) লিখুন","maxLength":1,"minValue":1,"maxValue":5,"fieldName":"gestationMonthAtAbortion","isNeededDefault":false},{"family":"abortion","id":"typeOfAbortion","orderId":2,"isSummary":false,"isMandatory":true,"viewType":"SingleSelectionView","isEnabled":true,"title":"Type of Abortion","titleCulture":"গর্ভপাতের ধরন","errorMessage":"Please select type of abortion","cultureErrorMessage":"গর্ভপাতের ধরন নির্বাচন করুন","visibility":"visible","optionsList":[{"id":"spontaneous","name":"Spontaneous","cultureValue":"অনাকাঙ্খিত গর্ভপাত"},{"id":"induced","name":"Induced","cultureValue":"ইচ্ছাকৃতভাবে/চিকিৎসার মাধ্যমে গর্ভপাত"}],"condition":[],"fieldName":"typeOfAbortion","isNeededDefault":false},{"familyOrder":5,"id":"deliveryOutcomes","title":"Delivery outcomes","titleCulture":"প্রসবের ফলাফল","viewType":"CardView","visibility":"gone"},{"family":"deliveryOutcomes","id":"deliveryOutcome","orderId":1,"isSummary":false,"viewType":"TextLabel","isMandatory":false,"isEnabled":true,"title":"Delivery outcome","titleCulture":"প্রসবের ফলাফল","visibility":"visible","fieldName":"deliveryOutcome","isNeededDefault":false},{"family":"deliveryOutcomes","id":"liveBirthNumbers","orderId":2,"isSummary":false,"viewType":"EditText","inputType":2,"isMandatory":true,"isEnabled":true,"title":"Live Birth","titleCulture":"জীবিত শিশু জন্মের সংখ্যা","errorMessage":"Please enter number of live births","cultureErrorMessage":"অনুগ্রহ করে জীবিত শিশুর সংখ্যা লিখুন","visibility":"visible","hint":"Enter number","hintCulture":"সংখ্যা লিখুন","maxLength":1,"minValue":0,"maxValue":4,"condition":[],"fieldName":"liveBirthNumbers","isNeededDefault":false},{"family":"deliveryOutcomes","id":"stillbirthNumbers","orderId":3,"isSummary":false,"viewType":"EditText","inputType":2,"isMandatory":true,"isEnabled":true,"title":"Stillbirth","titleCulture":"মৃত শিশু জন্মের সংখ্যা","errorMessage":"Please enter number of stillbirths","cultureErrorMessage":"অনুগ্রহ করে মৃত শিশুর সংখ্যা লিখুন","visibility":"visible","hint":"Enter number","hintCulture":"সংখ্যা লিখুন","maxLength":1,"minValue":0,"maxValue":4,"fieldName":"stillbirthNumbers","isNeededDefault":false},{"family":"deliveryOutcomes","id":"placeOfDelivery","orderId":4,"isSummary":false,"isMandatory":true,"viewType":"SingleSelectionView","isEnabled":true,"title":"Place of delivery","titleCulture":"প্রসবের স্থান","errorMessage":"Please select place of delivery","cultureErrorMessage":"অনুগ্রহ করে প্রসবের স্থান নির্বাচন করুন","visibility":"visible","optionsList":[{"id":"home","name":"Home","cultureValue":"বাড়িতে"},{"id":"govtHealthFacility","name":"Government Health Facility","cultureValue":"সরকারি স্বাস্থ্যকেন্দ্রে"},{"id":"privateFacility","name":"Private facility","cultureValue":"বেসরকারি স্বাস্থ্যকেন্দ্রে"}],"condition":[],"fieldName":"placeOfDelivery","isNeededDefault":false},{"family":"deliveryOutcomes","id":"dateOfDelivery","orderId":5,"isSummary":false,"isMandatory":true,"viewType":"DatePicker","isEnabled":true,"title":"Date of delivery","titleCulture":"প্রসবের তারিখ","errorMessage":"Please select date of delivery","cultureErrorMessage":"অনুগ্রহ করে প্রসবের তারিখ নির্বাচন করুন","visibility":"visible","hint":"Select date","hintCulture":"তারিখ নির্বাচন করুন","disableFutureDate":true,"fieldName":"dateOfDelivery","isNeededDefault":false},{"family":"deliveryOutcomes","id":"modeOfDelivery","orderId":6,"isSummary":false,"isMandatory":true,"viewType":"SingleSelectionView","isEnabled":true,"title":"Mode of Delivery","titleCulture":"প্রসবের পদ্ধতি","errorMessage":"Please select mode of delivery","cultureErrorMessage":"অনুগ্রহ করে প্রসবের পদ্ধতি নির্বাচন করুন","visibility":"visible","optionsList":[{"id":"normalDelivery","name":"Normal Delivery","cultureValue":"স্বাভাবিক"},{"id":"assistedDelivery","name":"Assisted Delivery","cultureValue":"প্রসবে সহায়তা নিয়ে প্রসব করাতে হয়েছে (ভ্যাকুয়াম কাপ বা ফোরসেপ ব্যবহার করে প্রসব)"},{"id":"cesareanSection","name":"Cesarean Section","cultureValue":"সিজারিয়ান"}],"fieldName":"modeOfDelivery","isNeededDefault":false},{"family":"deliveryOutcomes","id":"birthAttendant","orderId":7,"isSummary":false,"isMandatory":true,"viewType":"Spinner","isEnabled":true,"title":"Birth Attendant","titleCulture":"প্রসবের সহায়তাকারী","errorMessage":"Please select birth attendant","cultureErrorMessage":"অনুগ্রহ করে প্রসবের সহায়তাকারী নির্বাচন করুন","visibility":"gone","optionsList":[{"id":"fwv","name":"FWV (Family welfare visitor)","cultureValue":"এফ ডাব্লিউ ভি"},{"id":"csba","name":"CSBA (Community Based Skilled Birth Attendant)","cultureValue":"সি এস বি এ"},{"id":"healthWorker","name":"Health worker","cultureValue":"স্বাস্থ্যকর্মী"},{"id":"nurse","name":"Nurse","cultureValue":"নার্স"},{"id":"midwife","name":"Midwife","cultureValue":"মিডওয়াইফ"},{"id":"doctor","name":"Doctor","cultureValue":"ডাক্তার"},{"id":"untrainedBirthAttendant","name":"Untrained Birth attendant","cultureValue":"অপ্রশিক্ষিত ধাত্রী"},{"id":"other","name":"Other","cultureValue":"অন্যান্য"}],"fieldName":"birthAttendant","isNeededDefault":false},{"family":"deliveryOutcomes","id":"anyComplicationsDuringDelivery","orderId":8,"isSummary":false,"isMandatory":true,"viewType":"SingleSelectionView","isEnabled":true,"title":"Any complications during delivery?","titleCulture":"প্রসব কালীন কোন জটিলতা হয়েছিল কিনা","errorMessage":"Please select if there were any complications","cultureErrorMessage":"অনুগ্রহ করে প্রসবকালীন জটিলতা থাকলে নির্বাচন করুন","visibility":"visible","optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"optionType":"boolean","condition":[{"eq":"yes","targetId":"complicationsDuringDelivery","visibility":"visible"}],"fieldName":"anyComplicationsDuringDelivery","isNeededDefault":true},{"family":"deliveryOutcomes","id":"complicationsDuringDelivery","orderId":9,"isSummary":false,"viewType":"DialogCheckbox","isMandatory":true,"isEnabled":true,"title":"Complications during delivery","titleCulture":"প্রসবকালীন জটিলতা","errorMessage":"Please select complications","cultureErrorMessage":"অনুগ্রহ করে জটিলতা নির্বাচন করুন","visibility":"gone","hint":"Complications","hintCulture":"জটিলতা","optionsList":[{"id":"excessiveBleeding","name":"Excessive bleeding","cultureValue":"অতিরিক্ত রক্তক্ষরণ"},{"id":"convulsions","name":"Convulsions","cultureValue":"খিঁচুনি"},{"id":"prolongedLabor","name":"Prolonged labor","cultureValue":"বিলম্বিত প্রসব"},{"id":"obstructedLabor","name":"Obstructed labor","cultureValue":"বাধাগ্রস্ত প্রসব"},{"id":"multipleBirths","name":"Multiple births","cultureValue":"জমজ প্রসব"},{"id":"retainedPlacenta","name":"Retained Placenta","cultureValue":"প্ল্যাসেন্টা আটকে থাকা"},{"id":"other","name":"Other","cultureValue":"অন্যান্য"},{"id":"dontKnow","name":"Don''t know","cultureValue":"জানা নেই"}],"fieldName":"complicationsDuringDelivery","isNeededDefault":false},{"familyOrder":6,"id":"counsellingAdverseEvent","isSummary":true,"title":"Counselling in case of adverse event","titleCulture":"প্রতিকূল ঘটনার ক্ষেত্রে কাউন্সেলিং","viewType":"CardView"},{"family":"counsellingAdverseEvent","id":"counsellingEmotionalSupport","orderId":1,"isSummary":true,"viewType":"Instruction","isMandatory":false,"isEnabled":true,"title":"Emotional Support","titleCulture":"মানসিক সহায়তা","visibility":"visible","instructions":["I am very sorry for your loss. I know this is an incredibly difficult time for you and your family. What you are feeling right now - whether it''s sadness, anger, confusion, or numbness - all of these feelings are completely normal. There is no right or wrong way to grieve.","It''s important that you allow yourself to feel these emotions. Don''t hold them inside. Talk to your partner, your family, or someone you trust about how you''re feeling. Some days will be harder than others, and that''s okay. Healing takes time, and everyone heals at their own pace.","If you feel comfortable, you can also connect with other mothers who have experienced similar losses. There are support groups available that can help. And if you ever feel overwhelmed or need professional support, please don''t hesitate to reach out. We are here to help you.","Remember, seeking help is a sign of strength, not weakness. Your feelings matter, and you deserve support during this difficult time."],"instructionsCulture":["আমি আপনার ক্ষতির জন্য আন্তরিকভাবে দুঃখিত। আমি জানি, এই সময়টা আপনার এবং আপনার পরিবারের জন্য খুবই কঠিন।","এই মুহূর্তে আপনি যা অনুভব করছেন- দুঃখ, রাগ, বিভ্রান্তি বা কিছুই অনুভব না হওয়া এগুলো সবই স্বাভাবিক। শোক প্রকাশের কোনো নির্দিষ্ট সঠিক বা ভুল উপায় নেই।","আপনার অনুভূতিগুলো চেপে না রেখে নিজেকে সেগুলো অনুভব করতে দিন। আপনার সঙ্গী, পরিবার বা বিশ্বাসযোগ্য কারো সাথে আপনার অনুভূতি নিয়ে কথা বলুন। কিছু দিন অন্য দিনের চেয়ে বেশি কঠিন লাগতে পারে এটা স্বাভাবিক। সুস্থ হতে সময় লাগে, আর প্রত্যেকে নিজের মতো করে ধীরে ধীরে ভালো হয়।","আপনি যদি স্বাচ্ছন্দ্যবোধ করেন, তাহলে এমন অন্য মায়েদের সাথেও যোগাযোগ করতে পারেন যারা একই ধরনের ক্ষতির মধ্য দিয়ে গেছেন। এ ধরনের সহায়ক গ্রুপ অনেক সময় উপকার করে। আর যদি কখনো খুব বেশি কষ্ট লাগে বা পেশাগত সহায়তা প্রয়োজন মনে হয়, সাহায্য চাইতে দ্বিধা করবেন না। আমরা আপনার পাশে আছি।","মনে রাখবেন, সাহায্য চাওয়া দুর্বলতার নয়, বরং শক্তির লক্ষণ। আপনার অনুভূতির গুরুত্ব আছে, এবং এই কঠিন সময়ে আপনার সহায়তা পাওয়ার অধিকার আছে।"],"fieldName":"counsellingEmotionalSupport","isNeededDefault":false},{"family":"counsellingAdverseEvent","id":"counsellingFuturePregnancyPlanning","orderId":2,"isSummary":true,"viewType":"Instruction","isMandatory":false,"isEnabled":true,"title":"Future Pregnancy Planning","titleCulture":"ভবিষ্যত গর্ভাবস্থার পরিকল্পনা","visibility":"visible","instructions":["I know this may be difficult to think about right now, but I want to talk to you about family planning for your future health and wellbeing","It''s very important to wait at least 6 months before becoming pregnant again. Your body needs this time to heal completely, both physically and emotionally. Becoming pregnant too soon can increase risks for you and your future baby.","To prevent pregnancy during this time, I recommend using a family planning method. We have several options available: IUD, contraceptive pills, injections, condoms, and other methods. We can discuss which method would work best for you based on your health and preferences. All of these methods are safe and effective.","Remember, you can become pregnant again even before your periods return, so it''s important to start family planning right away if you don''t want to conceive immediately.","When you and your family decide you''re ready to try for another pregnancy, please come see us first. We''ll make sure you''re taking folic acid tablets, eating well, and managing any health conditions. We''ll also help you register for antenatal care as early as possible in your next pregnancy - ideally within the first 3 months - so we can monitor you closely and ensure a healthy pregnancy."],"instructionsCulture":["আপা, আমি বুঝতে পারছি এই সময়টা আপনার জন্য খুব কঠিন। তারপরও আপনার ভবিষ্যতের সুস্থতার জন্য একটা গুরুত্বপূর্ণ কথা বলি—\nএখন অন্তত ৬ মাস গর্ভধারণ না করা খুব জরুরি। এতে আপনার শরীর ও মন ভালোভাবে সুস্থ হওয়ার সময় পাবে। তাড়াতাড়ি গর্ভধারণ করলে আপনার ও পরবর্তী বাচ্চার জন্য ঝুঁকি বাড়বে। তাই এই সময়টা নিরাপদ রাখতে একটা পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করা খুব দরকার—যেমন: কপার-টি, পিল, ইনজেকশন বা কনডম। আপনি চাইলে আমি আপনার জন্য সবচেয়ে সহজ ও ভালো পদ্ধতিটা বেছে নিতে সাহায্য করতে পারি।","একটা গুরুত্বপূর্ণ বিষয়—মাসিক শুরু না হলেও গর্ভধারণ হতে পারে, তাই দেরি না করে এখন থেকেই পদ্ধতি শুরু করা ভালো।","আপা, যখন আপনি আবার বাচ্চা নিতে প্রস্তুত হবেন, তার আগে একবার আমাদের সাথে যোগাযোগ করবেন। তখন আমরা নিশ্চিত করব—আপনি ঠিকভাবে ফলিক অ্যাসিড খাচ্ছেন, ভালো খাবার নিচ্ছেন, আর শুরু থেকেই (প্রথম ৩ মাসের মধ্যে) নিয়মিত চেকআপ করছেন।","আপনার সুস্থতা আগে—সঠিক সময়ে সঠিক সিদ্ধান্ত নিলে ভবিষ্যতে মা ও বাচ্চা দুজনই নিরাপদ থাকবে।"],"fieldName":"counsellingFuturePregnancyPlanning","isNeededDefault":false}]}', 'pregnancyOutcome', 102, true, false, NULL, 1, '2026-02-23 04:33:40.106+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(21, '{"time": 1772173111827, "formLayout": [{"id": "pncChild", "title": "Child Details", "orderId": 1, "viewType": "CardView", "familyOrder": 0, "titleCulture": ""}, {"id": "congenitalDefect", "title": "Does the child have any congenital defect?", "family": "pncChild", "orderId": 2, "viewType": "SingleSelectionView", "condition": [], "fieldName": "congenitalDefect", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "শিশুর কি কোনো জন্মগত ত্রুটি আছে কিনা?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "weight", "hint": "", "title": "Weight", "family": "pncChild", "orderId": 3, "maxValue": 30, "minValue": 0, "viewType": "EditText", "fieldName": "weight", "inputType": 8192, "isEnabled": true, "maxLength": 4, "visibility": "visible", "hintCulture": "", "isMandatory": true, "errorMessage": "Please select a valid option", "titleCulture": "ওজন (কেজি)", "isNeededDefault": true, "unitMeasurement": "kg", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "childFeedLast24Hrs", "hint": "Food", "title": "What was the child fed in the last 24 hours?", "family": "pncChild", "orderId": 4, "viewType": "DialogCheckbox", "fieldName": "childFeedLast24Hrs", "isEnabled": true, "isSummary": true, "visibility": "visible", "contextRule": {"context": "ageMonths", "whenUnknown": "show", "lessThanOrEqual": 18}, "hintCulture": "খাবার", "isMandatory": true, "optionsList": [{"id": 0, "name": "Mother''s breast milk", "value": "mothersBreastMilk", "cultureValue": "মায়ের দুধ"}, {"id": 1, "name": "Cow/Goat milk", "value": "cowgoatMilk", "cultureValue": "গরু-ছাগলের দুধ"}, {"id": 2, "name": "Formula milk", "value": "formulaMilk", "cultureValue": "ফর্মুলা দুধ"}, {"id": 3, "name": "Semolina", "value": "semolina", "cultureValue": "সুজি"}, {"id": 4, "name": "Rice powder", "value": "ricePowder", "cultureValue": "চালের গুঁড়া"}, {"id": 5, "name": "Family Food", "value": "familyFood", "cultureValue": "পারিবারিক খাবার"}, {"id": 6, "name": "Other", "value": "other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "গত ২৪ ঘন্টায় শিশুকে কী কী খাওয়ানো হয়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "hrsBreastFed", "hint": "", "title": "Within how many hours after birth was breastfed?", "family": "pncChild", "orderId": 6, "viewType": "EditText", "fieldName": "hrsBreastFed", "inputType": 2, "isEnabled": true, "isSummary": true, "visibility": "gone", "contextRule": {"context": "ageMonths", "whenUnknown": "hide", "lessThanOrEqual": 3}, "hintCulture": "", "isMandatory": true, "errorMessage": "Please select a valid option", "titleCulture": "প্রসবের কত ঘণ্টার মধ্যে মায়ের বুকের দুধ খাওয়ানো হয়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "monthAdditionalFeedGiven", "hint": "", "title": "At what month was additional food started?", "family": "pncChild", "orderId": 7, "viewType": "Spinner", "fieldName": "monthAdditionalFeedGiven", "inputType": 2, "isEnabled": true, "isSummary": true, "visibility": "gone", "contextRule": {"context": "ageMonths", "greaterThan": 6, "whenUnknown": "hide", "lessThanOrEqual": 11}, "hintCulture": "", "isMandatory": true, "optionsList": [{"id": "7", "name": "7 Months", "cultureValue": "৭ মাসে"}, {"id": "8", "name": "8 Months", "cultureValue": "৮ মাসে"}, {"id": "9", "name": "9 Months", "cultureValue": "৯ মাসে"}], "errorMessage": "Please select a valid option", "titleCulture": "শিশুকে  বাড়তি খাবার কত মাসে শুরু করা হয়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "childBreastFeeding", "title": "Is the child breastfeeding?", "family": "pncChild", "orderId": 8, "viewType": "SingleSelectionView", "fieldName": "childBreastFeeding", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "gone", "contextRule": {"context": "ageMonths", "greaterThan": 11, "whenUnknown": "hide"}, "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": " শিশু মায়ের বুকের দুধ খাচ্ছে কি না?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "additionalFood24Hrs", "title": "In the past 24 hours, was the child given additional food?", "family": "pncChild", "orderId": 9, "viewType": "SingleSelectionView", "fieldName": "additionalFood24Hrs", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "gone", "contextRule": {"context": "ageMonths", "greaterThan": 11, "whenUnknown": "hide"}, "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "গত ২৪ ঘন্টায় শিশুকে কোনো বাড়তি খাবার দেওয়া হয়েছে কি?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "receivedVaccine", "title": "Has the child received vaccines?", "family": "pncChild", "orderId": 10, "viewType": "SingleSelectionView", "fieldName": "receivedVaccine", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "gone", "contextRule": {"context": "ageMonths", "greaterThan": 18, "whenUnknown": "hide"}, "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "শিশু টিকা নিয়েছে কিনা?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ মান লিখুন"}, {"id": "dewormingMedicine", "title": "Has the child taken deworming medicine?", "family": "pncChild", "orderId": 11, "viewType": "SingleSelectionView", "fieldName": "dewormingMedicine", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "gone", "contextRule": {"context": "ageMonths", "greaterThan": 11, "whenUnknown": "hide"}, "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "শিশু  কৃমিনাশক ওষুধ খেয়েছি কি?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "anyIllness", "title": "Any Illness/Complications", "family": "pncChild", "orderId": 12, "viewType": "SingleSelectionView", "condition": [{"eq": "yes", "targetId": "childIllnessType", "visibility": "visible"}, {"eq": "yes", "targetId": "childReferral", "visibility": "visible"}, {"eq": "no", "targetId": "childReferralFacilityType", "visibility": "gone"}], "fieldName": "anyIllness", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "কোনো রোগ বা জটিলতা আছে কি?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "childIllnessType", "title": "If any complication, specify", "family": "pncChild", "isInfo": "gone", "orderId": 13, "viewType": "DialogCheckbox", "condition": [], "fieldName": "childIllnessType", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "errorMessage": "Please select a valid option", "titleCulture": "কোনো জটিলতা থাকলে লিখুন", "localDataCache": "childIllnessType", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "childReferral", "title": "Has referral been made?", "family": "pncChild", "orderId": 14, "viewType": "SingleSelectionView", "condition": [{"eq": "yes", "targetId": "childReferralFacilityType", "visibility": "visible"}], "fieldName": "childReferral", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফার করা হয়েছে কিনা?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "childReferralFacilityType", "title": "Referral place", "family": "pncChild", "orderId": 15, "viewType": "Spinner", "condition": [], "fieldName": "childReferralFacilityType", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "gone", "isMandatory": false, "optionsList": [{"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "governmentHospital", "name": "Government Hospital", "cultureValue": "সরকারি হাসপাতাল"}, {"id": "upazilaHealthComplex", "name": "Upazila Health Complex", "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"}, {"id": "privateHospital", "name": "Private Hospital/Clinic", "cultureValue": "বেসরকারি হাসপাতাল/ক্লিনিক"}, {"id": "hwc", "name": "Health & Family Welfare Center", "cultureValue": "স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"}, {"id": "communityClinic", "name": "Community Clinic", "cultureValue": "কমিউনিটি ক্লিনিক"}], "defaultValue": null, "errorMessage": "Please select Referral Facility", "titleCulture": "রেফারেলের স্থান", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে রেফারের জন্য স্বাস্থ্যকেন্দ্র নির্বাচন করুন"}]}', 'pncChild', 4, true, false, NULL, 1, '2024-06-11 09:43:51.247947+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(23, '{"formLayout": [{"id": "medicalHistoryPhysicalExamination", "title": "Medical History, Physical Examination & Vitals", "viewType": "CardView", "familyOrder": 0, "titleCulture": "চিকিৎসার ইতিহাস, শারীরিক পরীক্ষা এবং গুরুত্বপূর্ণ লক্ষণসমূহ"}, {"id": "previousPregnancyComplications", "hint": "Complications", "title": "Any complication during all previous pregnancies", "visit": "FIRST", "family": "medicalHistoryPhysicalExamination", "orderId": 0, "viewType": "DialogCheckbox", "fieldName": "previousPregnancyComplications", "isEnabled": true, "isSummary": false, "visibility": "visible", "hintCulture": "জটিলতা", "isMandatory": true, "optionsList": [{"id": 0, "name": "Abortion/MR", "value": "abortion_mr", "cultureValue": "গর্ভপাত/এম আর"}, {"id": 1, "name": "Stillbirth", "value": "stillbirth", "cultureValue": "মৃত প্রসব"}, {"id": 2, "name": "Caesarean operation", "value": "caesarean_operation", "cultureValue": "সিজারিয়ান অপারেশন"}, {"id": 3, "name": "Convulsions", "value": "convulsions", "cultureValue": "খিচুনি"}, {"id": 4, "name": "Postpartum hemorrhage", "value": "postpartum_hemorrhage", "cultureValue": "প্রসব পরবর্তি রক্ত ক্ষরণ"}, {"id": 5, "name": "Assisted Delivery", "value": "assisted_delivery", "cultureValue": "প্রসবে সহায়তা নিয়ে প্রসব করাতে হয়েছে"}, {"id": 6, "name": "Preterm birth", "value": "preterm_birth", "cultureValue": "সময়ের আগে প্রসব"}, {"id": 7, "name": "Gestational diabetes", "value": "gestational_diabetes", "cultureValue": "গর্ভকালীন ডায়াবেটিস"}, {"id": 8, "name": "Severe anemia", "value": "severe_anemia", "cultureValue": "মারাত্মক রক্তস্বল্পতা"}, {"id": 9, "name": "None", "value": "none", "cultureValue": "না (উপরের কোনোটি নয়)"}], "errorMessage": "Please select a valid option", "titleCulture": "পূর্বে গর্ভধারনের সময় কোনো সমস্যা হয়েছিলো কি?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "pregnantWomanExistingIllness", "hint": "Illness", "title": "Pregnant woman has any existing illness", "family": "medicalHistoryPhysicalExamination", "orderId": 1, "viewType": "DialogCheckbox", "fieldName": "pregnantWomanExistingIllness", "isEnabled": true, "isSummary": false, "visibility": "visible", "hintCulture": "রোগ", "isMandatory": true, "optionsList": [{"id": 0, "name": "HTN", "value": "htn", "cultureValue": "উচ্চ রক্তচাপ"}, {"id": 1, "name": "DM", "value": "dm", "cultureValue": "ডায়াবেটিস"}, {"id": 2, "name": "Heart Disease", "value": "heartDisease", "cultureValue": "হৃদরোগ"}, {"id": 3, "name": "Tuberculosis", "value": "tuberculosis", "cultureValue": "যক্ষ্মা"}, {"id": 4, "name": "Asthma", "value": "asthma", "cultureValue": "হাঁপানি"}, {"id": 5, "name": "Kidney Disease", "value": "kidneyDisease", "cultureValue": "কিডনি রোগ"}, {"id": 6, "name": "Thyroid disease", "value": "thyroidDisease", "cultureValue": "থাইরয়েড রোগ"}, {"id": 7, "name": "None", "value": "none", "cultureValue": "কোনো রোগ নাই"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মায়ের আগে থেকে কি কি দীর্ঘমেয়াদী রোগ আছে", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "pregnantWomanOnTreatment", "hint": "Treatment", "title": "Pregnant woman on treatment for any existing illness", "family": "medicalHistoryPhysicalExamination", "orderId": 2, "viewType": "DialogCheckbox", "fieldName": "pregnantWomanOnTreatment", "isEnabled": true, "isSummary": false, "visibility": "gone", "hintCulture": "চিকিৎসা", "isMandatory": true, "optionsList": [{"id": -1, "name": "Not taking any treatment", "value": "none", "cultureValue": "কোনো চিকিৎসা গ্রহণ করছেন না"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মা আগের কোন রোগের চিকিৎসা নিচ্ছেন", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "height", "title": "Height", "visit": "FIRST", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "naValue": 0, "orderId": 3, "maxValue": 300, "minValue": 50, "viewType": "EditText", "fieldName": "height", "infoTitle": "0 - If height could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid height", "titleCulture": "উচ্চতা", "isNeededDefault": false, "unitMeasurement": "cm", "infoTitleCulture": "0 - যদি উচ্চতা পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে উচ্চতার বৈধ মান লিখুন"}, {"id": "weight", "title": "Weight", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "naValue": 0, "orderId": 4, "maxValue": 250, "minValue": 10, "viewType": "EditText", "fieldName": "weight", "infoTitle": "0 - If weight could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 6, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid weight", "titleCulture": "ওজন", "isNeededDefault": false, "unitMeasurement": "kg", "infoTitleCulture": "0 - যদি ওজন পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে ওজনের বৈধ মান লিখুন"}, {"id": "bmi", "title": "BMI", "visit": "FIRST", "family": "medicalHistoryPhysicalExamination", "viewType": "InformationLabel", "fieldName": "bmi", "isSummary": false, "titleCulture": "বি.এম.আই", "backgroundColor": "#FDF4F0", "isNeededDefault": false}, {"id": "bloodPressure", "title": "Blood Pressure", "family": "medicalHistoryPhysicalExamination", "orderId": 6, "viewType": "TextLabel", "fieldName": "bloodPressure", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": false, "titleCulture": "রক্তচাপ", "isNeededDefault": false}, {"id": "systolic", "title": "Systolic", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "naValue": 0, "orderId": 6, "maxValue": 260, "minValue": 50, "viewType": "EditText", "fieldName": "systolic", "infoTitle": "0 - If BP could not be measured", "inputType": 3, "isEnabled": true, "isSummary": false, "maxLength": 3, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid systolic value", "titleCulture": "সিস্টোলিক", "isNeededDefault": false, "unitMeasurement": "mmHg", "infoTitleCulture": "0 - যদি রক্তচাপ পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের বৈধ সিস্টোলিক মান লিখুন"}, {"id": "diastolic", "title": "Diastolic", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "naValue": 0, "orderId": 6, "maxValue": 180, "minValue": 20, "viewType": "EditText", "fieldName": "diastolic", "infoTitle": "0 - If BP could not be measured", "inputType": 3, "isEnabled": true, "isSummary": false, "maxLength": 3, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid diastolic value", "titleCulture": "ডায়াস্টোলিক", "isNeededDefault": false, "unitMeasurement": "mmHg", "infoTitleCulture": "0 - যদি রক্তচাপ পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের বৈধ ডায়াস্টোলিক মান লিখুন"}, {"id": "edema", "title": "Edema (To check on face / hands /feet)", "family": "medicalHistoryPhysicalExamination", "orderId": 7, "viewType": "SingleSelectionView", "condition": [], "fieldName": "edema", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "hide", "greaterThanOrEqual": 12}, "isMandatory": true, "optionsList": [{"id": "present", "name": "Present", "cultureValue": "রয়েছে"}, {"id": "absent", "name": "Absent", "cultureValue": "নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "ইডিমা", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "temperature", "title": "Temperature", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "naValue": 0, "orderId": 6, "maxValue": 113, "minValue": 86, "viewType": "EditText", "fieldName": "temperature", "infoTitle": "0 - If temperature could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid temperature", "titleCulture": "তাপমাত্রা", "isNeededDefault": false, "unitMeasurement": "°F", "infoTitleCulture": "0 - যদি তাপমাত্রা পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে বৈধ তাপমাত্রার মান লিখুন"}, {"id": "pulse", "title": "Pulse", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "naValue": 0, "orderId": 4, "maxValue": 150, "minValue": 20, "viewType": "EditText", "fieldName": "pulse", "infoTitle": "0 - If pulse could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid pulse", "titleCulture": "নাড়ির গতি(প্রতি মিনিটে )", "isNeededDefault": false, "unitMeasurement": "bpm", "infoTitleCulture": "0 - যদি নাড়ির গতি পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে নাড়ির গতির বৈধ মান লিখুন"}, {"id": "fundalHeight", "title": "Fundal Height", "family": "medicalHistoryPhysicalExamination", "isInfo": "visible", "orderId": 8, "maxValue": 50, "minValue": 0, "viewType": "EditText", "fieldName": "fundalHeight", "infoTitle": "0 - If fundal height could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "hide", "greaterThanOrEqual": 24}, "isMandatory": true, "errorMessage": "Please enter a valid fundal height", "titleCulture": "জরায়ুর উচচতা (সেমি)", "isNeededDefault": false, "unitMeasurement": "cm", "infoTitleCulture": "0 - যদি জরায়ুর উচ্চতা পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে জরায়ুর উচ্চতার বৈধ মান লিখুন"}, {"id": "pointOfCareInvestigations", "title": "Point-of-Care Investigations", "viewType": "CardView", "familyOrder": 1, "titleCulture": "প্যাথলজিক্যাল পরীক্ষা"}, {"id": "hemoglobin", "title": "Hemoglobin (Hb)", "family": "pointOfCareInvestigations", "isInfo": "visible", "orderId": 1, "maxValue": 25, "minValue": 0, "viewType": "EditText", "fieldName": "hemoglobin", "infoTitle": "0 - If Hb could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid hemoglobin value", "titleCulture": "হিমোগ্লোবিন(gm/dl) - রক্ত পরীক্ষা", "isNeededDefault": false, "unitMeasurement": "g/dL", "infoTitleCulture": "0 - যদি হিমোগ্লোবিন (Hb) পরিমাপ করা না যায়", "cultureErrorMessage": "অনুগ্রহ করে হিমোগ্লোবিন পরীক্ষার বৈধ মান লিখুন"}, {"id": "bloodSugar", "title": "Blood Sugar", "family": "pointOfCareInvestigations", "orderId": 5, "viewType": "SingleSelectionView", "fieldName": "bloodSugar", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "fasting", "name": "Fasting", "cultureValue": "ফাস্টিং"}, {"id": "random", "name": "Random", "cultureValue": "র‍্যান্ডম"}], "errorMessage": "Please select a valid option", "titleCulture": "রক্তে গ্লুকোজ পরীক্ষার ধরন", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "bloodSugarFasting", "title": "Fasting", "family": "pointOfCareInvestigations", "isInfo": "visible", "naValue": 0, "orderId": 3, "maxValue": 33, "minValue": 0.6, "viewType": "EditText", "fieldName": "bloodSugarFasting", "infoTitle": "0 - If blood sugar could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "gone", "isMandatory": true, "errorMessage": "Please enter a valid fasting blood sugar value", "titleCulture": "ফাস্টিং", "isNeededDefault": false, "unitMeasurement": "mmol/L", "infoTitleCulture": "0 - যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়"}, {"id": "bloodSugarRandom", "title": "Random", "family": "pointOfCareInvestigations", "isInfo": "visible", "naValue": 0, "orderId": 4, "maxValue": 33, "minValue": 0.6, "viewType": "EditText", "fieldName": "bloodSugarRandom", "infoTitle": "0 - If blood sugar could not be measured", "inputType": 8192, "isEnabled": true, "isSummary": false, "maxLength": 5, "visibility": "gone", "isMandatory": true, "errorMessage": "Please enter a valid random blood sugar value", "titleCulture": "র‍্যান্ডম", "isNeededDefault": false, "unitMeasurement": "mmol/L", "infoTitleCulture": "0 - যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়"}, {"id": "urinaryAlbumin", "title": "Urinary Albumin", "family": "pointOfCareInvestigations", "orderId": 5, "viewType": "SingleSelectionView", "fieldName": "urinaryAlbumin", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Present", "cultureValue": "রয়েছে"}, {"id": "absent", "name": "Absent", "cultureValue": "নেই"}, {"id": "NA", "name": "N/A", "cultureValue": "প্রযোজ্য নয়"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রস্রাব পরীক্ষায় অ্যালবুমিন আছে কিনা", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "urinaryBilirubin", "title": "Urinary Bilirubin", "family": "pointOfCareInvestigations", "orderId": 7, "viewType": "SingleSelectionView", "fieldName": "urinaryBilirubin", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Present", "cultureValue": "রয়েছে"}, {"id": "absent", "name": "Absent", "cultureValue": "নেই"}, {"id": "NA", "name": "N/A", "cultureValue": "প্রযোজ্য নয়"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রস্রাব পরীক্ষায় বিলিরুবিন আছে কি না", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "vaccinationAndSupplements", "title": "Vaccination and Supplements", "viewType": "CardView", "familyOrder": 2, "titleCulture": "টিকা এবং সম্পূরক"}, {"id": "ttTdCompleted", "title": "TT/TD completed", "family": "vaccinationAndSupplements", "orderId": 1, "viewType": "SingleSelectionView", "fieldName": "ttTdCompleted", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "আপনার কি টিটি টিকা ডোজ সম্পূর্ণ করা আছে?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "folicAcidTablets", "title": "Folic Acid Tablets", "family": "vaccinationAndSupplements", "orderId": 1, "viewType": "TextLabel", "fieldName": "folicAcidTablets", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "show", "lessThanOrEqual": 12}, "isMandatory": false, "titleCulture": "ফলিক এসিড বড়ির তথ্য", "isNeededDefault": false}, {"id": "folicAcidTotalConsumed", "hint": "Total Consumed last month", "title": "How many folic acid tablets taken last month?", "family": "vaccinationAndSupplements", "orderId": 2, "maxValue": "30", "viewType": "EditText", "fieldName": "folicAcidTotalConsumed", "inputType": 3, "isEnabled": true, "isSummary": false, "maxLength": 2, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "show", "lessThanOrEqual": 12}, "hintCulture": "গতমাসে মোট খাওয়া হয়েছে", "isMandatory": true, "errorMessage": "Please enter a valid number", "titleCulture": "গত মাসে কয়টি ফলিক এসিড বড়ি খেয়েছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ মান লিখুন"}, {"id": "ifaTablets", "title": "IFA Tablets", "family": "vaccinationAndSupplements", "orderId": 1, "viewType": "TextLabel", "fieldName": "ifaTablets", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "greaterThan": 12, "whenUnknown": "show"}, "isMandatory": false, "titleCulture": "আয়রন বড়ির তথ্য", "isNeededDefault": false}, {"id": "ifaTotalConsumed", "hint": "Total Consumed last month", "title": "How many iron tablets taken last month?", "family": "vaccinationAndSupplements", "orderId": 4, "maxValue": "60", "viewType": "EditText", "fieldName": "ifaTotalConsumed", "inputType": 3, "isEnabled": true, "isSummary": false, "maxLength": 2, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "greaterThan": 12, "whenUnknown": "show"}, "hintCulture": "গতমাসে মোট খাওয়া হয়েছে", "isMandatory": true, "errorMessage": "Please enter a valid number", "titleCulture": "গত মাসে কয়টি আয়রন বড়ি খেয়েছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ মান লিখুন"}, {"id": "calciumTablets", "title": "Calcium Tablets", "family": "vaccinationAndSupplements", "orderId": 1, "viewType": "TextLabel", "fieldName": "calciumTablets", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "greaterThan": 12, "whenUnknown": "show"}, "isMandatory": false, "titleCulture": "ক্যালসিয়াম বড়ির তথ্য", "isNeededDefault": false}, {"id": "calciumTotalConsumed", "hint": "Total Consumed last month", "title": "How many calcium tablets taken last month?", "family": "vaccinationAndSupplements", "orderId": 6, "maxValue": "60", "viewType": "EditText", "fieldName": "calciumTotalConsumed", "inputType": 3, "isEnabled": true, "isSummary": false, "maxLength": 2, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "greaterThan": 12, "whenUnknown": "show"}, "hintCulture": "গতমাসে মোট খাওয়া হয়েছে", "isMandatory": true, "errorMessage": "Please enter a valid number", "titleCulture": "গত মাসে কয়টি ক্যালসিয়াম বড়ি খেয়েছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ মান লিখুন"}, {"id": "ancServicesBirthPreparedness", "title": "ANC services and Birth Preparedness", "viewType": "CardView", "familyOrder": 3, "titleCulture": "ANC সেবা এবং প্রসবের প্রস্তুতি"}, {"id": "ancVisitsOtherProviders", "title": "No. of ANC visits conducted with other providers", "family": "ancServicesBirthPreparedness", "orderId": 1, "minValue": 0, "viewType": "EditText", "fieldName": "ancVisitsOtherProviders", "inputType": 3, "isEnabled": true, "isSummary": false, "maxLength": 2, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a valid number", "titleCulture": "অন্য কোন সেবাকেন্দ্র/সেবাদাতার কাছ থেকে কতবার এএনসি সেবা নিয়েছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ মান লিখুন"}, {"id": "ancFromMedicalDoctor", "title": "PW received atleast one ANC from a medical doctor", "family": "ancServicesBirthPreparedness", "orderId": 2, "viewType": "SingleSelectionView", "condition": [], "fieldName": "ancFromMedicalDoctor", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "hide", "greaterThanOrEqual": 28}, "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মা কমপক্ষে একবার কোনো চিকিৎসক থেকে ANC পেয়েছেন কি না?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "ultrasound", "title": "Ultrasound", "family": "ancServicesBirthPreparedness", "orderId": 3, "viewType": "SingleSelectionView", "fieldName": "ultrasound", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "hide", "greaterThanOrEqual": 28}, "isMandatory": true, "optionsList": [{"id": "done", "name": "Done", "cultureValue": "সম্পন্ন হয়েছে"}, {"id": "notDone", "name": "Not done yet", "cultureValue": "এখনও সম্পন্ন হয়নি"}], "errorMessage": "Please select a valid option", "titleCulture": "আল্ট্রাসাউন্ড করা হয়েছে কি?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "facilityIdentifiedForDelivery", "title": "Has the PW identified a health facility for institutional delivery?", "family": "ancServicesBirthPreparedness", "orderId": 4, "viewType": "Spinner", "fieldName": "facilityIdentifiedForDelivery", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "uhfwc", "name": "UH&FWC (Union health and family welfare center)", "cultureValue": "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"}, {"id": "mcwc", "name": "MCWC (Mother and Child Welfare Center)", "cultureValue": "মা ও শিশু কল্যাণ কেন্দ্র"}, {"id": "uhc", "name": "UHC (Upazila Health complex)", "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"}, {"id": "districtHospital", "name": "District Hospital", "cultureValue": "জেলা হাসপাতাল"}, {"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "ngoFacility", "name": "NGO facility", "cultureValue": "এনজিও স্বাস্থ্যসেবা কেন্দ্র"}, {"id": "privateFacility", "name": "Private Facility", "cultureValue": "প্রাইভেট হাসপাতাল"}, {"id": "notIdentified", "name": "Not identified yet", "cultureValue": "এখনও ঠিক হয়নি"}, {"id": "homeDelivery", "name": "Planned for home delivery", "cultureValue": "ঘরে প্রসবের পরিকল্পনা করা হয়েছে"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মা কি প্রসবের জন্য কোনো স্বাস্থ্যকেন্দ্র ঠিক করেছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "dangerSignsRiskIdentification", "title": "Danger Signs/Risk identification", "viewType": "CardView", "familyOrder": 4, "titleCulture": "বিপদচিহ্ন/ঝুঁকি শনাক্তকরণ"}, {"id": "dangerSignsExperienced12", "hint": "Danger Signs", "title": "Has the PW experienced any of the following", "family": "dangerSignsRiskIdentification", "orderId": 1, "viewType": "DialogCheckbox", "condition": [], "fieldName": "dangerSignsExperienced12", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "show", "lessThanOrEqual": 12}, "hintCulture": "বিপদ চিহ্ন", "isMandatory": true, "optionsList": [{"id": 0, "name": "Vaginal bleeding", "value": "vaginalBleeding", "cultureValue": "মাসিকের রাস্তা দিয়ে রক্তপাত"}, {"id": 1, "name": "Severe abdominal pain", "value": "severeAbdominalPain", "cultureValue": "তীব্র পেট ব্যথা"}, {"id": 2, "name": "Severe headaches/blurred vision/sudden swelling of face/ hands", "value": "severeHeadaches", "cultureValue": "তীব্র মাথাব্যথা / চোখে ঝাপসা দেখা / মুখ বা হাতে হঠাৎ ফুলে যাওয়া ( সম্ভাব্য প্রি-ইক্লাম্পসিয়া)"}, {"id": 3, "name": "Severe vomiting", "value": "severeVomiting", "cultureValue": "তীব্র বমি"}, {"id": 4, "name": "High Fever/ Pain or burining while urinating", "value": "highFever", "cultureValue": "তীব্র জ্বর/ প্রস্রাবের সময় ব্যথা বা প্রস্রাবে জ্বালা-পোড়া অনুভূতি"}, {"id": 5, "name": "Shortness of breath/dizziness", "value": "shortnessOfBreath", "cultureValue": "শ্বাস নিতে কষ্ট"}, {"id": 6, "name": "None", "value": "none", "cultureValue": "(উপরের কোনোটি নয়)"}, {"id": 7, "name": "Other", "value": "other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মা কি নিচের কোনো সমস্যায় ভুগছে?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "dangerSignsExperienced13To27", "hint": "Danger Signs", "title": "Has the PW experienced any of the following", "family": "dangerSignsRiskIdentification", "orderId": 2, "viewType": "DialogCheckbox", "condition": [], "fieldName": "dangerSignsExperienced13To27", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "hide", "lessThanOrEqual": 27, "greaterThanOrEqual": 13}, "hintCulture": "বিপদ চিহ্ন", "isMandatory": true, "optionsList": [{"id": 0, "name": "Vaginal bleeding", "value": "vaginalBleeding", "cultureValue": "মাসিকের রাস্তা দিয়ে রক্তপাত"}, {"id": 1, "name": "Leaking of fluid from vagina", "value": "leakingFluid", "cultureValue": "মাসিকের রাস্তা দিয়ে পানি বা তরল কিছু বের হওয়া"}, {"id": 2, "name": "Regular/painful contractions", "value": "regularContractions", "cultureValue": "তলপেটে অতিরিক্ত ব্যাথা/ পেট শক্ত হওয়া"}, {"id": 3, "name": "Persistent headache or visual disturbances/  swelling of face/ hands", "value": "persistentHeadache", "cultureValue": "দীর্ঘসময় মাথাব্যথা, চোখে ঝাপসা দেখা, বা মুখ/হাত ফুলে যাওয়া"}, {"id": 4, "name": "Epigastric pain (severe pain below ribs)", "value": "epigastricPain", "cultureValue": "বুকের পাঁজরের নিচে তীব্র ব্যথা"}, {"id": 5, "name": "High fever/ Pain or burining while urinating", "value": "highFever", "cultureValue": "তীব্র জ্বর/ প্রস্রাবের সময় ব্যথা বা প্রস্রাবে জ্বালা-পোড়া অনুভূতি"}, {"id": 6, "name": "Reduced fetal movements", "value": "reducedFetalMovements", "cultureValue": "বাচ্চার নড়াচড়া কমে যাওয়া"}, {"id": 7, "name": "None", "value": "none", "cultureValue": "না (উপরের কোনোটি নয়)"}, {"id": 8, "name": "Other", "value": "other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মা কি নিচের কোনো সমস্যায় ভুগছে?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "dangerSignsExperienced28To40", "hint": "Danger Signs", "title": "Has the PW experienced any of the following", "family": "dangerSignsRiskIdentification", "orderId": 3, "viewType": "DialogCheckbox", "condition": [], "fieldName": "dangerSignsExperienced28To40", "isEnabled": true, "isSummary": false, "visibility": "visible", "contextRule": {"context": "gestationalWeeks", "whenUnknown": "hide", "lessThanOrEqual": 40, "greaterThanOrEqual": 28}, "hintCulture": "বিপদ চিহ্ন", "isMandatory": true, "optionsList": [{"id": 0, "name": "Decreased or absent fetal movements", "value": "decreasedFetalMovements", "cultureValue": "বাচ্চার নড়াচড়া কমে যাওয়া বা বন্ধ হয়ে যাওয়া"}, {"id": 1, "name": "Severe abdominal pain or regular, painful contractions", "value": "severeAbdominalPain", "cultureValue": "তলপেটে অতিরিক্ত ব্যাথা/ পেট শক্ত হওয়া"}, {"id": 2, "name": "Vaginal bleeding", "value": "vaginalBleeding", "cultureValue": "মাসিকের রাস্তা দিয়ে রক্তপাত"}, {"id": 3, "name": "Leaking of fluid from vagina", "value": "leakingFluid", "cultureValue": "মাসিকের রাস্তা দিয়ে পানি বা তরল কিছু বের হওয়া"}, {"id": 4, "name": "Severe headaches/ visual disturbances/ epigastric pain/ sudden swelling of face or hands", "value": "severeHeadaches", "cultureValue": " তীব্র মাথাব্যথা/চোখে ঝাপসা/পাঁজরের নিচে ব্যথা/হঠাৎ মুখ বা হাত ফুলে যাওয়া"}, {"id": 5, "name": "Fever/ Foul semlling vaginal discharge", "value": "fever", "cultureValue": "জ্বর/দুর্গন্ধযুক্ত মাসিকের রাস্তা দিয়ে স্রাব বের হওয়া"}, {"id": 6, "name": "Fits/Convulsions", "value": "fits", "cultureValue": " খিঁচুনি"}, {"id": 7, "name": "None", "value": "none", "cultureValue": "(উপরের কোনোটি নয়)"}, {"id": 8, "name": "Other", "value": "other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "গর্ভবতী মা কি নিচের কোনো সমস্যায় ভুগছে?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "highRiskPregnantWoman", "title": "High risk pregnant woman", "family": "summary", "orderId": 1, "viewType": "TextLabel", "fieldName": "highRiskPregnantWoman", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": false, "titleCulture": "উচ্চ ঝুঁকিপূর্ণ গর্ভবতী মা", "isNeededDefault": false}, {"id": "gapsInAnc", "title": "Gaps in ANC", "family": "summary", "orderId": 2, "viewType": "TextLabel", "fieldName": "gapsInAnc", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": false, "titleCulture": "গর্ভকালীন পরিচর্যায় (ANC) অসম্পূর্ণতা", "isNeededDefault": false}, {"id": "referralFacility", "title": "Referral Facility", "family": "summary", "orderId": 7, "viewType": "Spinner", "fieldName": "referralFacility", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": false, "optionsList": [{"id": "uhfwc", "name": "UH&FWC (Union health and family welfare center)", "cultureValue": "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"}, {"id": "mcwc", "name": "MCWC (Mother and Child Welfare Center)", "cultureValue": "মা ও শিশু কল্যাণ কেন্দ্র"}, {"id": "uhc", "name": "UHC (Upazila Health complex)", "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"}, {"id": "districtHospital", "name": "District Hospital", "cultureValue": "জেলা হাসপাতাল"}, {"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারেল স্বাস্থ্যসেবা কেন্দ্র", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "followUpVisit", "title": "Follow up Visit", "family": "counsellingFollowUp", "orderId": 8, "viewType": "DatePicker", "fieldName": "followUpVisit", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": false, "titleCulture": "পরবর্তী পরিদর্শন", "isNeededDefault": false}]}', 'anc', 4, true, false, NULL, 1, '2024-03-07 10:44:17.226369+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(24, '{"formLayout": [{"id": "pregnancyHistory", "title": "Pregnancy History", "viewType": "CardView", "visibility": "gone", "familyOrder": 1, "titleCulture": "গর্ভাবস্থার ইতিহাস"}, {"id": "parity", "hint": "[Enter number]", "title": "Parity (Number of Total Births)", "visit": "FIRST", "family": "pregnancyHistory", "isInfo": "visible", "orderId": 1, "maxValue": 30, "minValue": 1, "viewType": "EditText", "condition": [{"targetId": "livingChildren", "visibility": "visible", "greaterThanOrEqual": "1"}], "fieldName": "parity", "infoTitle": "Includes current pregnancy outcome", "inputType": 2, "isEnabled": true, "maxLength": 2, "visibility": "gone", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "জন্ম সংখ্যা (মোট সন্তান জন্মদানের সংখ্যা)", "isNeededDefault": true, "infoTitleCulture": "প্রথম PNC ভিজিটের সময় ধারণকৃত"}, {"id": "livingChildren", "hint": "[Enter number]", "title": "Number of Living Children", "visit": "FIRST", "family": "pregnancyHistory", "orderId": 2, "maxValue": 30, "minValue": 0, "viewType": "EditText", "fieldName": "livingChildren", "infoTitle": "Includes current pregnancy outcome-newborn", "inputType": 2, "isEnabled": true, "maxLength": 2, "visibility": "gone", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "জীবিত সন্তান সংখ্যা", "isNeededDefault": false, "infoTitleCulture": "বর্তমান গর্ভাবস্থার ফলাফল অন্তর্ভুক্ত"}, {"id": "maternalHealthAssessment", "title": "Maternal Health Assessment", "viewType": "CardView", "visibility": "visible", "familyOrder": 2, "titleCulture": "মাতৃস্বাস্থ্য মূল্যায়ন"}, {"id": "temperature", "hint": "[Enter number]", "title": "Temperature", "family": "maternalHealthAssessment", "isInfo": "visible", "naValue": 0, "orderId": 0, "maxValue": 113, "minValue": 86, "viewType": "EditText", "fieldName": "temperature", "infoTitle": "0 – If temperature could not be measured", "inputType": 8192, "isEnabled": true, "maxLength": 5, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "errorMessage": "Please enter a valid temperature", "titleCulture": "তাপমাত্রা (ফারেনহাইট)", "isNeededDefault": false, "unitMeasurement": "°F", "infoTitleCulture": "0 – যদি তাপমাত্রা পরিমাপ করা না যায়", "applyDecimalFilter": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ তাপমাত্রার মান লিখুন"}, {"id": "pulse", "hint": "[Enter number]", "title": "Pulse", "family": "maternalHealthAssessment", "orderId": 1, "maxValue": 150, "minValue": 20, "viewType": "EditText", "fieldName": "pulse", "inputType": 3, "isEnabled": true, "maxLength": 3, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "errorMessage": "Please enter a valid pulse", "titleCulture": "নাড়ির গতি (প্রতি মিনিটে)", "isNeededDefault": false, "unitMeasurement": "per minute", "cultureErrorMessage": "অনুগ্রহ করে নাড়ির গতির বৈধ মান লিখুন"}, {"id": "weight", "hint": "[Enter number]", "title": "Weight", "family": "maternalHealthAssessment", "isInfo": "visible", "naValue": 0, "orderId": 2, "maxValue": 250, "minValue": 10, "viewType": "EditText", "fieldName": "weight", "infoTitle": "0 – If the weight could not be measured", "inputType": 8192, "isEnabled": true, "maxLength": 6, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "ওজন(কেজি)", "isNeededDefault": false, "unitMeasurement": "kg", "infoTitleCulture": "0 – যদি ওজন পরিমাপ করা না যায়", "applyDecimalFilter": true}, {"id": "htnPatient", "title": "Known HTN Patient", "visit": "FIRST", "family": "maternalHealthAssessment", "orderId": 3, "viewType": "RadioGroup", "fieldName": "htnPatient", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "আগে থেকেই উচ্চ রক্তচাপ আছে কিনা?", "isNeededDefault": false}, {"id": "eclampsia", "title": "Had Pre-eclampsia/ Eclampsia during current pregnancy", "visit": "FIRST", "family": "maternalHealthAssessment", "orderId": 4, "viewType": "RadioGroup", "fieldName": "eclampsia", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "বর্তমান গর্ভাবস্থায় প্রি-এক্ল্যাম্পসিয়া / এক্ল্যাম্পসিয়া ছিল কি না?", "isNeededDefault": false}, {"id": "onTreatmentHtnEclampsia", "title": "On treatment for HTN/ Pre-eclampsia/ Eclampsia", "family": "maternalHealthAssessment", "orderId": 5, "viewType": "RadioGroup", "fieldName": "onTreatmentHtnEclampsia", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "উচ্চ রক্তচাপের /  প্রি-এক্ল্যাম্পসিয়া / এক্ল্যাম্পসিয়া চিকিৎসা নিচ্ছেন কি না?", "isNeededDefault": false}, {"id": "bloodPressure", "title": "Blood Pressure", "family": "maternalHealthAssessment", "orderId": 6, "viewType": "TextLabel", "fieldName": "bloodPressure", "isEnabled": true, "visibility": "visible", "isMandatory": false, "titleCulture": "রক্তচাপ", "isNeededDefault": false}, {"id": "systolic", "hint": "[Enter number]", "title": "Systolic", "family": "maternalHealthAssessment", "isInfo": "visible", "naValue": 0, "orderId": 7, "maxValue": 260, "minValue": 50, "viewType": "EditText", "fieldName": "systolic", "infoTitle": "0 –If BP could not be measured", "inputType": 3, "isEnabled": true, "maxLength": 3, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "সিস্টোলিক", "isNeededDefault": false, "unitMeasurement": "mmHg", "infoTitleCulture": "0 – যদি রক্তচাপ পরিমাপ করা না যায়"}, {"id": "diastolic", "hint": "[Enter number]", "title": "Diastolic", "family": "maternalHealthAssessment", "isInfo": "visible", "naValue": 0, "orderId": 8, "maxValue": 180, "minValue": 20, "viewType": "EditText", "fieldName": "diastolic", "infoTitle": "0 –If BP could not be measured", "inputType": 3, "isEnabled": true, "maxLength": 3, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "ডায়াস্টোলিক", "isNeededDefault": false, "unitMeasurement": "mmHg", "infoTitleCulture": "0 – যদি রক্তচাপ পরিমাপ করা না যায়"}, {"id": "edema", "title": "Edema", "family": "maternalHealthAssessment", "orderId": 9, "viewType": "SingleSelectionView", "fieldName": "edema", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Present", "cultureValue": "রয়েছে"}, {"id": "absent", "name": "Absent", "cultureValue": "নেই"}], "titleCulture": "ইডিমা", "isNeededDefault": false}, {"id": "urinaryAlbumin", "title": "Urinary Albumin", "family": "maternalHealthAssessment", "orderId": 10, "viewType": "SingleSelectionView", "fieldName": "urinaryAlbumin", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Present", "cultureValue": "রয়েছে"}, {"id": "absent", "name": "Absent", "cultureValue": "নেই"}, {"id": "NA", "name": "N/A", "cultureValue": "প্রযোজ্য নয়"}], "titleCulture": "প্রস্রাব পরীক্ষায় অ্যালবুমিন আছে কি না?", "isNeededDefault": false}, {"id": "urinaryBilirubin", "title": "Urinary Bilirubin", "family": "maternalHealthAssessment", "orderId": 11, "viewType": "SingleSelectionView", "fieldName": "urinaryBilirubin", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Present", "cultureValue": "রয়েছে"}, {"id": "absent", "name": "Absent", "cultureValue": "নেই"}, {"id": "na", "name": "N/A", "cultureValue": "প্রযোজ্য নয়"}], "titleCulture": "প্রস্রাব পরীক্ষায় বিলিরুবিন আছে কি না?", "isNeededDefault": false}, {"id": "hemoglobin", "hint": "[Enter number]", "title": "Hemoglobin (Hb)", "family": "maternalHealthAssessment", "isInfo": "visible", "orderId": 12, "maxValue": 25, "minValue": 0, "viewType": "EditText", "fieldName": "hemoglobin", "infoTitle": "0 – If Hb could not be measured", "inputType": 8192, "isEnabled": true, "maxLength": 5, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": false, "errorMessage": "Please enter a valid hemoglobin value", "titleCulture": "হিমোগ্লোবিন (Hb)- রক্ত পরীক্ষা", "isNeededDefault": false, "unitMeasurement": "g/dL", "infoTitleCulture": "0 – যদি হিমোগ্লোবিন (Hb) পরিমাপ করা না যায়", "applyDecimalFilter": true, "cultureErrorMessage": "অনুগ্রহ করে হিমোগ্লোবিন পরীক্ষার বৈধ মান লিখুন"}, {"id": "dmPatient", "title": "Known DM patient", "visit": "FIRST", "family": "maternalHealthAssessment", "orderId": 13, "viewType": "RadioGroup", "fieldName": "dmPatient", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "আগে থেকেই ডায়াবেটিস আছে কিনা?", "isNeededDefault": false}, {"id": "gdmPatient", "title": "Known GDM patient", "visit": "FIRST", "family": "maternalHealthAssessment", "orderId": 14, "viewType": "RadioGroup", "fieldName": "gdmPatient", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "গর্ভকালীন/  গর্ভাবস্থায় ডায়াবেটিস ছিল কিনা?", "isNeededDefault": false}, {"id": "onTreatmentDmGdm", "title": "On treatment for DM/GDM", "family": "maternalHealthAssessment", "orderId": 15, "viewType": "RadioGroup", "fieldName": "onTreatmentDmGdm", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "ডায়াবেটিস / গর্ভকালীন ডায়াবেটিসের চিকিৎসা নিচ্ছেন কি না?", "isNeededDefault": false}, {"id": "bloodSugar", "title": "Blood Sugar", "family": "maternalHealthAssessment", "orderId": 16, "viewType": "SingleSelectionView", "condition": [{"eq": "random", "targetId": "randomBloodSugar", "visibility": "visible"}, {"eq": "fasting", "targetId": "fastingBloodSugar", "visibility": "visible"}], "fieldName": "bloodSugar", "isEnabled": true, "visibility": "visible", "isMandatory": false, "optionsList": [{"id": "fasting", "name": "Fasting", "cultureValue": "ফাস্টিং"}, {"id": "random", "name": "Random", "cultureValue": "র‍্যান্ডম"}], "titleCulture": "রক্তে গ্লুকোজ পরীক্ষার ধরন", "isNeededDefault": true}, {"id": "fastingBloodSugar", "hint": "[Enter number]", "title": "Fasting", "family": "maternalHealthAssessment", "isInfo": "visible", "naValue": 0, "orderId": 17, "maxValue": 33, "minValue": 0.6, "viewType": "EditText", "fieldName": "fastingBloodSugar", "infoTitle": "0 –If  Blood sugar could not be measured", "inputType": 8192, "isEnabled": true, "maxLength": 5, "visibility": "gone", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": false, "titleCulture": "ফাস্টিং", "isNeededDefault": false, "unitMeasurement": "mmol/L", "infoTitleCulture": "0 – যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়", "applyDecimalFilter": true}, {"id": "randomBloodSugar", "hint": "[Enter number]", "title": "Random", "family": "maternalHealthAssessment", "isInfo": "visible", "naValue": 0, "orderId": 18, "maxValue": 33, "minValue": 0.6, "viewType": "EditText", "fieldName": "randomBloodSugar", "infoTitle": "0 –If  Blood sugar could not be measured", "inputType": 8192, "isEnabled": true, "maxLength": 5, "visibility": "gone", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": false, "titleCulture": "র‍্যান্ডম ", "isNeededDefault": false, "unitMeasurement": "mmol/L", "infoTitleCulture": "0 – যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়", "applyDecimalFilter": true}, {"id": "postpartumDangerSigns", "hint": "Danger signs", "title": "Danger Signs present", "family": "maternalHealthAssessment", "orderId": 19, "viewType": "DialogCheckbox", "fieldName": "postpartumDangerSigns", "isEnabled": true, "visibility": "visible", "hintCulture": "বিপদ চিহ্ন", "isMandatory": true, "optionsList": [{"id": 1, "name": "Heavy bleeding", "type": "postpartumDangerSigns", "value": "heavyBleeding", "cultureValue": "অতিরিক্ত রক্তক্ষরণ (৩০ মিনিটে ২টা প্যাড ভিজে যাচ্ছে)", "displayOrder": 1}, {"id": 2, "name": "Foul-smelling discharge", "type": "postpartumDangerSigns", "value": "foulSmellingDischarge", "cultureValue": "দুর্গন্ধযুক্ত স্রাব", "displayOrder": 2}, {"id": 3, "name": "Severe abdominal pain", "type": "postpartumDangerSigns", "value": "severeAbdominalPain", "cultureValue": "তীব্র তল পেটের/ তল পেটের ব্যথা", "displayOrder": 3}, {"id": 4, "name": "Severe headache/vision/convulsions", "type": "postpartumDangerSigns", "value": "severeHeadacheVisionConvulsions", "cultureValue": "তীব্র মাথাব্যথা / দৃষ্টি সমস্যা / খিঁচুনি", "displayOrder": 4}, {"id": 5, "name": "Perineal wound discharge", "type": "postpartumDangerSigns", "value": "perinealWoundDischarge", "cultureValue": "পারিনিয়াল ক্ষতের স্রাব/ পেরিনিয়াম টিয়ার/ ছেঁড়া", "displayOrder": 5}, {"id": 6, "name": "Breast pain/swelling with fever", "type": "postpartumDangerSigns", "value": "breastPainSwellingFever", "cultureValue": "স্তনের ব্যথা বা ফোলা সহ জ্বর", "displayOrder": 6}, {"id": 7, "name": "None", "type": "postpartumDangerSigns", "value": "none", "cultureValue": "কোনোটিই নেই", "displayOrder": 7}, {"id": 8, "name": "Other", "type": "postpartumDangerSigns", "value": "other", "cultureValue": "অন্যান্য", "displayOrder": 8}], "titleCulture": "প্রসবের পর কোনো জটিলতা আছে কি?", "isNeededDefault": false}, {"id": "vitaminAConsumed", "title": "Vitamin A capsule consumed", "family": "maternalHealthAssessment", "orderId": 20, "viewType": "RadioGroup", "fieldName": "vitaminAConsumed", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "titleCulture": "ভিটামিন এ ক্যাপসুল দেয়া হয়েছে কিনা?", "isNeededDefault": false}, {"id": "ifaTablets", "title": "IFA tablets", "family": "maternalHealthAssessment", "orderId": 21, "viewType": "TextLabel", "fieldName": "ifaTablets", "isEnabled": false, "visibility": "visible", "titleCulture": "আয়রন বড়ির তথ্য", "isNeededDefault": false}, {"id": "ifaTabletsConsumed", "hint": "[Enter number]", "title": "Total Consumed till now", "family": "maternalHealthAssessment", "orderId": 22, "maxValue": "90", "minValue": 0, "viewType": "EditText", "fieldName": "ifaTabletsConsumed", "inputType": 3, "isEnabled": true, "maxLength": 2, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "গত মাসে কয়টি আয়রন বড়ি খেয়েছেন?", "isNeededDefault": false}, {"id": "calciumTablets", "title": "Calcium tablets", "family": "maternalHealthAssessment", "orderId": 24, "viewType": "TextLabel", "fieldName": "calciumTablets", "isEnabled": false, "visibility": "visible", "titleCulture": "ক্যালসিয়াম বড়ির তথ্য", "isNeededDefault": false}, {"id": "calciumTabletsConsumed", "hint": "[Enter number]", "title": "Total Consumed till now", "family": "maternalHealthAssessment", "orderId": 25, "maxValue": "90", "minValue": 0, "viewType": "EditText", "fieldName": "calciumTabletsConsumed", "inputType": 3, "isEnabled": true, "maxLength": 2, "visibility": "visible", "hintCulture": "[সংখ্যা লিখুন]", "isMandatory": true, "titleCulture": "গত মাসে কয়টি ক্যালসিয়াম বড়ি খেয়েছেন?", "isNeededDefault": false}, {"id": "postpartumContraception", "title": "Postpartum Contraception", "viewType": "CardView", "familyOrder": 3, "titleCulture": "প্রসব পরবর্তী পরিবার পরিকল্পনা পদ্ধতির ব্যবহার"}, {"id": "familyPlanningMethods", "title": "Modern Family planning method being used", "family": "postpartumContraception", "orderId": 0, "viewType": "Spinner", "fieldName": "familyPlanningMethods", "isEnabled": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "pills", "name": "Pills", "cultureValue": "পিল"}, {"id": "injectables", "name": "Injectables", "cultureValue": "ইনজেকশন"}, {"id": "implant", "name": "Implant", "cultureValue": "নরপ্লান্ট"}, {"id": "iud", "name": "IUD", "cultureValue": "আই ইউ ডি  (গর্ভনিরোধক যন্ত্র)"}, {"id": "condoms", "name": "Condoms", "cultureValue": "কন্ডম"}, {"id": "sterilizationFemale", "name": "Sterilization (F)", "cultureValue": "নারী বন্ধ্যাকরণ"}, {"id": "sterilizationMale", "name": "Sterilization (M)", "cultureValue": "পুরুষ বন্ধ্যাকরণ"}, {"id": "none", "name": "None", "cultureValue": "কোনোটি নয়"}], "titleCulture": "কোন ধরনের পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করছেন?", "localDataCache": "familyPlanningMethods", "isNeededDefault": false}, {"id": "referralFacility", "title": "Referral Facility", "family": "summary", "orderId": 0, "viewType": "Spinner", "fieldName": "referralFacility", "isSummary": true, "visibility": "gone", "isMandatory": false, "optionsList": [{"id": "uhfwc", "name": "UH&FWC (Union health and family welfare center)", "cultureValue": "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"}, {"id": "mcwc", "name": "MCWC (Mother and Child Welfare Center)", "cultureValue": "মা ও শিশু কল্যাণ কেন্দ্র"}, {"id": "uhc", "name": "UHC (Upazila Health complex)", "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"}, {"id": "districtHospital", "name": "District Hospital", "cultureValue": "জেলা হাসপাতাল"}, {"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারেল স্বাস্থ্যসেবা কেন্দ্র", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}]}', 'pncMother', 4, true, false, NULL, 1, '2024-06-11 09:45:45.046819+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(25, '{"time": 1678841138701, "formLayout": [{"id": "generalInformation", "title": "General Information", "viewType": "CardView", "visibility": "gone", "familyOrder": 0, "titleCulture": "সাধারণ তথ্য"}, {"id": "camp_type", "title": "Camp Type", "family": "generalInformation", "orderId": 0, "viewType": "SingleSelectionView", "condition": [], "fieldName": "camp_type", "isEnabled": true, "isSummary": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "combined", "name": "Combined", "cultureValue": "কম্বাইন্ড"}, {"id": "single", "name": "Single", "cultureValue": "সিঙ্গেল"}], "orientation": 0, "errorMessage": "Please select camp type", "titleCulture": "ক্যাম্পের ধরণ", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে ক্যাম্পের ধরণ নির্বাচন করুন"}, {"id": "shasthya_kormi_id", "title": "SK Name", "family": "generalInformation", "orderId": 1, "viewType": "Spinner", "condition": [], "fieldName": "shasthya_kormi_id", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "gone", "dependentID": "shasthya_shebika_id", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select SK", "titleCulture": "স্বাস্থ্যকর্মী", "localDataCache": "shasthya_kormi_id", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে শাস্থ্য কর্মী নির্বাচন করুন"}, {"id": "shasthya_shebika_id", "title": "SS Name", "family": "generalInformation", "orderId": 2, "viewType": "Spinner", "condition": [], "fieldName": "shasthya_shebika_id", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "gone", "dependentID": "sub_village_id", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select SS", "titleCulture": "স্বাস্থ্য সেবিকার নামঃ", "localDataCache": "shasthya_shebika_id", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে স্বাস্থ্য সেবিকা নির্বাচন করুন"}, {"id": "symptomsLog", "title": "Symptoms", "viewType": "CardView", "familyOrder": 1, "titleCulture": "লক্ষণ"}, {"id": "hasSymptoms", "title": "Does the patient have any symptoms?", "family": "symptomsLog", "orderId": 1, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "ncdSymptoms", "visibility": "visible"}, {"eq": "No", "targetId": "newWorseningSymptoms", "visibility": "gone"}], "fieldName": "hasSymptoms", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "রোগীর কি কোনো উপসর্গ আছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "ncdSymptoms", "title": "Select Symptoms", "family": "symptomsLog", "orderId": 2, "viewType": "DialogCheckbox", "condition": [], "fieldName": "ncdSymptoms", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": 1, "name": "Shortness of breath", "value": "shortnessOfBreath", "cultureValue": "শ্বাসকষ্ট"}, {"id": 2, "name": "Dizziness/Fainting", "value": "dizzinessfainting", "cultureValue": "মাথা ঘোরা/ অজ্ঞ্যান হয়ে যাওয়া"}, {"id": 3, "name": "Unable to speak/Slurred speech", "value": "unableToSpeakSlurredSpeech", "cultureValue": "কথা বলতে না পারা,  কথা অস্পষ্ট হয়ে যাওয়া বা কথা জড়িয়ে যাওয়া"}, {"id": 4, "name": "Swelling of leg", "value": "swellingOfLeg", "cultureValue": "পা ফুলে যাওয়া/ পায়ে পানি আসা"}, {"id": 5, "name": "Blurry vision", "value": "blurryVision", "cultureValue": "দৃষ্টির সমস্যা (ঝাপসা দেখা"}, {"id": 6, "name": "Double vision", "value": "doubleVision", "cultureValue": "একই জিনিস দুইটা দেখা"}, {"id": 7, "name": "Palpitations", "value": "palpitations", "cultureValue": "বুক ধড়পড় করা"}, {"id": 8, "name": "Chest pain", "value": "chest_pain", "cultureValue": "বুকে ব্যথা"}, {"id": 10, "name": "Headache", "value": "headache", "cultureValue": "মাথাব্যথা"}], "errorMessage": "Please select the symptoms", "titleCulture": "লক্ষণ নির্বাচন করুন", "isNeededDefault": true}, {"id": "newWorseningSymptoms", "hint": "Type your comments", "title": "Any new or worsening symptoms", "family": "symptomsLog", "orderId": 3, "viewType": "EditText", "condition": [], "fieldName": "newWorseningSymptoms", "inputType": 96.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "আপনার মন্তব্য লিখুন", "isMandatory": true, "errorMessage": "Please enter valid comments", "titleCulture": "নতুন বা আগের তুলনায় বেড়ে যাওয়া উপসর্গ", "onlyAlphabets": true, "isNeededDefault": true}, {"id": "ncdSymptomsMedication", "title": "Are you taking medication regularly?", "visit": "FOLLOW_UP", "family": "symptomsLog", "orderId": 4, "viewType": "Spinner", "fieldName": "ncdSymptomsMedication", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "titleSummary": "Medication Adherence", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন", "titleSummaryCulture": "ঔষধ আনুগত্য"}, {"id": "biometric", "title": "Biometric", "viewType": "CardView", "familyOrder": 2, "titleCulture": "বায়োমেট্রিক"}, {"id": "height", "hint": "Enter Height", "title": "Height (in cm)", "family": "biometric", "orderId": 1, "maxValue": 300.0, "minValue": 50.0, "viewType": "EditText", "condition": [], "fieldName": "height", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "উচ্চতা লিখুন", "isMandatory": true, "errorMessage": "Height is required and must be in a range from 50 to 300", "titleCulture": "উচ্চতা (সেন্টিমিটারে)", "isNeededDefault": true, "cultureErrorMessage": "উচ্চতা প্রয়োজন এবং ৫০ থেকে ১০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "weight", "hint": "Enter Weight", "title": "Weight (in kg)", "family": "biometric", "orderId": 2, "maxValue": 400.0, "minValue": 10.0, "viewType": "EditText", "condition": [], "fieldName": "weight", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "ওজন লিখুন", "isMandatory": true, "errorMessage": "Weight is required and must be in a range from 10 to 400", "titleCulture": "ওজন (কিলোগ্রামে)", "isNeededDefault": true, "cultureErrorMessage": "ওজন প্রয়োজন এবং ৫০ থেকে ১০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "bmi", "title": "BMI", "family": "biometric", "orderId": 3, "viewType": "InformationLabel", "fieldName": "bmi", "isSummary": true, "titleCulture": "বিএমআই", "isNeededDefault": false}, {"id": "bpLog", "title": "Blood Pressure & Vitals", "viewType": "CardView", "familyOrder": 3, "titleCulture": "রক্তচাপের গুরুত্বপূর্ণ উপাদান"}, {"id": "diagnosedBP", "title": "Have you been diagnosed with High blood pressure or hypertension before?", "visit": "FIRST", "family": "bpLog", "orderId": 1, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "diagnosedBPMedication", "visibility": "visible"}], "fieldName": "diagnosedBP", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনার কি এর আগে উচ্চ রক্তচাপ বা হাইপারটেনশন ধরা পড়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "diagnosedBPMedication", "title": "Are you taking medication regularly?", "family": "bpLog", "orderId": 2, "viewType": "SingleSelectionView", "fieldName": "diagnosedBPMedication", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন"}, {"id": "bpLogDetails", "title": "Blood Pressure", "family": "bpLog", "orderId": 3, "maxValue": 300.0, "minValue": 30.0, "viewType": "BP", "fieldName": "bpLogDetails", "isEnabled": true, "isSummary": true, "maxLength": 3.0, "showPulse": false, "totalCount": 2.0, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a blood pressure value", "instructions": ["Ensure participant has rested for at least 5 minutes before capturing readings.", "Ensure participant is sitting calmly on a chair/stool with their feet flat on the floor, their back upright and supported.", "Rest the participant''s arm on a flat surface at heart level.", "Place the bottom of the cuff above the bend of the elbow.", "Take at least 2 readings (on separate arms of the participant) with a gap/break of 1 minute between the two readings and record both results."], "titleCulture": "রক্তচাপ", "titleSummary": "Average Blood Pressure", "pulseMaxValue": 300.0, "pulseMinValue": 35.0, "mandatoryCount": 1.0, "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের ভ্যালু লিখুন", "instructionsCulture": ["নিশ্চিত করুন যে অংশগ্রহণকারী রিডিং ক্যাপচার করার আগে কমপক্ষে 5 মিনিটের জন্য বিশ্রাম নিয়েছে।", "নিশ্চিত করুন যে অংশগ্রহণকারী একটি চেয়ার/স্টুলে তাদের পা মেঝেতে সমতল রেখে শান্তভাবে বসে আছে এবং তাদের পিঠ সোজা এবং সমর্থিত।", "হার্ট লেভেলে সমতল পৃষ্ঠে অংশগ্রহণকারীর বাহু বিশ্রাম করুন।", "কাফের নীচের অংশটি কনুইয়ের বাঁকের উপরে রাখুন।", "দুটি রিডিংয়ের মধ্যে 1 মিনিটের ব্যবধান/ব্রেক সহ কমপক্ষে 2টি রিডিং নিন (অংশগ্রহণকারীর পৃথক বাহুতে) এবং উভয় ফলাফল রেকর্ড করুন।"], "titleSummaryCulture": "গড় রক্তচাপ"}, {"id": "isRegularSmoker", "title": "Are you smoking or consuming tobacco in the past 12 months?", "visit": "FIRST", "family": "bpLog", "orderId": 4, "viewType": "SingleSelectionView", "condition": [], "fieldName": "isRegularSmoker", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": true, "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": false, "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "গত ১২ মাসে আপনি কি ধূমপান করেছেন অথবা তামাক সেবন করেছেন?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "cvdRisk", "title": "CVD Risk", "family": "bpLog", "orderId": 5, "viewType": "InformationLabel", "fieldName": "cvdRisk", "isSummary": true, "visibility": "gone", "titleCulture": "সিভিডি ঝুঁকি", "isNeededDefault": false}, {"id": "glucoseLog", "title": "Blood Glucose", "viewType": "CardView", "familyOrder": 4, "titleCulture": "ব্লাড গ্লুকোজ"}, {"id": "diagnosedGlucose", "title": "Have you been diagnosed with High blood Sugar or diabetes before?", "visit": "FIRST", "family": "glucoseLog", "orderId": 1, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "diagnosedGlucoseMedication", "visibility": "visible"}], "fieldName": "diagnosedGlucose", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনার কি এর আগে উচ্চ রক্তে শর্করা বা ডায়াবেটিস ধরা পড়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "diagnosedGlucoseMedication", "title": "Are you taking medication regularly?", "family": "glucoseLog", "orderId": 2, "viewType": "SingleSelectionView", "fieldName": "diagnosedGlucoseMedication", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন"}, {"id": "glucoseType", "title": "Name of Investigation", "family": "glucoseLog", "orderId": 3, "viewType": "Spinner", "condition": [{"eqList": ["fbs", "rbs"], "targetId": "glucose", "visibility": "visible"}], "fieldName": "glucoseType", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "fbs", "name": "FBS (Before Meal)", "cultureValue": "এফবিএস (খালি পেটে)"}, {"id": "rbs", "name": "RBS (After Meal)", "cultureValue": "আরবিএস (ভরা পেটে)"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "পরীক্ষার নাম", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glucose", "hint": "Enter Glucose Reading", "title": "Blood Glucose", "family": "glucoseLog", "orderId": 4, "maxValue": 33.0, "minValue": 0.6, "viewType": "EditText", "condition": [], "fieldName": "glucose", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "গ্লুকোজ রিডিং লিখুন", "isMandatory": true, "errorMessage": "Please select a valid option", "titleCulture": "ব্লাড গ্লুকোজ", "isNeededDefault": false, "unitMeasurement": "mmol/L", "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "eyeCare", "title": "Eye Care", "viewType": "CardView", "familyOrder": 5, "titleCulture": "চোখ পরীক্ষা"}, {"id": "eyeTestOutcome", "title": "Eye Test Outcome", "family": "eyeCare", "orderId": 1, "viewType": "Spinner", "condition": [{"eqList": ["cataracts", "myopia", "otherProblem"], "targetId": "referPlace", "visibility": "visible"}, {"eq": "presbyopia", "targetId": "glassPower", "visibility": "visible"}], "fieldName": "eyeTestOutcome", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "myopia", "name": "Myopia", "cultureValue": "দূরদৃষ্টি সমস্যা"}, {"id": "presbyopia", "name": "Presbyopia", "cultureValue": "প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"}, {"id": "otherProblem", "name": "Other Problem", "cultureValue": "অন্যান্য সমস্যা"}, {"id": "noProblem", "name": "No Problem", "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখ পরীক্ষার ফলাফল", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glassPower", "title": "Glass Power", "family": "eyeCare", "orderId": 2, "viewType": "Spinner", "condition": [{"eqList": ["1.0", "1.5", "2.0", "2.5", "3.0"], "targetId": "haveTheGlassesBeenSold", "visibility": "visible"}], "fieldName": "glassPower", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "1.0", "name": "+1.00"}, {"id": "1.5", "name": "+1.50"}, {"id": "2.0", "name": "+2.00"}, {"id": "2.5", "name": "+2.50"}, {"id": "3.0", "name": "+3.00"}], "errorMessage": "Please select a valid option", "titleCulture": "পাওয়ার", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "haveTheGlassesBeenSold", "title": "Have the glasses been sold?", "family": "eyeCare", "orderId": 3, "viewType": "Spinner", "condition": [{"eq": "yes", "targetId": "typeOfGlass", "visibility": "visible"}], "fieldName": "haveTheGlassesBeenSold", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমা দেয়া হয়েছে কি", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfGlass", "title": "Type of Glass", "family": "eyeCare", "orderId": 4, "viewType": "Spinner", "condition": [{"eqList": ["bf", "sv"], "targetId": "typeOfFrame", "visibility": "visible"}], "fieldName": "typeOfGlass", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "bf", "name": "Bi Focal", "cultureValue": "বাই-ফোকাল"}, {"id": "sv", "name": "Single Vision", "cultureValue": "সিঙ্গেল ভিশন"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমার ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfFrame", "title": "Type of Frame", "family": "eyeCare", "orderId": 5, "viewType": "Spinner", "condition": [{"eqList": ["metal", "plastic"], "targetId": "firstTimeUser", "visibility": "visible"}], "fieldName": "typeOfFrame", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "metal", "name": "Metal", "cultureValue": "মেটাল"}, {"id": "plastic", "name": "Plastic", "cultureValue": "প্লাস্টিক"}], "errorMessage": "Please select a valid option", "titleCulture": "ফ্রেমের ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "firstTimeUser", "title": "First time user?", "family": "eyeCare", "orderId": 6, "viewType": "Spinner", "condition": [], "fieldName": "firstTimeUser", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রথম চশমা ব্যবহারকারী কিনা", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referPlace", "title": "Refer Place", "family": "eyeCare", "orderId": 7, "viewType": "Spinner", "condition": [], "fieldName": "referPlace", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "visionCenter", "name": "Vision Center", "cultureValue": "ভিশন সেন্টার"}, {"id": "pspCamp", "name": "PSP Camp", "cultureValue": "পিএসপি ক্যাম্প"}, {"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "govtPrivateHospital", "name": "Govt/Private Specialized Hospital", "cultureValue": "সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"}, {"id": "others", "name": "Others", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারের স্থান", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}]}', 'ncd', 21, true, false, NULL, 1, '2026-02-26 11:42:42.401382+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(106, '{"formLayout":[{"displayAsterisk":false,"familyOrder":0,"id":"bioData","isEditable":false,"isMandatory":false,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Bio Data","titleCulture":"বায়োডাটা","viewType":"CardView"},{"condition":[{"eqList":["nid","brn"],"targetId":"identityValue","visibility":"visible"}],"cultureErrorMessage":"অনুগ্রহ করে আইডির ধরন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select ID Type","family":"bioData","id":"identityType","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionsList":[{"id":"nid","name":"National ID","cultureValue":"জাতীয় পরিচয় পত্র (NID)"},{"id":"brn","name":"BRN","cultureValue":"জন্ম নিবন্ধন নম্বর (BRN)"},{"id":"na","name":"Not Available","cultureValue":"সাথে নেই"}],"orderId":0,"spinnerAsObject":false,"title":"ID Type","titleCulture":"আইডির ধরন","viewType":"Spinner","visibility":"visible","fieldName":"identityType","isNeededDefault":true},{"displayAsterisk":false,"family":"bioData","hint":"Enter National ID","hintCulture":"জাতীয় পরিচয়পত্র নম্বর লিখুন","id":"identityValue","inputType":3,"isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"orderId":1,"spinnerAsObject":false,"title":"National ID","titleCulture":"জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)","viewType":"EditText","visibility":"gone","maxLength":17,"fieldName":"identityValue","isNeededDefault":false},{"condition":[],"cultureErrorMessage":"পুরো নাম আবশ্যক এবং এর দৈর্ঘ্য ২ থেকে ১০০ এর মধ্যে হতে হবে।","displayAsterisk":false,"errorMessage":"Full name is required and must be length of 2 to 100","family":"bioData","hint":"Enter Full Name","hintCulture":"নাম লিখুন","id":"fullName","inputType":96,"isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":true,"maxLength":100,"menstrualPeriod":false,"minLength":2,"onlyAlphabets":true,"spinnerAsObject":false,"title":"Full Name","titleCulture":"নাম","viewType":"EditText","visibility":"visible","fieldName":"fullName","isNeededDefault":false},{"condition":[{"eq":"0","targetId":"phoneNumberCategory","visibility":"gone"}],"displayAsterisk":false,"family":"bioData","hint":"Enter Mobile Number","hintCulture":"মোবাইল নম্বর লিখুন","id":"phoneNumber","inputType":3,"isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"maxLength":11,"menstrualPeriod":false,"minLength":1,"naValue":0.0,"optionType":"phoneNumberWithoutCountryCode","orderId":3,"spinnerAsObject":false,"startsWith":["01"],"title":"Mobile Number","titleCulture":"মোবাইল নম্বর","viewType":"EditText","visibility":"visible","fieldName":"phoneNumber","isNeededDefault":true},{"cultureErrorMessage":"অনুগ্রহ করে মোবাইল নম্বরের ধরন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select mobile number category","family":"bioData","id":"phoneNumberCategory","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionsList":[{"id":"Personal","name":"Personal (Self)","cultureValue":"ব্যাক্তিগত (নিজস্ব)"},{"id":"Family Member","name":"Family Member","cultureValue":"পরিবারের সদস্য"},{"id":"Friend","name":"Friend","cultureValue":"প্রতিবেশী/বন্ধু"}],"orderId":4,"spinnerAsObject":false,"title":"Mobile number category","titleCulture":"মোবাইল নম্বরের ধরন","viewType":"Spinner","visibility":"visible","fieldName":"phoneNumberCategory","isNeededDefault":false},{"condition":[],"cultureErrorMessage":"","dependentID":"village","displayAsterisk":false,"errorMessage":"","family":"bioData","id":"chiefdom","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":true,"localDataCache":"chiefdom","menstrualPeriod":false,"spinnerAsObject":false,"title":"Upazila","titleCulture":"উপজেলা","viewType":"Spinner","visibility":"visible","fieldName":"chiefdom","isNeededDefault":false},{"condition":[],"cultureErrorMessage":"অনুগ্রহ করে একটি ইউনিয়ন/ওয়ার্ড নির্বাচন করুন","dependentID":"subVillage","displayAsterisk":false,"errorMessage":"Please select the union","family":"bioData","id":"village","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"orderId":6,"spinnerAsObject":false,"title":"Union","titleCulture":"ইউনিয়ন/ওয়ার্ড","viewType":"Spinner","visibility":"visible","fieldName":"village","isNeededDefault":true},{"condition":[{"eq":"Other","targetId":"otherVillage","visibility":"visible"}],"cultureErrorMessage":"অনুগ্রহ করে একটি গ্রাম/এলাকা নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select the village/area","family":"bioData","id":"subVillage","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"orderId":7,"spinnerAsObject":false,"title":"Village/Area","titleCulture":"গ্রাম/এলাকা","viewType":"Spinner","visibility":"visible","fieldName":"subVillage","isNeededDefault":true},{"condition":[],"cultureErrorMessage":"অনুগ্রহ করে একটি সঠিক গ্রামের নাম লিখুন","displayAsterisk":false,"errorMessage":"Please enter a valid village name","family":"bioData","hint":"Enter Village Name","hintCulture":"গ্রামের নাম লিখুন","id":"otherVillage","inputType":-1,"isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":true,"maxLength":100,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Village Name","titleCulture":"গ্রামের নাম","viewType":"EditText","visibility":"gone","fieldName":"otherVillage","isNeededDefault":false},{"condition":[],"cultureErrorMessage":"","displayAsterisk":false,"errorMessage":"","family":"bioData","hint":"Enter house and road number","hintCulture":"বাড়ি এবং রাস্তার নম্বর লিখুন","id":"houseNumber","inputType":-1,"isEditable":true,"isEnabled":true,"isMandatory":false,"isNeedAction":false,"isSummary":true,"maxLength":100,"menstrualPeriod":false,"minLength":1,"spinnerAsObject":false,"title":"House and Road Number","titleCulture":"বাড়ি এবং রাস্তা নম্বর","viewType":"EditText","visibility":"visible","fieldName":"houseNumber","isNeededDefault":false},{"displayAsterisk":false,"familyOrder":3,"id":"bioMetrics","isEditable":false,"isMandatory":false,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Bio metrics","titleCulture":"বায়োমেট্রিক্স","viewType":"CardView"},{"condition":[{"eq":"Female","targetId":"isPregnant","visibility":"visible"},{"eq":"Female","targetId":"diabetesDiagnosis","targetOption":"Gestational Diabetes(GDM)","visibility":"visible"}],"cultureErrorMessage":"অনুগ্রহ করে লিঙ্গ নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a gender","family":"bioMetrics","id":"gender","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":true,"menstrualPeriod":false,"optionType":"string","optionsList":[{"name":"Male","cultureValue":"পুরুষ","id":"Male"},{"name":"Female","cultureValue":"নারী","id":"Female"},{"name":"Other","cultureValue":"অন্যান্য","id":"Other"}],"orientation":0,"spinnerAsObject":false,"title":"Gender","titleCulture":"লিঙ্গ","viewType":"SingleSelectionView","visibility":"visible","fieldName":"gender","isNeededDefault":true},{"condition":[],"cultureErrorMessage":"একটি বৈধ অপসন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"bioMetrics","id":"isPregnant","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionType":"boolean","optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"true"},{"name":"No","cultureValue":"না","id":"false"}],"orientation":0,"spinnerAsObject":false,"title":"Is patient pregnant?","titleCulture":"রোগী কি গর্ভবতী?","viewType":"SingleSelectionView","visibility":"gone","fieldName":"isPregnant","isNeededDefault":false},{"disableFutureDate":true,"displayAsterisk":false,"family":"bioMetrics","hint":"DD/MM/YYYY","hintCulture":"দিন/মাস/বছর","id":"dateOfBirth","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":true,"maxAge":130,"menstrualPeriod":false,"orderId":5,"spinnerAsObject":false,"title":"Date of Birth","titleCulture":"জন্ম তারিখ","viewType":"AgeOrDob","visibility":"visible","fieldName":"dateOfBirth","isNeededDefault":false},{"condition":[],"displayAsterisk":false,"errorMessage":"Height is required and must be in a range from 50 to 300","family":"bioMetrics","hint":"Enter Height","hintCulture":"উচ্চতা লিখুন","id":"height","inputType":8192,"isEditable":true,"isEnabled":true,"isMandatory":false,"isNeedAction":false,"isSummary":false,"maxValue":300.0,"menstrualPeriod":false,"minValue":50.0,"orderId":3,"spinnerAsObject":false,"title":"Height (in cm)","titleCulture":"উচ্চতা (সেন্টিমিটারে)","viewType":"EditText","visibility":"visible","fieldName":"height","isNeededDefault":false},{"condition":[],"displayAsterisk":false,"errorMessage":"Weight is required and must be in a range from 10 to 400","family":"bioMetrics","hint":"Enter Weight","hintCulture":"ওজন লিখুন","id":"weight","inputType":8192,"isEditable":true,"isEnabled":true,"isMandatory":false,"isNeedAction":false,"isSummary":false,"maxValue":400.0,"menstrualPeriod":false,"minValue":10.0,"orderId":4,"spinnerAsObject":false,"title":"Weight (in kg)","titleCulture":"ওজন (কিলোগ্রামে)","viewType":"EditText","visibility":"visible","fieldName":"weight","isNeededDefault":false},{"displayAsterisk":false,"family":"bioMetrics","id":"bmi","isEditable":true,"isMandatory":false,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"BMI","titleCulture":"বিএমআই","viewType":"InformationLabel","fieldName":"bmi","isNeededDefault":false},{"condition":[{"eq":"Yes","targetId":"smokerTypes","visibility":"visible"}],"cultureErrorMessage":"একটি বৈধ অপসন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"bioMetrics","id":"isRegularSmoker","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":false,"menstrualPeriod":false,"optionType":"boolean","optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"orderId":6,"orientation":0,"spinnerAsObject":false,"title":"Are you smoking or consuming tobacco in the past 12 months?","titleCulture":"আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?","viewType":"SingleSelectionView","visibility":"visible","fieldName":"isRegularSmoker","isNeededDefault":true},{"displayAsterisk":false,"familyOrder":4,"id":"patientDiagnosisStatus","isEditable":false,"isMandatory":false,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Patient Status","titleCulture":"রোগীর অবস্থা","viewType":"CardView"},{"condition":[{"eq":"Yes","targetId":"hypertensionStatus","visibility":"visible"}],"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"patientDiagnosisStatus","id":"isHtnDiagnosis","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionType":"string","optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"orientation":1,"spinnerAsObject":false,"title":"Hypertension Diagnosis","titleCulture":"উচ্চ রক্তচাপ নির্ণয়","viewType":"SingleSelectionView","visibility":"visible","fieldName":"isHtnDiagnosis","isNeededDefault":true},{"condition":[],"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"patientDiagnosisStatus","id":"hypertensionStatus","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionsList":[{"name":"Newly Diagnosed","cultureValue":"নতুনভাবে ডায়াগনোসড","id":"newlyDiagnosedHypertension"},{"name":"Known Patient","cultureValue":"পুরাতন রোগী","id":"knownPatientHypertension"}],"orientation":1,"spinnerAsObject":false,"title":"Patient Type","titleCulture":"রোগীর ধরণ","viewType":"SingleSelectionView","visibility":"gone","fieldName":"hypertensionStatus","isNeededDefault":false},{"condition":[{"eq":"Yes","targetId":"diabetesStatus","visibility":"visible"},{"eq":"Yes","targetId":"diabetesDiagnosis","visibility":"visible"}],"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"patientDiagnosisStatus","id":"isDiabetesDiagnosis","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionType":"string","optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"orientation":1,"spinnerAsObject":false,"title":"Diabetes Diagnosis","titleCulture":"ডায়াবেটিস নির্ণয়","viewType":"SingleSelectionView","visibility":"visible","fieldName":"isDiabetesDiagnosis","isNeededDefault":true},{"condition":[],"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"patientDiagnosisStatus","id":"diabetesStatus","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionsList":[{"name":"Newly Diagnosed","cultureValue":"নতুনভাবে ডায়াগনোসড","id":"newlyDiagnosedDiabetes"},{"name":"Known Patient","cultureValue":"পুরাতন রোগী","id":"knownPatientDiabetes"}],"orientation":1,"spinnerAsObject":false,"title":"Patient Type","titleCulture":"রোগীর ধরণ","viewType":"SingleSelectionView","visibility":"gone","fieldName":"diabetesStatus","isNeededDefault":false},{"condition":[],"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","displayAsterisk":false,"errorMessage":"Please select a valid option","family":"patientDiagnosisStatus","id":"diabetesDiagnosis","isEditable":false,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"optionsList":[{"name":"Diabetes Mellitus Type 2","cultureValue":"ডায়াবেটিস টাইপ ২","id":"dmType2"},{"name":"Diabetes Mellitus Type 1","cultureValue":"ডায়াবেটিস টাইপ ১","id":"dmType1"}],"orientation":1,"spinnerAsObject":false,"title":"Diagnosis","titleCulture":"রোগ নির্ণয়","viewType":"Spinner","visibility":"gone","fieldName":"diabetesDiagnosis","isNeededDefault":false},{"displayAsterisk":false,"familyOrder":5,"id":"patientHealthHistory","isEditable":false,"isMandatory":false,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Health History","titleCulture":"স্বাস্থ্য তথ্য","viewType":"CardView"},{"condition":[],"displayAsterisk":false,"errorMessage":"","family":"patientHealthHistory","id":"heartAttack","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":false,"menstrualPeriod":false,"optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"spinnerAsObject":false,"title":"Heart Attack","titleCulture":"হার্ট অ্যাটাক","viewType":"SingleSelectionView","visibility":"visible","fieldName":"heartAttack","isNeededDefault":false},{"condition":[],"displayAsterisk":false,"errorMessage":"","family":"patientHealthHistory","id":"stroke","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":false,"menstrualPeriod":false,"optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"spinnerAsObject":false,"title":"Stroke","titleCulture":"স্ট্রোক","viewType":"SingleSelectionView","visibility":"visible","fieldName":"stroke","isNeededDefault":false},{"condition":[],"displayAsterisk":false,"errorMessage":"","family":"patientHealthHistory","id":"kidneyDisease","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":false,"menstrualPeriod":false,"optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"spinnerAsObject":false,"title":"Kidney Disease","titleCulture":"কিডনি রোগ","viewType":"SingleSelectionView","visibility":"visible","fieldName":"kidneyDisease","isNeededDefault":false},{"condition":[],"displayAsterisk":false,"errorMessage":"","family":"patientHealthHistory","id":"copd","isEditable":true,"isEnabled":true,"isMandatory":true,"isNeedAction":false,"isSummary":false,"menstrualPeriod":false,"optionsList":[{"name":"Yes","cultureValue":"হ্যাঁ","id":"Yes"},{"name":"No","cultureValue":"না","id":"No"}],"spinnerAsObject":false,"title":"COPD","titleCulture":"সিওপিডি","viewType":"SingleSelectionView","visibility":"visible","fieldName":"copd","isNeededDefault":false},{"displayAsterisk":false,"familyOrder":5,"id":"qrCard","isEditable":false,"isMandatory":false,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Scan QR Code","titleCulture":"QR কোড স্ক্যান করুন","viewType":"CardView"},{"displayAsterisk":false,"family":"qrCard","id":"qrCode","isEditable":true,"isMandatory":true,"isNeedAction":false,"menstrualPeriod":false,"spinnerAsObject":false,"title":"Scan QR Code","titleCulture":"QR কোড স্ক্যান করুন","viewType":"QRView","fieldName":"qrCode","isNeededDefault":false}],"time":0}', 'enrollment', 103, true, false, NULL, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(16, '{"formLayout":[{"familyOrder":0,"id":"householdInformation","title":"Household Information","titleCulture":"পরিবারের তথ্য","viewType":"CardView"},{"condition":[],"defaultValue":null,"errorMessage":"Please select Union","family":"householdInformation","titleCulture":"ইউনিয়ন","id":"village_id","isEditable":true,"isEnabled":true,"isMandatory":true,"localDataCache":"village_id","title":"Union","orderId":1,"viewType":"Spinner","visibility":"gone","fieldName":"village_id","isNeededDefault":true},{"condition":[],"defaultValue":null,"errorMessage":"Please select SS","family":"householdInformation","id":"shasthya_shebika_id","isEditable":true,"isEnabled":true,"isMandatory":true,"localDataCache":"shasthya_shebika_id","dependentID":"sub_village_id","title":"SS Name","titleCulture":"স্বাস্থ্য সেবিকার নামঃ","orderId":2,"viewType":"Spinner","visibility":"visible","fieldName":"shasthya_shebika_id","isNeededDefault":true},{"condition":[],"defaultValue":null,"errorMessage":"Please select Village","family":"householdInformation","id":"sub_village_id","isEditable":true,"isEnabled":true,"isMandatory":true,"localDataCache":"sub_village_id","title":"Village","titleCulture":"গ্রাম","orderId":3,"viewType":"Spinner","visibility":"visible","fieldName":"sub_village_id","isNeededDefault":true},{"condition":[],"defaultValue":null,"errorMessage":"Please select Household Type","family":"householdInformation","id":"household_type","isEditable":true,"isEnabled":true,"isMandatory":false,"optionsList":[{"id":"BRACVO","name":"BRAC VO","cultureValue":"BRAC VO"},{"id":"BRACNVO","name":"NVO","cultureValue":"NVO"}],"title":"Household Type","titleCulture":"খানার ধরণ","orderId":4,"viewType":"Spinner","visibility":"visible","fieldName":"household_type","isNeededDefault":true},{"family":"householdInformation","hint":"Enter Household Number","id":"household_number","inputType":96,"isEnabled":false,"isMandatory":false,"orderId":5,"title":"Household Number","titleCulture":"খানা নম্বর","viewType":"EditText","visibility":"visible","fieldName":"household_number","isNeededDefault":true},{"family":"householdInformation","hint":"Enter Total Members","hintCulture":"মোট সদস্য সংখ্যা লিখুন","id":"total_members","inputType":3,"isEnabled":true,"isMandatory":true,"isSummary":true,"orderId":6,"maxLength":2,"minValue":1,"maxValue":20,"title":"Total Household Members","titleCulture":"খানার মোট সদস্য সংখ্যা","viewType":"EditText","visibility":"visible","fieldName":"total_members","isNeededDefault":true},{"condition":[{"eq":"Other","targetId":"otherOccupation","visibility":"visible"}],"defaultValue":null,"errorMessage":"Please select Occupation","family":"householdInformation","id":"householdHeadOccupation","isEditable":true,"isEnabled":true,"isMandatory":false,"optionsList":[{"id":"Agriculture","name":"Agriculture","cultureValue":"কৃষি কাজ"},{"id":"Garments worker","name":"Garments worker","cultureValue":"গার্মেন্টস কর্মী"},{"id":"Service/Job","name":"Service/Job","cultureValue":"চাকুরি"},{"id":"Technical worker","name":"Technical worker","cultureValue":"প্রযুক্তিগত কর্মী (যেমনঃ ড্রাইভার/ ইলেকট্রিশিয়ান/ ওয়েলডিং/ মেকানিক )"},{"id":"Day laborer","name":"Day laborer","cultureValue":"দিনমজুর"},{"id":"Vendor/Shopkeeper/Vegetable","name":"Vendor/Shopkeeper/Vegetable","cultureValue":"বিক্রেতা/দোকানদার/সবজি বা মাছ বিক্রেতা"},{"id":"Businessman","name":"Businessman","cultureValue":"ব্যবসায়ী"},{"id":"Foreign worker","name":"Foreign worker","cultureValue":"বিদেশে কর্মরত"},{"id":"Self-employed","name":"Self-employed","cultureValue":"স্ব-কর্মসংস্থান"},{"id":"Unemployed","name":"Unemployed","cultureValue":"বেকার"},{"id":"Other","name":"Other","cultureValue":"অন্যান্য"}],"title":"Household Head''s Occupation","titleCulture":"খানা প্রধানের পেশা","orderId":7,"viewType":"Spinner","visibility":"visible","fieldName":"householdHeadOccupation","isNeededDefault":true},{"condition":[],"family":"householdInformation","hint":"Enter other occupation","hintCulture":"অন্য পেশা লিখুন","id":"otherOccupation","inputType":1,"isEditable":true,"isEnabled":true,"isMandatory":false,"orderId":8,"title":"If Other Occupation","titleCulture":"অন্য পেশা হলে উল্লেখ করুন","viewType":"EditText","visibility":"gone","fieldName":"otherOccupation","isNeededDefault":true},{"family":"householdInformation","id":"monthlyIncomeRange","isEnabled":true,"isMandatory":true,"orderId":9,"optionsList":[{"id":"<5000","name":"< ৳5000","cultureValue":"< ৳৫০০০"},{"id":"5001–10000","name":"৳5001 – ৳10000","cultureValue":"৳৫০০১ – ৳১০০০০"},{"id":"10001–15000","name":"৳10001 – ৳15000","cultureValue":"৳১০০০১ – ৳১৫০০০"},{"id":"15001–20000","name":"৳15001 – ৳20000","cultureValue":"৳১৫০০১ – ৳২০০০০"},{"id":"20001–30000","name":"৳20001 – ৳30000","cultureValue":"৳২০০০১ – ৳৩০০০০"},{"id":"30001–40000","name":"৳30001 – ৳40000","cultureValue":"৳৩০০০১ – ৳৪০০০০"},{"id":"40001–70000","name":"৳40001 – ৳70000","cultureValue":"৳৪০০০১ – ৳৭০০০০"},{"id":">70000","name":"> ৳70000","cultureValue":"> ৳৭০০০০"}],"title":"Monthly Income Range","titleCulture":"মাসিক পারিবারিক আয়ের পরিসর","viewType":"Spinner","visibility":"visible","fieldName":"monthlyIncomeRange","isNeededDefault":false},{"family":"householdInformation","hintCulture":"সংখ্যা লিখুন","id":"disability_persons_count","inputType":3,"isEnabled":true,"isMandatory":true,"isSummary":true,"orderId":10,"minValue":0,"title":"Persons with disability in the HH","titleCulture":"খানায় বিশেষ চাহিদা সম্পন্ন ব্যক্তির সংখ্যা","viewType":"EditText","visibility":"visible","isInfo":"visible","infoTitle":"Who has great difficulty or cannot see, hear, walk, climb, do things independently, remember, concentrate, communicate, or understand others","infoTitleCulture":"যার খুব অসুবিধা হয় অথবা দেখতে, শুনতে, হাটতে, উপরে উঠতে, কিছু করতে, মনে রাখতে, মনোযোগ দিতে, যোগাযোগ করতে বা অন্যদের বোঝাতে পারে না।","fieldName":"disability_persons_count","isNeededDefault":true}]}', 'household_registration', NULL, true, false, NULL, 1, '2024-02-13 11:30:07.740468+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(26, '{"time":1678841138701,"formLayout":[{"id":"generalInformation","title":"General Information","viewType":"CardView","familyOrder":0,"titleCulture":"সাধারণ তথ্য","visibility":"gone"},{"id":"camp_type","title":"Camp Type","family":"generalInformation","orderId":0,"viewType":"SingleSelectionView","condition":[],"isEnabled":true,"isSummary":true,"optionType":"string","visibility":"gone","isMandatory":true,"optionsList":[{"id":"combined","name":"Combined","cultureValue":"কম্বাইন্ড"},{"id":"single","name":"Single","cultureValue":"সিঙ্গেল"}],"orientation":0,"errorMessage":"Please select camp type","titleCulture":"ক্যাম্পের ধরণ","cultureErrorMessage":"অনুগ্রহ করে ক্যাম্পের ধরণ নির্বাচন করুন","fieldName":"camp_type","isNeededDefault":false},{"condition":[],"defaultValue":null,"errorMessage":"Please select SK","cultureErrorMessage":"অনুগ্রহ করে শাস্থ্য কর্মী নির্বাচন করুন","family":"generalInformation","titleCulture":"স্বাস্থ্যকর্মী","id":"shasthya_kormi_id","isEditable":true,"isEnabled":true,"isMandatory":true,"isSummary":true,"localDataCache":"shasthya_kormi_id","dependentID":"shasthya_shebika_id","title":"SK Name","orderId":1,"viewType":"Spinner","visibility":"gone","fieldName":"shasthya_kormi_id","isNeededDefault":false},{"condition":[],"defaultValue":null,"errorMessage":"Please select SS","cultureErrorMessage":"অনুগ্রহ করে স্বাস্থ্য সেবিকা নির্বাচন করুন","family":"generalInformation","id":"shasthya_shebika_id","isEditable":true,"isEnabled":true,"isMandatory":true,"isSummary":true,"localDataCache":"shasthya_shebika_id","dependentID":"sub_village_id","title":"SS Name","titleCulture":"স্বাস্থ্য সেবিকার নামঃ","orderId":2,"viewType":"Spinner","visibility":"gone","fieldName":"shasthya_shebika_id","isNeededDefault":true},{"id":"eyeCare","title":"Eye Care","viewType":"CardView","familyOrder":8,"titleCulture":"চোখ পরীক্ষা"},{"id":"eyeTestOutcome","title":"Eye Test Outcome","family":"eyeCare","orderId":1,"viewType":"Spinner","condition":[{"eqList":["cataracts","myopia","otherProblem"],"targetId":"referPlace","visibility":"visible"},{"eq":"presbyopia","targetId":"glassPower","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"visible","isMandatory":true,"optionsList":[{"id":"cataracts","name":"Cataracts","cultureValue":"ছানি"},{"id":"myopia","name":"Myopia","cultureValue":"দূরদৃষ্টি সমস্যা"},{"id":"presbyopia","name":"Presbyopia","cultureValue":"প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"},{"id":"otherProblem","name":"Other Problem","cultureValue":"অন্যান্য সমস্যা"},{"id":"noProblem","name":"No Problem","cultureValue":"সমস্যা নেই"}],"errorMessage":"Please select a valid option","titleCulture":"চোখ পরীক্ষার ফলাফল","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"eyeTestOutcome","isNeededDefault":true},{"id":"glassPower","title":"Glass Power","family":"eyeCare","orderId":2,"viewType":"Spinner","condition":[{"eqList":["1.0","1.5","2.0","2.5","3.0"],"targetId":"haveTheGlassesBeenSold","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"1.0","name":"+1.00"},{"id":"1.5","name":"+1.50"},{"id":"2.0","name":"+2.00"},{"id":"2.5","name":"+2.50"},{"id":"3.0","name":"+3.00"}],"errorMessage":"Please select a valid option","titleCulture":"পাওয়ার","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"glassPower","isNeededDefault":true},{"id":"haveTheGlassesBeenSold","title":"Have the glasses been sold?","family":"eyeCare","orderId":3,"viewType":"Spinner","condition":[{"eq":"yes","targetId":"typeOfGlass","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"errorMessage":"Please select a valid option","titleCulture":"চশমা দেয়া হয়েছে কি","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"haveTheGlassesBeenSold","isNeededDefault":true},{"id":"typeOfGlass","title":"Type of Glass","family":"eyeCare","orderId":4,"viewType":"Spinner","condition":[{"eqList":["bf","sv"],"targetId":"typeOfFrame","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"bf","name":"Bi Focal","cultureValue":"বাই-ফোকাল"},{"id":"sv","name":"Single Vision","cultureValue":"সিঙ্গেল ভিশন"}],"errorMessage":"Please select a valid option","titleCulture":"চশমার ধরণ","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"typeOfGlass","isNeededDefault":true},{"id":"typeOfFrame","title":"Type of Frame","family":"eyeCare","orderId":5,"viewType":"Spinner","condition":[{"eqList":["metal","plastic"],"targetId":"firstTimeUser","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"metal","name":"Metal","cultureValue":"মেটাল"},{"id":"plastic","name":"Plastic","cultureValue":"প্লাস্টিক"}],"errorMessage":"Please select a valid option","titleCulture":"ফ্রেমের ধরণ","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"typeOfFrame","isNeededDefault":true},{"id":"firstTimeUser","title":"First time user?","family":"eyeCare","orderId":6,"viewType":"Spinner","isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"errorMessage":"Please select a valid option","titleCulture":"প্রথম চশমা ব্যবহারকারী কিনা","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"firstTimeUser","isNeededDefault":true},{"id":"referPlace","title":"Refer Place","family":"eyeCare","orderId":7,"viewType":"Spinner","condition":[],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"visionCenter","name":"Vision Center","cultureValue":"ভিশন সেন্টার"},{"id":"pspCamp","name":"PSP Camp","cultureValue":"পিএসপি ক্যাম্প"},{"id":"medicalCollegeHospital","name":"Medical College Hospital","cultureValue":"মেডিকেল কলেজ হাসপাতাল"},{"id":"govtPrivateHospital","name":"Govt/Private Specialized Hospital","cultureValue":"সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"},{"id":"others","name":"Others","cultureValue":"অন্যান্য"}],"errorMessage":"Please select a valid option","titleCulture":"রেফারের স্থান","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"referPlace","isNeededDefault":true}]}', 'eye_care', 22, true, false, NULL, 1, '2026-03-02 07:50:53.780667+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(27, '{"time":1678841138701,"formLayout":[{"id":"generalInformation","title":"General Information","viewType":"CardView","familyOrder":0,"titleCulture":"সাধারণ তথ্য","visibility":"gone"},{"id":"camp_date","title":"Camp Date","family":"generalInformation","orderId":0,"viewType":"DatePicker","hint":"DD-MM-YYYY","hintCulture":"দিন-মাস-বছর","defaultValue":"TODAY","isEnabled":true,"isMandatory":true,"isSummary":true,"disableFutureDate":true,"visibility":"gone","titleCulture":"ক্যাম্পের তারিখ","fieldName":"camp_date","isNeededDefault":false},{"condition":[],"defaultValue":null,"errorMessage":"Please select SK","cultureErrorMessage":"অনুগ্রহ করে শাস্থ্য কর্মী নির্বাচন করুন","family":"generalInformation","titleCulture":"স্বাস্থ্যকর্মী","id":"shasthya_kormi_id","isEditable":true,"isEnabled":true,"isMandatory":true,"isSummary":true,"localDataCache":"shasthya_kormi_id","dependentID":"shasthya_shebika_id","title":"SK Name","orderId":1,"viewType":"Spinner","visibility":"gone","fieldName":"shasthya_kormi_id","isNeededDefault":false},{"condition":[],"defaultValue":null,"errorMessage":"Please select SS","cultureErrorMessage":"অনুগ্রহ করে স্বাস্থ্য সেবিকা নির্বাচন করুন","family":"generalInformation","id":"shasthya_shebika_id","isEditable":true,"isEnabled":true,"isMandatory":true,"isSummary":true,"localDataCache":"shasthya_shebika_id","dependentID":"sub_village_id","title":"SS Name","titleCulture":"স্বাস্থ্য সেবিকার নামঃ","orderId":2,"viewType":"Spinner","visibility":"gone","fieldName":"shasthya_shebika_id","isNeededDefault":true},{"id":"cataract","title":"Eye Problems","viewType":"CardView","familyOrder":1,"titleCulture":"চোখের সমস্যা সমূহ"},{"id":"eyeDisease","title":"Types of Eye Diseases","family":"cataract","orderId":1,"viewType":"MultiSelectSpinner","condition":[{"eqList":["cataracts","lecrimalTearDuctProblem","pterygium","glaucoma"],"targetId":"historyOfOtherDiseases","visibility":"visible"},{"eqList":["myopia","otherProblem"],"targetId":"referPlace","visibility":"visible"},{"eq":"presbyopia","targetId":"glassPower","visibility":"visible"},{"eq":"otherProblem","targetId":"ncdServiceProvided","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"visible","isMandatory":true,"optionsList":[{"id":"cataracts","name":"Cataracts","cultureValue":"ছানি"},{"id":"lecrimalTearDuctProblem","name":"Lacrimal (Tear Duct) Problem","cultureValue":"নেত্রনালীর সমস্যা"},{"id":"pterygium","name":"Pterygium","cultureValue":"টেরিজিয়াম/মাংসবৃদ্ধি"},{"id":"glaucoma","name":"Glaucoma","cultureValue":"গ্লুকোমা"},{"id":"myopia","name":"Myopia","cultureValue":"দূরদৃষ্টি সমস্যা"},{"id":"presbyopia","name":"Presbyopia","cultureValue":"প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"},{"id":"otherProblem","name":"Other Problem","cultureValue":"অন্যান্য সমস্যা"}],"errorMessage":"Please select a valid option","titleCulture":"চোখের রোগের ধরন","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"eyeDisease","isNeededDefault":true},{"id":"glassPower","title":"Glass Power","family":"cataract","orderId":2,"viewType":"Spinner","condition":[{"eqList":["1.0","1.5","2.0","2.5","3.0"],"targetId":"haveTheGlassesBeenSold","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"1.0","name":"+1.00"},{"id":"1.5","name":"+1.50"},{"id":"2.0","name":"+2.00"},{"id":"2.5","name":"+2.50"},{"id":"3.0","name":"+3.00"}],"errorMessage":"Please select a valid option","titleCulture":"পাওয়ার","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"glassPower","isNeededDefault":true},{"id":"haveTheGlassesBeenSold","title":"Have the glasses been sold?","family":"cataract","orderId":3,"viewType":"Spinner","condition":[{"eq":"yes","targetId":"typeOfGlass","visibility":"visible"},{"eq":"no","targetId":"ncdServiceProvided","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"errorMessage":"Please select a valid option","titleCulture":"চশমা দেয়া হয়েছে কি","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"haveTheGlassesBeenSold","isNeededDefault":true},{"id":"typeOfGlass","title":"Type of Glass","family":"cataract","orderId":4,"viewType":"Spinner","condition":[{"eqList":["bf","sv"],"targetId":"typeOfFrame","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"bf","name":"Bi Focal","cultureValue":"বাই-ফোকাল"},{"id":"sv","name":"Single Vision","cultureValue":"সিঙ্গেল ভিশন"}],"errorMessage":"Please select a valid option","titleCulture":"চশমার ধরণ","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"typeOfGlass","isNeededDefault":true},{"id":"typeOfFrame","title":"Type of Frame","family":"cataract","orderId":5,"viewType":"Spinner","condition":[{"eqList":["metal","plastic"],"targetId":"firstTimeUser","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"metal","name":"Metal","cultureValue":"মেটাল"},{"id":"plastic","name":"Plastic","cultureValue":"প্লাস্টিক"}],"errorMessage":"Please select a valid option","titleCulture":"ফ্রেমের ধরণ","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"typeOfFrame","isNeededDefault":true},{"id":"firstTimeUser","title":"First time user?","family":"cataract","orderId":6,"viewType":"Spinner","condition":[{"eqList":["yes","no"],"targetId":"ncdServiceProvided","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"errorMessage":"Please select a valid option","titleCulture":"প্রথম চশমা ব্যবহারকারী কিনা","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"firstTimeUser","isNeededDefault":true},{"id":"referPlace","title":"Refer place","family":"cataract","orderId":2,"viewType":"Spinner","condition":[{"eqList":["upazilaHealthComplex","districtHospital","medicalCollegeHospital","govtPrivateSpecializedHospital","others"],"targetId":"ncdServiceProvided","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"upazilaHealthComplex","name":"Upazila Health Complex","cultureValue":"উপজেলা স্বাস্থ্য কমপ্লেক্স"},{"id":"districtHospital","name":"District Hospital","cultureValue":"জেলা সদর হাসপাতাল"},{"id":"medicalCollegeHospital","name":"Medical College Hospital","cultureValue":"মেডিকেল কলেজ হাসপাতাল"},{"id":"govtPrivateSpecializedHospital","name":"Govt/Private Specialized Hospital","cultureValue":"সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"},{"id":"others","name":"Others","cultureValue":"অন্যান্য"}],"errorMessage":"Please select a valid option","titleCulture":"রেফারের স্থান","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"referPlace","isNeededDefault":true},{"id":"historyOfOtherDiseases","title":"History of other Diseases","family":"cataract","orderId":1,"viewType":"MultiSelectSpinner","condition":[{"eqList":["diabetes","hypertension","asthma","heartDisease","eyePressure","noProblem"],"targetId":"patientReferredForOperation","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"diabetes","name":"Diabetes","cultureValue":"ডায়াবেটিস"},{"id":"hypertension","name":"Hypertension","cultureValue":"উচ্চ রক্তচাপ"},{"id":"asthma","name":"Asthma","cultureValue":"হাপানি"},{"id":"heartDisease","name":"Heart Disease","cultureValue":"হৃদরোগ"},{"id":"eyePressure","name":"Eye Pressure","cultureValue":"চোঁখের প্রেসার"},{"id":"noProblem","name":"No Problem","reset":true,"cultureValue":"সমস্যা নেই"}],"errorMessage":"Please select a valid option","titleCulture":"অন্যান্য রোগের ইতিহাস ","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"historyOfOtherDiseases","isNeededDefault":true},{"id":"patientReferredForOperation","title":"Has the patient been referred for operation?","family":"cataract","orderId":2,"viewType":"SingleSelectionView","condition":[{"eq":"yes","targetId":"operationName","visibility":"visible"},{"eq":"no","targetId":"reason","visibility":"visible"}],"isEnabled":true,"isSummary":true,"isEditable":true,"optionType":"string","visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"রোগী অপারেশনের জন্য রেফার করা হয়েছে কিনা?","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"patientReferredForOperation","isNeededDefault":true},{"id":"operationName","title":"Operation Name","family":"cataract","orderId":3,"viewType":"MultiSelectSpinner","condition":[{"eqList":["cataracts","dct","dcr","pterygium","other"],"targetId":"pseudophakiaPostCataractSurgery","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"cataracts","name":"Cataracts","cultureValue":"ছানি"},{"id":"dct","name":"DCT","cultureValue":"ডিসিটি/নেত্রনালী"},{"id":"dcr","name":"DCR","cultureValue":"ডিসিআর/নেত্রনালী"},{"id":"pterygium","name":"Pterygium","cultureValue":"টেরিজিয়াম/মাংসবৃদ্ধি"},{"id":"other","name":"Other","cultureValue":"অন্যান্য"}],"errorMessage":"Please select a valid option","titleCulture":"অপারেশনের নাম","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"operationName","isNeededDefault":true},{"id":"reason","title":"Reason","family":"cataract","orderId":4,"viewType":"MultiSelectSpinner","condition":[{"eqList":["diabetes","hypertension","highIOP","heartDisease","lecrimalDuctProblem","financialIssue","noProblem"],"targetId":"pseudophakiaPostCataractSurgery","visibility":"visible"}],"isEnabled":true,"isSummary":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"diabetes","name":"Diabetes","cultureValue":"ডায়াবেটিস"},{"id":"hypertension","name":"Hypertension","cultureValue":"উচ্চ রক্তচাপ"},{"id":"highIOP","name":"High IOP","cultureValue":"হাই আইওপি"},{"id":"heartDisease","name":"Heart Disease","cultureValue":"হৃদরোগ"},{"id":"lecrimalDuctProblem","name":"Lacrimal Duct Problem","cultureValue":"নেত্রনালীর সমস্যা"},{"id":"financialIssue","name":"Financial issue","cultureValue":"আর্থিক সমস্যা"},{"id":"noProblem","name":"No Problem","cultureValue":"সমস্যা নেই"}],"errorMessage":"Please select a valid option","titleCulture":"কারণ","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"reason","isNeededDefault":true},{"id":"pseudophakiaPostCataractSurgery","title":"Pseudophakia/ Post-cataract surgery ","family":"cataract","orderId":5,"viewType":"SingleSelectionView","condition":[{"eqList":["yes","no"],"targetId":"ncdServiceProvided","visibility":"visible"}],"isEnabled":true,"isSummary":true,"isEditable":true,"optionType":"string","visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"সিওডোফাকিয়া বা পূর্বে একচোখ অপারেশন হয়েছে","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"pseudophakiaPostCataractSurgery","isNeededDefault":true},{"id":"ncdServiceProvided","title":"Has NCD service been provided?","family":"cataract","orderId":6,"viewType":"SingleSelectionView","condition":[{"eq":"yes","targetId":"bpLog","visibility":"visible"},{"eq":"yes","targetId":"isBeforeHtnDiagnosis","visibility":"visible"},{"eq":"yes","targetId":"bpLogDetails","visibility":"visible"},{"eq":"yes","targetId":"isRegularSmoker","visibility":"visible"},{"eq":"yes","targetId":"glucoseLog","visibility":"visible"},{"eq":"yes","targetId":"isBeforeDiabetesDiagnosis","visibility":"visible"},{"eq":"yes","targetId":"glucoseType","visibility":"visible"},{"eq":"yes","targetId":"glucose","visibility":"visible"},{"eq":"yes","targetId":"height","visibility":"visible"},{"eq":"yes","targetId":"weight","visibility":"visible"},{"eq":"yes","targetId":"bmi","visibility":"visible"},{"eq":"no","targetId":"referralInformation","visibility":"visible"},{"eq":"no","targetId":"whoReferredThisPerson","visibility":"visible"}],"isEnabled":true,"isSummary":true,"isEditable":true,"optionType":"string","visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"এনসিডি সার্ভিস দেওয়া হয়েছে কি?","multipleParents":{"eyeDisease":["otherProblem"],"referPlace":["upazilaHealthComplex","districtHospital","medicalCollegeHospital","govtPrivateSpecializedHospital","others"],"firstTimeUser":["yes","no"],"haveTheGlassesBeenSold":["no"],"pseudophakiaPostCataractSurgery":["yes","no"]},"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"ncdServiceProvided","isNeededDefault":true},{"id":"bpLog","title":"Blood Pressure & Vitals","viewType":"CardView","visibility":"gone","familyOrder":3,"titleCulture":"রক্তচাপের গুরুত্বপূর্ণ উপাদান"},{"id":"height","hint":"Enter Height","title":"Height (in cm)","family":"bpLog","orderId":3,"maxValue":300,"minValue":50,"viewType":"EditText","condition":[],"inputType":8192,"isEnabled":true,"isSummary":true,"visibility":"gone","hintCulture":"উচ্চতা লিখুন","isMandatory":true,"errorMessage":"Height is required and must be in a range from 50 to 300","titleCulture":"উচ্চতা (সেন্টিমিটারে)","cultureErrorMessage":"উচ্চতা প্রয়োজন এবং ৫০ থেকে ৩০০ রেঞ্জের মধ্যে হতে হবে","fieldName":"height","isNeededDefault":false},{"id":"weight","hint":"Enter Weight","title":"Weight (in kg)","family":"bpLog","orderId":4,"maxValue":400,"minValue":10,"viewType":"EditText","condition":[],"inputType":8192,"isEnabled":true,"isSummary":true,"visibility":"gone","hintCulture":"ওজন লিখুন","isMandatory":true,"errorMessage":"Weight is required and must be in a range from 10 to 400","titleCulture":"ওজন (কিলোগ্রামে)","cultureErrorMessage":"ওজন প্রয়োজন এবং ১০ থেকে ৪০০ রেঞ্জের মধ্যে হতে হবে","fieldName":"weight","isNeededDefault":false},{"id":"bmi","title":"BMI","family":"bpLog","viewType":"InformationLabel","isSummary":true,"visibility":"gone","titleCulture":"বিএমআই","fieldName":"bmi","isNeededDefault":false},{"id":"isBeforeHtnDiagnosis","title":"Have you been diagnosed with High Blood Pressure or Hypertension before?","family":"bpLog","orderId":1,"viewType":"SingleSelectionView","condition":[{"eq":"yes","targetId":"medicationFrequencyBp","visibility":"visible"}],"isEnabled":true,"isSummary":false,"optionType":"boolean","visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"আগে আপনার কি কখনও উচ্চ রক্তচাপ বা হাইপারটেনশন রোগ নির্ণয় হয়েছিল?","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"isBeforeHtnDiagnosis","isNeededDefault":true},{"id":"medicationFrequencyBp","title":"Are you taking medication regularly?","family":"bpLog","orderId":3,"viewType":"Spinner","condition":[],"isEnabled":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"errorMessage":"Please select the medication","titleCulture":"আপনি কি নিয়মিত ঔষধ খাচ্ছেন?","localDataCache":"conditions","cultureErrorMessage":"অনুগ্রহ করে ঔষধ নির্বাচন করুন","fieldName":"medicationFrequencyBp","isNeededDefault":true},{"id":"bpLogDetails","title":"Blood Pressure","family":"bpLog","orderId":2,"maxValue":300,"minValue":30,"viewType":"BP","isEnabled":true,"isSummary":true,"maxLength":3,"totalCount":2,"visibility":"gone","isMandatory":true,"errorMessage":"Please enter a blood pressure value","instructions":["Ensure participant has rested for at least 5 minutes before capturing readings.","Ensure participant is sitting calmly on a chair/stool with their feet flat on the floor, their back upright and supported.","Rest the participant''s arm on a flat surface at heart level.","Place the bottom of the cuff above the bend of the elbow.","Take at least 2 readings (on separate arms of the participant) with a gap/break of 1 minute between the two readings and record both results."],"titleCulture":"রক্তচাপ","pulseMaxValue":300,"pulseMinValue":35,"showPulse":false,"mandatoryCount":1,"cultureErrorMessage":"অনুগ্রহ করে রক্তচাপের ভ্যালু লিখুন","instructionsCulture":["নিশ্চিত করুন যে অংশগ্রহণকারী রিডিং ক্যাপচার করার আগে কমপক্ষে 5 মিনিটের জন্য বিশ্রাম নিয়েছে।","নিশ্চিত করুন যে অংশগ্রহণকারী একটি চেয়ার/স্টুলে তাদের পা মেঝেতে সমতল রেখে শান্তভাবে বসে আছে এবং তাদের পিঠ সোজা এবং সমর্থিত।","হার্ট লেভেলে সমতল পৃষ্ঠে অংশগ্রহণকারীর বাহু বিশ্রাম করুন।","কাফের নীচের অংশটি কনুইয়ের বাঁকের উপরে রাখুন।","দুটি রিডিংয়ের মধ্যে 1 মিনিটের ব্যবধান/ব্রেক সহ কমপক্ষে 2টি রিডিং নিন (অংশগ্রহণকারীর পৃথক বাহুতে) এবং উভয় ফলাফল রেকর্ড করুন।"],"fieldName":"bpLogDetails","isNeededDefault":true},{"id":"isRegularSmoker","title":"Are you smoking or consuming tobacco in the past 12 months?","family":"bpLog","orderId":5,"viewType":"SingleSelectionView","condition":[],"isEnabled":true,"isSummary":false,"optionType":"boolean","visibility":"gone","isMandatory":true,"optionsList":[{"id":true,"name":"Yes","cultureValue":"হ্যাঁ"},{"id":false,"name":"No","cultureValue":"না"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"isRegularSmoker","isNeededDefault":true},{"id":"cvdRisk","title":"CVD Risk","family":"bpLog","viewType":"InformationLabel","isSummary":true,"visibility":"gone","titleCulture":"সিভিডি ঝুঁকি","fieldName":"cvdRisk","isNeededDefault":false},{"id":"glucoseLog","title":"Blood Glucose","viewType":"CardView","visibility":"gone","familyOrder":4,"titleCulture":"ব্লাড গ্লুকোজ"},{"id":"isBeforeDiabetesDiagnosis","title":"Have you been diagnosed with High Blood Sugar or Diabetes before?","family":"glucoseLog","orderId":1,"viewType":"SingleSelectionView","condition":[{"eq":"yes","targetId":"medicationFrequencyBg","visibility":"visible"},{"eqList":["yes","no"],"targetId":"referralInformation","visibility":"visible"},{"eqList":["yes","no"],"targetId":"whoReferredThisPerson","visibility":"visible"}],"isEnabled":true,"isSummary":false,"optionType":"boolean","visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"আগে আপনার কি কখনও উচ্চ ব্লাড সুগার বা ডায়াবেটিস রোগ নির্ণয় হয়েছিল?","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"isBeforeDiabetesDiagnosis","isNeededDefault":true},{"id":"medicationFrequencyBg","title":"Are you taking medication regularly?","family":"glucoseLog","orderId":3,"viewType":"Spinner","condition":[],"isEnabled":true,"visibility":"gone","isMandatory":true,"optionsList":[{"id":"yes","name":"Yes","cultureValue":"হ্যাঁ"},{"id":"no","name":"No","cultureValue":"না"}],"errorMessage":"Please select the medication","titleCulture":"আপনি কি নিয়মিত ঔষধ খাচ্ছেন?","cultureErrorMessage":"অনুগ্রহ করে ঔষধ নির্বাচন করুন","fieldName":"medicationFrequencyBg","isNeededDefault":true},{"id":"glucoseType","title":"Name of Investigation","family":"glucoseLog","orderId":1,"viewType":"Spinner","condition":[{"eqList":["fbs","rbs"],"targetId":"glucose","visibility":"visible"}],"isEnabled":true,"isSummary":false,"optionType":"boolean","visibility":"gone","isMandatory":true,"optionsList":[{"id":"fbs","name":"FBS (Before Meal)","cultureValue":"এফবিএস (খালি পেটে)"},{"id":"rbs","name":"RBS (After Meal)","cultureValue":"আরবিএস (ভরা পেটে)"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"পরীক্ষার নাম","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"glucoseType","isNeededDefault":true},{"id":"glucose","hint":"Enter Glucose Reading","title":"Blood Glucose","family":"glucoseLog","orderId":2,"maxValue":33,"minValue":0.6,"viewType":"EditText","condition":[],"inputType":8192,"isEnabled":true,"isSummary":true,"visibility":"gone","hintCulture":"গ্লুকোজ রিডিং লিখুন","isMandatory":true,"errorMessage":"","titleCulture":"ব্লাড গ্লুকোজ","unitMeasurement":"mmol/L","cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"glucose","isNeededDefault":false},{"id":"referralInformation","title":"Referral Information","viewType":"CardView","visibility":"gone","familyOrder":5,"titleCulture":"রেফারেল তথ্য","multipleParents":{"ncdServiceProvided":["no"],"isBeforeDiabetesDiagnosis":["yes","no"]}},{"id":"whoReferredThisPerson","title":"Who referred this person","family":"referralInformation","orderId":3,"viewType":"SingleSelectionView","condition":[],"isEnabled":true,"isSummary":true,"isEditable":true,"optionType":"string","visibility":"gone","isMandatory":true,"optionsList":[{"id":"SK","name":"SK","cultureValue":"স্বাস্থ্যকর্মী"},{"id":"SS","name":"SS","cultureValue":"স্বাস্থ্য সেবিকা"},{"id":"patientToPatient","name":"Patient to Patient","cultureValue":"পেশেন্ট টু পেশেন্ট"},{"id":"volunteer","name":"Volunteer","cultureValue":"ভলান্টিয়ার"},{"id":"other","name":"Other","cultureValue":"অন্যান্য"}],"orientation":0,"errorMessage":"Please select a valid option","titleCulture":"এই ব্যক্তিকে কে রেফার করেছে","multipleParents":{"ncdServiceProvided":["no"],"isBeforeDiabetesDiagnosis":["yes","no"]},"cultureErrorMessage":"অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন","fieldName":"whoReferredThisPerson","isNeededDefault":true}]}', 'cataract', 23, true, false, NULL, 1, '2026-03-02 07:56:11.305661+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(108, '{"formLayout":[{"id":"importantCounseling","viewType":"CardView","isSummary":true,"title":"Important counselling","titleCulture":"জরুরী পরামর্শ","visibility":"gone"},{"id":"ncdHighBpSystolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["• Your blood pressure has been found to be higher than normal. Please visit the nearest Upazila Health Complex (UHC) / NCD Corner as soon as possible so that a doctor can examine you properly and start treatment promptly.<br>• Take your medicines regularly every day as advised by your doctor, and monitor your blood pressure regularly.<br>• Maintain a healthy weight according to your age and height.<br>• Walk for at least 30 minutes every day or do enough physical activity to make you sweat.<br>• Avoid smoking and alcohol consumption.<br>• Limit foods high in oil and fat, such as beef and mutton.<br>• Avoid adding extra salt to your meals.<br>• (Reassurance): If you take your medicines regularly and follow a healthy lifestyle, your condition can remain under control. So, there is no need to worry excessively. Walk for some time every day or do something that makes you feel good, and get enough sleep. These can help reduce stress."],"instructionsCulture":["• আপনার রক্তচাপ স্বাভাবিকের চেয়ে বেশি পাওয়া গিয়েছে। আপনি দ্রুত নিকটস্থ উপজেলা স্বাস্থ্য কমপ্লেক্সে (UHC)/ NCD কর্নার যান, যাতে আপনাকে ডাক্তার ভালোভাবে পরীক্ষা করে দ্রুত চিকিৎসা শুরু করতে পারেন।<br>• চিকিৎসকের পরামর্শ অনুযায়ী প্রতিদিন নিয়মিত ঔষধ খেতে হবে এবং নিয়মিত রক্তচাপ পরিমাপ করতে হবে<br>• বয়স ও উচ্চতা অনুযায়ী ওজন নিয়ন্ত্রণে রাখতে হবে।<br>• প্রতিদিন কমপক্ষে ৩০ মিনিট হাটা বা ঘাম ঝরানো ব্যায়াম করতে হবে।<br>• ধুমপান, মদ্যপান পরিহার করতে হবে।<br>• তেল /চর্বি জাতীয় খাবার যেমন-গরু/খাসির মাংস ইত্যাদি খাওয়া নিয়ন্ত্রণ করতে হবে।<br>• পাতে আলগা লবণ খাওয়া বাদ দিতে হবে।<br>• (দুশ্চি) নিয়মিত ওষুধ খেলে এবং জীবনযাত্রায় নিয়ম মেনে চললে আপনার রোগ নিয়ন্ত্রণে থাকবে, তাই এই নিয়ে বাড়তি দুশ্চিন্তা করার দরকার নেই। প্রতিদিন কিছুক্ষণ হাঁটাহাঁটি করুন, অথবা যা করলে মন ভালো লাগে এমন কিছু করুন, এবং পর্যাপ্ত ঘুমান। এতে মানসিক চাপ কমবে।"],"condition":[{"targetId":"avgSystolic","greaterThanOrEqual":140}],"fieldName":"ncdHighBpSystolic","isNeededDefault":true},{"id":"ncdHighBpDiastolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["• Your blood pressure has been found to be higher than normal. Please visit the nearest Upazila Health Complex (UHC) / NCD Corner as soon as possible so that a doctor can examine you properly and start treatment promptly.<br>• Take your medicines regularly every day as advised by your doctor, and monitor your blood pressure regularly.<br>• Maintain a healthy weight according to your age and height.<br>• Walk for at least 30 minutes every day or do enough physical activity to make you sweat.<br>• Avoid smoking and alcohol consumption.<br>• Limit foods high in oil and fat, such as beef and mutton.<br>• Avoid adding extra salt to your meals.<br>• (Reassurance): If you take your medicines regularly and follow a healthy lifestyle, your condition can remain under control. So, there is no need to worry excessively. Walk for some time every day or do something that makes you feel good, and get enough sleep. These can help reduce stress."],"instructionsCulture":["• আপনার রক্তচাপ স্বাভাবিকের চেয়ে বেশি পাওয়া গিয়েছে। আপনি দ্রুত নিকটস্থ উপজেলা স্বাস্থ্য কমপ্লেক্সে (UHC)/ NCD কর্নার যান, যাতে আপনাকে ডাক্তার ভালোভাবে পরীক্ষা করে দ্রুত চিকিৎসা শুরু করতে পারেন।<br>• চিকিৎসকের পরামর্শ অনুযায়ী প্রতিদিন নিয়মিত ঔষধ খেতে হবে এবং নিয়মিত রক্তচাপ পরিমাপ করতে হবে<br>• বয়স ও উচ্চতা অনুযায়ী ওজন নিয়ন্ত্রণে রাখতে হবে।<br>• প্রতিদিন কমপক্ষে ৩০ মিনিট হাটা বা ঘাম ঝরানো ব্যায়াম করতে হবে।<br>• ধুমপান, মদ্যপান পরিহার করতে হবে।<br>• তেল /চর্বি জাতীয় খাবার যেমন-গরু/খাসির মাংস ইত্যাদি খাওয়া নিয়ন্ত্রণ করতে হবে।<br>• পাতে আলগা লবণ খাওয়া বাদ দিতে হবে।<br>• (দুশ্চি) নিয়মিত ওষুধ খেলে এবং জীবনযাত্রায় নিয়ম মেনে চললে আপনার রোগ নিয়ন্ত্রণে থাকবে, তাই এই নিয়ে বাড়তি দুশ্চিন্তা করার দরকার নেই। প্রতিদিন কিছুক্ষণ হাঁটাহাঁটি করুন, অথবা যা করলে মন ভালো লাগে এমন কিছু করুন, এবং পর্যাপ্ত ঘুমান। এতে মানসিক চাপ কমবে।"],"condition":[{"targetId":"avgDiastolic","greaterThanOrEqual":90}],"fieldName":"ncdHighBpDiastolic","isNeededDefault":true},{"id":"ncdLowSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"glucoseType","eq":"fbs"},{"targetId":"glucose","greaterThanOrEqual":0.1},{"targetId":"glucose","lessThanOrEqual":3.9}],"fieldName":"ncdLowSugarFasting","isNeededDefault":true},{"id":"ncdLowSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"glucoseType","eq":"rbs"},{"targetId":"glucose","greaterThanOrEqual":0.1},{"targetId":"glucose","lessThanOrEqual":3.9}],"fieldName":"ncdLowSugarRandom","isNeededDefault":true},{"id":"ncdHighSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Your blood glucose/sugar level is higher than normal. Therefore, visit the nearest Upazila Health Complex (UHC) or NCD Corner as soon as possible so that a doctor can examine you thoroughly and initiate treatment promptly. Take your medications regularly as prescribed by the doctor.<br>• Check your blood glucose/sugar level regularly and ensure it remains under control.<br>• Limit the consumption of 5 white foods, particularly sugar or any sweets, salt, rice, white flour bread, and potatoes.<br>• Consume plenty of green vegetables to feel full and curb hunger.<br>• Maintain a healthy body weight according to your height.<br>• Exercise or walk briskly for at least 30 minutes every day to break a sweat.<br>• Avoid all forms of tobacco- such as cigarettes, bidi, chewing tobacco and alcohol consumption.<br>• Avoid adding extra salt to your meals and stay away from fatty foods."],"instructionsCulture":["• আপনার রক্তে গ্লুকোজ/ শর্করার মাত্রা স্বাভাবিকের তুলনায় বেশি। তাই দ্রুত নিকটস্থ উপজেলা স্বাস্থ্য কমপ্লেক্সে (UHC)/ NCD কর্নারে যান, যাতে আপনাকে ডাক্তার ভালোভাবে পরীক্ষা করতে পারে এবং দ্রুত চিকিৎসা শুরু করতে পারে।<br>• ডাক্তারের পরামর্শ মত নিয়মিত ঔষধ খেতে হবে<br>• আপনার রক্তে গ্লুকোজ/শর্করার মাত্রা নিয়মিত পরীক্ষা করে দেখতে হবে এবং তা নিয়ন্ত্রণে আছে কিনা নিশ্চিত করতে হবে।<br>• ৫টি সাদা খাবার বিশেষ করে চিনি বা যেকোন মিষ্টি জাতীয় খাবার, লবণ, ভাত, সাদা আটার রুটি এবং আলু খাওয়ার পরিমাণ সীমিত করতে হবে।<br>• সবুজ শাক-সবজি বেশী করে খাওয়া যাবে, যাতে পেট ভরে যায় এবং ক্ষুধা না থাকে।<br>• শরীরের উচ্চতা অনুযায়ী ওজন নিয়ন্ত্রণে রাখতে হবে।<br>• প্রতিদিন কমপক্ষে ৩০ মিনিট হাটা বা ঘাম ঝরানো ব্যায়াম করতে হবে।<br>• সব ধরণের তামাক যেমন -সিগারেট, বিড়ি, জর্দা, গুল ও মদ্যপান পরিহার করতে হবে।<br>• পাতে আলগা লবন এবং চর্বি জাতীয় খাবার পরিহার করতে হবে।"],"condition":[{"targetId":"glucoseType","eq":"fbs"},{"targetId":"glucose","greaterThanOrEqual":7}],"fieldName":"ncdHighSugarFasting","isNeededDefault":true},{"id":"ncdHighSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Your blood glucose/sugar level is higher than normal. Therefore, visit the nearest Upazila Health Complex (UHC) or NCD Corner as soon as possible so that a doctor can examine you thoroughly and initiate treatment promptly. Take your medications regularly as prescribed by the doctor.<br>• Check your blood glucose/sugar level regularly and ensure it remains under control.<br>• Limit the consumption of 5 white foods, particularly sugar or any sweets, salt, rice, white flour bread, and potatoes.<br>• Consume plenty of green vegetables to feel full and curb hunger.<br>• Maintain a healthy body weight according to your height.<br>• Exercise or walk briskly for at least 30 minutes every day to break a sweat.<br>• Avoid all forms of tobacco- such as cigarettes, bidi, chewing tobacco and alcohol consumption.<br>• Avoid adding extra salt to your meals and stay away from fatty foods."],"instructionsCulture":["• আপনার রক্তে গ্লুকোজ/ শর্করার মাত্রা স্বাভাবিকের তুলনায় বেশি। তাই দ্রুত নিকটস্থ উপজেলা স্বাস্থ্য কমপ্লেক্সে (UHC)/ NCD কর্নারে যান, যাতে আপনাকে ডাক্তার ভালোভাবে পরীক্ষা করতে পারে এবং দ্রুত চিকিৎসা শুরু করতে পারে।<br>• ডাক্তারের পরামর্শ মত নিয়মিত ঔষধ খেতে হবে<br>• আপনার রক্তে গ্লুকোজ/শর্করার মাত্রা নিয়মিত পরীক্ষা করে দেখতে হবে এবং তা নিয়ন্ত্রণে আছে কিনা নিশ্চিত করতে হবে।<br>• ৫টি সাদা খাবার বিশেষ করে চিনি বা যেকোন মিষ্টি জাতীয় খাবার, লবণ, ভাত, সাদা আটার রুটি এবং আলু খাওয়ার পরিমাণ সীমিত করতে হবে।<br>• সবুজ শাক-সবজি বেশী করে খাওয়া যাবে, যাতে পেট ভরে যায় এবং ক্ষুধা না থাকে।<br>• শরীরের উচ্চতা অনুযায়ী ওজন নিয়ন্ত্রণে রাখতে হবে।<br>• প্রতিদিন কমপক্ষে ৩০ মিনিট হাটা বা ঘাম ঝরানো ব্যায়াম করতে হবে।<br>• সব ধরণের তামাক যেমন -সিগারেট, বিড়ি, জর্দা, গুল ও মদ্যপান পরিহার করতে হবে।<br>• পাতে আলগা লবন এবং চর্বি জাতীয় খাবার পরিহার করতে হবে।"],"condition":[{"targetId":"glucoseType","eq":"rbs"},{"targetId":"glucose","greaterThanOrEqual":11.1}],"fieldName":"ncdHighSugarRandom","isNeededDefault":true}]}', 'ncd_summary', 21, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(110, '{"formLayout":[{"id":"importantCounseling","viewType":"CardView","isSummary":true,"title":"Important counseling","titleCulture":"জরুরী পরামর্শ","visibility":"gone"},{"id":"pncHighBpSystolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["Your blood pressure is higher than normal. During pregnancy, high blood pressure can cause serious problems for both you and your baby, such as pre-eclampsia or eclampsia.<br>Please visit the nearest health center today and see a doctor. Follow the doctor''s advice and check your blood pressure regularly."],"instructionsCulture":["আপনার রক্তচাপ স্বাভাবিকের তুলনায় বেশি পাওয়া গেছে। গর্ভাবস্থায়/ প্রসব পরবর্তী অবস্থায় উচ্চ রক্তচাপ থেকে যেকোনো সময় প্রি-এক্লাম্পসিয়া বা এক্লাম্পসিয়া হতে পারে, যা মা ও শিশুর জীবনের জন্য অত্যন্ত ঝুঁকিপূর্ণ। তাই দেরি না করে আজই নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ নিন। চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত রক্তচাপ পরীক্ষা ও ফলোআপ করবেন।"],"condition":[{"targetId":"systolic","greaterThanOrEqual":140}],"fieldName":"pncHighBpSystolic","isNeededDefault":true},{"id":"pncHighBpDiastolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["Your blood pressure is higher than normal. During pregnancy, high blood pressure can cause serious problems for both you and your baby, such as pre-eclampsia or eclampsia.<br>Please visit the nearest health center today and see a doctor. Follow the doctor''s advice and check your blood pressure regularly."],"instructionsCulture":["আপনার রক্তচাপ স্বাভাবিকের তুলনায় বেশি পাওয়া গেছে। গর্ভাবস্থায়/ প্রসব পরবর্তী অবস্থায় উচ্চ রক্তচাপ থেকে যেকোনো সময় প্রি-এক্লাম্পসিয়া বা এক্লাম্পসিয়া হতে পারে, যা মা ও শিশুর জীবনের জন্য অত্যন্ত ঝুঁকিপূর্ণ। তাই দেরি না করে আজই নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ নিন। চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত রক্তচাপ পরীক্ষা ও ফলোআপ করবেন।"],"condition":[{"targetId":"diastolic","greaterThanOrEqual":90}],"fieldName":"pncHighBpDiastolic","isNeededDefault":true},{"id":"pncLowSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"bloodSugar","eq":"fasting"},{"targetId":"fastingBloodSugar","greaterThanOrEqual":0.1},{"targetId":"fastingBloodSugar","lessThanOrEqual":3.9}],"fieldName":"pncLowSugarFasting","isNeededDefault":true},{"id":"pncLowSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"bloodSugar","eq":"random"},{"targetId":"randomBloodSugar","greaterThanOrEqual":0.1},{"targetId":"randomBloodSugar","lessThanOrEqual":3.9}],"fieldName":"pncLowSugarRandom","isNeededDefault":true},{"id":"pncHighSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Your blood glucose/sugar level is higher than normal. Therefore, visit the nearest Upazila Health Complex (UHC) or NCD Corner as soon as possible so that a doctor can examine you thoroughly and initiate treatment promptly. Take your medications regularly as prescribed by the doctor.<br>• Check your blood glucose/sugar level regularly and ensure it remains under control.<br>• Limit the consumption of 5 white foods, particularly sugar or any sweets, salt, rice, white flour bread, and potatoes.<br>• Consume plenty of green vegetables to feel full and curb hunger.<br>• Maintain a healthy body weight according to your height.<br>• Exercise or walk briskly for at least 30 minutes every day to break a sweat.<br>• Avoid all forms of tobacco- such as cigarettes, bidi, chewing tobacco and alcohol consumption.<br>• Avoid adding extra salt to your meals and stay away from fatty foods."],"instructionsCulture":["• আপনার রক্তে গ্লুকোজ/ শর্করার মাত্রা স্বাভাবিকের তুলনায় বেশি। তাই দ্রুত নিকটস্থ উপজেলা স্বাস্থ্য কমপ্লেক্সে (UHC)/ NCD কর্নারে যান, যাতে আপনাকে ডাক্তার ভালোভাবে পরীক্ষা করতে পারে এবং দ্রুত চিকিৎসা শুরু করতে পারে।<br>• ডাক্তারের পরামর্শ মত নিয়মিত ঔষধ খেতে হবে।<br>• আপনার রক্তে গ্লুকোজ/শর্করার মাত্রা নিয়মিত পরীক্ষা করে দেখতে হবে এবং তা নিয়ন্ত্রণে আছে কিনা নিশ্চিত করতে হবে।<br>• ৫টি সাদা খাবার বিশেষ করে চিনি বা যেকোন মিষ্টি জাতীয় খাবার, লবণ, ভাত, সাদা আটার রুটি এবং আলু খাওয়ার পরিমাণ সীমিত করতে হবে।<br>• সবুজ শাক-সবজি বেশী করে খাওয়া যাবে, যাতে পেট ভরে যায় এবং ক্ষুধা না থাকে।<br>• শরীরের উচ্চতা অনুযায়ী ওজন নিয়ন্ত্রণে রাখতে হবে।<br>• প্রতিদিন কমপক্ষে ৩০ মিনিট হাটা বা ঘাম ঝরানো ব্যায়াম করতে হবে।<br>• সব ধরণের তামাক যেমন -সিগারেট, বিড়ি, জর্দা, গুল ও মদ্যপান পরিহার করতে হবে।<br>• পাতে আলগা লবন এবং চর্বি জাতীয় খাবার পরিহার করতে হবে।"],"condition":[{"targetId":"bloodSugar","eq":"fasting"},{"targetId":"fastingBloodSugar","greaterThanOrEqual":7}],"fieldName":"pncHighSugarFasting","isNeededDefault":true},{"id":"pncHighSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Your blood glucose/sugar level is higher than normal. Therefore, visit the nearest Upazila Health Complex (UHC) or NCD Corner as soon as possible so that a doctor can examine you thoroughly and initiate treatment promptly. Take your medications regularly as prescribed by the doctor.<br>• Check your blood glucose/sugar level regularly and ensure it remains under control.<br>• Limit the consumption of 5 white foods, particularly sugar or any sweets, salt, rice, white flour bread, and potatoes.<br>• Consume plenty of green vegetables to feel full and curb hunger.<br>• Maintain a healthy body weight according to your height.<br>• Exercise or walk briskly for at least 30 minutes every day to break a sweat.<br>• Avoid all forms of tobacco- such as cigarettes, bidi, chewing tobacco and alcohol consumption.<br>• Avoid adding extra salt to your meals and stay away from fatty foods."],"instructionsCulture":["• আপনার রক্তে গ্লুকোজ/ শর্করার মাত্রা স্বাভাবিকের তুলনায় বেশি। তাই দ্রুত নিকটস্থ উপজেলা স্বাস্থ্য কমপ্লেক্সে (UHC)/ NCD কর্নারে যান, যাতে আপনাকে ডাক্তার ভালোভাবে পরীক্ষা করতে পারে এবং দ্রুত চিকিৎসা শুরু করতে পারে।<br>• ডাক্তারের পরামর্শ মত নিয়মিত ঔষধ খেতে হবে।<br>• আপনার রক্তে গ্লুকোজ/শর্করার মাত্রা নিয়মিত পরীক্ষা করে দেখতে হবে এবং তা নিয়ন্ত্রণে আছে কিনা নিশ্চিত করতে হবে।<br>• ৫টি সাদা খাবার বিশেষ করে চিনি বা যেকোন মিষ্টি জাতীয় খাবার, লবণ, ভাত, সাদা আটার রুটি এবং আলু খাওয়ার পরিমাণ সীমিত করতে হবে।<br>• সবুজ শাক-সবজি বেশী করে খাওয়া যাবে, যাতে পেট ভরে যায় এবং ক্ষুধা না থাকে।<br>• শরীরের উচ্চতা অনুযায়ী ওজন নিয়ন্ত্রণে রাখতে হবে।<br>• প্রতিদিন কমপক্ষে ৩০ মিনিট হাটা বা ঘাম ঝরানো ব্যায়াম করতে হবে।<br>• সব ধরণের তামাক যেমন -সিগারেট, বিড়ি, জর্দা, গুল ও মদ্যপান পরিহার করতে হবে।<br>• পাতে আলগা লবন এবং চর্বি জাতীয় খাবার পরিহার করতে হবে।"],"condition":[{"targetId":"bloodSugar","eq":"random"},{"targetId":"randomBloodSugar","greaterThanOrEqual":11.1}],"fieldName":"pncHighSugarRandom","isNeededDefault":true},{"familyOrder":4,"id":"counselling","isSummary":true,"title":"COUNSELING & EDUCATION","titleCulture":"পরামর্শ","viewType":"CardView","visibility":"gone"},{"family":"counselling","id":"motherCare","instructions":["• In addition to 3 main meals, have 2 snacks every day and drink at least 8–10 glasses of water daily.<br>• Take one iron tablet and one calcium tablet every day for 3 months after childbirth.<br>• Take one high-dose Vitamin A capsule within 42 days after childbirth.<br>• Use safe and clean sanitary pads.<br>• After urinating or passing stool, wash the area with plenty of clean water and keep the delivery area clean and dry.<br>• Avoid heavy physical work for at least 42 days after childbirth.<br>• Start using a suitable family planning method as soon as possible after childbirth. To choose the method that is right for you, contact your local Community Clinic or Family Welfare Centre (FWC)."],"instructionsCulture":["• ৩ বেলা প্রধান খাবারের পাশাপাশি ২ বেলা নাস্তা জাতীয় খাবার এবং প্রতিদিন কমপক্ষে ৮-১০ গ্লাস পানি পান করুন।<br>• বাচ্চা হওয়ার ৩ মাস পর্যন্ত প্রতিদিন ১টি করে আয়রন ও ক্যালসিয়াম বড়ি খান।<br>• বাচ্চা হওয়ার ৪২ দিনের মধ্যে ১টি উচ্চক্ষমতা সম্পন্ন ভিটামিন-এ ক্যাপসুল খান।<br>• নিরাপদ স্যানিটারি ন্যাপকিন ব্যবহার করুন।<br>• পায়খানা-প্রস্রাবের পর প্রচুর পরিষ্কার পানি ব্যবহার করুন এবং প্রসবের স্থান শুকনো রাখুন।<br>• অন্ততপক্ষে ৪২ দিন পর্যন্ত কোন ভারী কাজ করবেন না।<br>• প্রসবের পর যত দ্রুত সম্ভব উপযুক্ত পরিবার পরিকল্পনার পদ্ধতি ব্যবহার করতে হবে। পছন্দমতো পরিবার পরিকল্পনা পদ্ধতি গ্রহনের জন্য নিজ এলাকার কমিউনিটি ক্লিনিক অথবা পরিবার কল্যাণ কেন্দ্রে (FWC) যোগাযোগ করতে হবে।"],"isSummary":true,"orderId":2,"title":"Postnatal Care of the Mother","titleCulture":"প্রসব পরবর্তী মায়ের পরিচর্যা","viewType":"ExpandableInstruction","visibility":"gone","fieldName":"motherCare","isNeededDefault":false},{"family":"counselling","id":"newbornCare","instructions":["• Immediately after birth, gently wipe the baby with a clean, dry, soft cotton cloth.<br>• After applying 7.1% chlorhexidine once, do not apply anything else to the baby''s umbilical cord. Keep the cord clean and dry.<br>• Immediately after drying the baby, place the newborn skin-to-skin with the mother. Then wrap the baby''s head and body with a cloth to keep the baby warm.<br>• Start breastfeeding within 1 hour of birth and give the baby the mother''s first milk (colostrum).<br>• Do not bathe the baby during the first 3 days after birth.<br>• Give the baby only breast milk for the first 6 months.<br>• Give the baby all vaccines on time.<br>• If the newborn shows any danger signs, take the baby to the nearest hospital immediately."],"instructionsCulture":["• জন্মের সাথে সাথে শিশুকে পরিষ্কার ও শুকনো নরম সুতি কাপড় দিয়ে মোছানো।<br>• একবার ৭.১% ক্লোরহেক্সিডিন লাগানোর পর নাভিতে অন্য কিছুই না লাগানো এবং নাভি শুষ্ক রাখা।<br>• মোছানোর সাথে সাথে মায়ের ত্বকের সাথে শিশুর ত্বক স্পর্শে রাখা এবং পরবর্তীতে মাথা ও শরীর কাপড়ে জড়িয়ে উষ্ণ রাখা।<br>• জন্মের ১ ঘন্টার মধ্যে শিশুকে শালদুধ খাওয়ান।<br>• জন্মের ৩ দিনের মধ্যে কোনোভাবেই শিশুকে গোসল না করানো।<br>• জন্মের ৬ মাস পর্যন্ত শুধুমাত্র মায়ের বুকের দুধ খাওয়ান।<br>• শিশুকে সময়মত টিকা দিন।<br>• নবজাতকের যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে নিয়ে যেতে হবে।"],"isSummary":true,"orderId":3,"title":"Newborn Care","titleCulture":"নবজাতকের যত্ন","viewType":"ExpandableInstruction","visibility":"gone","fieldName":"newbornCare","isNeededDefault":false},{"family":"counselling","id":"newbornDangerSigns","instructions":["• Fast breathing or chest indrawing while breathing<br>• Unable to breastfeed or unable to suck<br>• Fever or Hypothermia<br>• Baby is extremely lethargic or floppy<br>• Seizures<br>• Pus or infection around the umbilical cord"],"instructionsCulture":["• দ্রুত শ্বাস নেওয়া বা বুকের খাঁচা ডেবে যাওয়া<br>• বুকের দুধ টানতে না পারা বা না চোষা<br>• জ্বর বা শরীর ঠান্ডা হয়ে যাওয়া<br>• নেতিয়ে পড়া<br>• খিঁচুনি<br>• নাভি পাকা"],"isSummary":true,"orderId":4,"title":"Newborn Danger Signs","titleCulture":"নবজাতকের বিপদচিহ্ন","viewType":"ExpandableInstruction","visibility":"gone","fieldName":"newbornDangerSigns","isNeededDefault":false}]}', 'rmnch_pnc_summary', 4, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(111, '{"formLayout": [{"id": "locationInformation", "title": "Location Information", "viewType": "CardView", "familyOrder": 0, "titleCulture": "অবস্থান তথ্য"}, {"id": "chiefdom_id", "title": "Upazila", "family": "locationInformation", "orderId": 2, "viewType": "Spinner", "condition": [], "fieldName": "chiefdom_id", "isEnabled": true, "isEditable": true, "visibility": "gone", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select Upazila", "titleCulture": "উপজেলা", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে উপজেলা নির্বাচন করুন"}, {"id": "village_id", "title": "Union", "family": "locationInformation", "orderId": 0, "viewType": "Spinner", "condition": [], "fieldName": "village_id", "isEnabled": true, "isEditable": true, "visibility": "gone", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select Union", "titleCulture": "ইউনিয়ন", "localDataCache": "village_id", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে ইউনিয়ন নির্বাচন করুন"}, {"id": "shasthya_kormi_id", "title": "SK Name", "family": "locationInformation", "orderId": 0, "viewType": "Spinner", "condition": [], "fieldName": "shasthya_kormi_id", "isEnabled": true, "isEditable": true, "visibility": "gone", "dependentID": "shasthya_shebika_id", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select SK", "titleCulture": "স্বাস্থ্যকর্মী", "localDataCache": "shasthya_kormi_id", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে শাস্থ্য কর্মী নির্বাচন করুন"}, {"id": "shasthya_shebika_id", "title": "SS Name", "family": "locationInformation", "orderId": 1, "viewType": "Spinner", "condition": [], "fieldName": "shasthya_shebika_id", "isEnabled": true, "isEditable": true, "visibility": "visible", "dependentID": "sub_village_id", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select SS", "titleCulture": "স্বাস্থ্য সেবিকার নামঃ", "localDataCache": "shasthya_shebika_id", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে স্বাস্থ্য সেবিকা নির্বাচন করুন"}, {"id": "sub_village_id", "title": "Village", "family": "locationInformation", "orderId": 2, "viewType": "Spinner", "condition": [], "fieldName": "sub_village_id", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "defaultValue": null, "errorMessage": "Please select Village", "titleCulture": "গ্রাম", "localDataCache": "sub_village_id", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে গ্রাম নির্বাচন করুন"}, {"id": "bioData", "title": "Bio Data", "viewType": "CardView", "familyOrder": 1, "titleCulture": "ব্যক্তিগত তথ্য"}, {"id": "name", "hint": "Enter Name", "title": "Name", "family": "bioData", "orderId": 0, "viewType": "EditText", "fieldName": "name", "inputType": 60, "isEnabled": true, "optionType": "personName", "visibility": "visible", "hintCulture": "নাম লিখুন", "isMandatory": true, "titleCulture": "নাম", "isNeededDefault": false}, {"id": "id_type", "title": "ID Type", "family": "bioData", "orderId": 1, "viewType": "Spinner", "condition": [{"eqList": ["nid", "brn"], "targetId": "national_id", "visibility": "visible"}], "fieldName": "id_type", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "nid", "name": "National ID", "cultureValue": "জাতীয় পরিচয় পত্র (NID)"}, {"id": "brn", "name": "BRN", "cultureValue": "জন্ম নিবন্ধন নম্বর (BRN)"}, {"id": "na", "name": "Not Available", "cultureValue": "সাথে নেই"}], "defaultValue": null, "errorMessage": "Please select ID Type", "titleCulture": "আইডির ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে আইডির ধরন নির্বাচন করুন"}, {"id": "national_id", "hint": "Enter National ID", "title": "National ID", "family": "bioData", "orderId": 2, "viewType": "EditText", "fieldName": "national_id", "inputType": 3, "isEnabled": true, "maxLength": 17, "visibility": "gone", "hintCulture": "জাতীয় পরিচয়পত্র নম্বর লিখুন", "isMandatory": true, "titleCulture": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)", "isNeededDefault": false}, {"id": "phone_number_category", "title": "Mobile number category", "family": "bioData", "orderId": 3, "viewType": "Spinner", "condition": [{"eqList": ["personal", "family", "friend"], "targetId": "phone_number", "visibility": "visible"}], "fieldName": "phone_number_category", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "personal", "name": "Personal (Self)", "cultureValue": "ব্যাক্তিগত (নিজস্ব)"}, {"id": "family", "name": "Family Member", "cultureValue": "পরিবারের সদস্য"}, {"id": "friend", "name": "Friend", "cultureValue": "প্রতিবেশী/বন্ধু"}], "errorMessage": "Please select mobile number category", "titleCulture": "মোবাইল নম্বরের ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে মোবাইল নম্বরের ধরন নির্বাচন করুন"}, {"id": "phone_number", "hint": "Enter Mobile Number", "title": "Mobile Number", "family": "bioData", "naValue": 0, "orderId": 4, "viewType": "EditText", "fieldName": "phone_number", "inputType": 3, "isEnabled": true, "maxLength": 11, "minLength": 1, "optionType": "phoneNumberWithoutCountryCode", "startsWith": ["01"], "visibility": "gone", "hintCulture": "মোবাইল নম্বর লিখুন", "isMandatory": true, "titleCulture": "মোবাইল নম্বর", "isNeededDefault": false}, {"id": "date_of_birth", "hint": "DD/MM/YYYY", "title": "Date of Birth", "family": "bioData", "maxAge": 130, "orderId": 5, "viewType": "AgeOrDob", "fieldName": "date_of_birth", "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "দিন/মাস/বছর", "isMandatory": true, "titleCulture": "জন্ম তারিখ", "isNeededDefault": false, "disableFutureDate": true}, {"id": "gender", "title": "Gender", "family": "bioData", "orderId": 6, "viewType": "SingleSelectionView", "fieldName": "gender", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "male", "name": "Male", "cultureValue": "পুরুষ"}, {"id": "female", "name": "Female", "cultureValue": "নারী"}, {"id": "Other", "name": "Other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "লিঙ্গ", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "maritalStatus", "title": "Marital Status", "family": "bioData", "isInfo": "visible", "orderId": 7, "viewType": "SingleSelectionView", "fieldName": "maritalStatus", "infoTitle": "Select single if (Separated/Divorced/Partner deceased)", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "married", "name": "Married", "cultureValue": "বিবাহিত"}, {"id": "single", "name": "Single", "cultureValue": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত)"}, {"id": "unmarried", "name": "Unmarried", "cultureValue": "অবিবাহিত"}], "errorMessage": "Please select a valid option", "titleCulture": "বৈবাহিক অবস্থা", "isNeededDefault": false, "infoTitleCulture": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত) হলে ''একক'' নির্বাচন করুন", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "disability", "title": "Disability", "family": "bioData", "isInfo": "visible", "orderId": 8, "viewType": "SingleSelectionView", "fieldName": "disability", "infoTitle": "Who has great difficulty or cannot see, hear, walk, climb, do things independently", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "present", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "absent", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "এই সদস্যের কি কোনো প্রতিবন্ধকতা রয়েছে?", "isNeededDefault": false, "infoTitleCulture": "যার খুব অসুবিধা হয় অথবা সে স্বাধীনভাবে দেখতে, শুনতে, হাঁটতে, আরোহণ করতে, কিছু করতে পারে না", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "qrCard", "title": "Scan QR Code", "viewType": "CardView", "familyOrder": 5.0, "titleCulture": "QR কোড স্ক্যান করুন"}, {"id": "qrCode", "title": "Scan QR Code", "family": "qrCard", "viewType": "QRView", "fieldName": "qrCode", "isEditable": true, "isMandatory": false, "titleCulture": "QR কোড স্ক্যান করুন", "isNeededDefault": false}]}', 'external_member_registration', NULL, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(112, '{"time": 1678841138701.0, "formLayout": [{"id": "bioData", "title": "Bio Data", "viewType": "CardView", "familyOrder": 0.0, "titleCulture": "বায়োডাটা"}, {"id": "firstName", "hint": "Enter Full Name", "title": "Full Name", "family": "bioData", "orderId": 0, "viewType": "EditText", "fieldName": "firstName", "inputType": 96.0, "isEnabled": true, "isSummary": true, "maxLength": 100.0, "minLength": 1.0, "isEditable": true, "visibility": "visible", "hintCulture": "নাম লিখুন", "isMandatory": true, "errorMessage": "Full name is required and must be length of 1 to 100", "titleCulture": "নাম", "onlyAlphabets": true, "isNeededDefault": false, "cultureErrorMessage": "নাম আবশ্যক এবং এর দৈর্ঘ্য ১ থেকে ১০০ এর মধ্যে হতে হবে।"}, {"id": "lastName", "hint": "Enter Last Name", "title": "Last Name", "family": "bioData", "orderId": 1, "viewType": "EditText", "condition": [], "fieldName": "lastName", "inputType": 96.0, "isEnabled": true, "isSummary": true, "maxLength": 100.0, "minLength": 1.0, "isEditable": true, "visibility": "gone", "hintCulture": "শেষ নাম লিখুন", "isMandatory": true, "errorMessage": "Last name is required and must be length of 1 to 100", "titleCulture": "শেষ নাম", "onlyAlphabets": true, "isNeededDefault": false, "cultureErrorMessage": "শেষ নাম আবশ্যক এবং এর দৈর্ঘ্য ১ থেকে ১০০ এর মধ্যে হতে হবে।"}, {"id": "phoneNumber", "hint": "Enter Mobile Number", "title": "Mobile Number", "family": "bioData", "naValue": 0, "orderId": 2, "viewType": "EditText", "condition": [{"eq": "0", "targetId": "phoneNumberCategory", "visibility": "gone"}], "fieldName": "phoneNumber", "inputType": 3, "isEnabled": true, "maxLength": 11, "minLength": 1, "isEditable": true, "optionType": "phoneNumberWithoutCountryCode", "startsWith": ["01"], "visibility": "visible", "hintCulture": "মোবাইল নম্বর লিখুন", "isMandatory": true, "titleCulture": "মোবাইল নম্বর", "isNeededDefault": true}, {"id": "phoneNumberCategory", "title": "Mobile number category", "family": "bioData", "orderId": 3, "viewType": "Spinner", "fieldName": "phoneNumberCategory", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Personal", "name": "Personal (Self)", "cultureValue": "ব্যাক্তিগত (নিজস্ব)"}, {"id": "Family Member", "name": "Family Member", "cultureValue": "পরিবারের সদস্য"}, {"id": "Friend", "name": "Friend", "cultureValue": "প্রতিবেশী/বন্ধু"}], "errorMessage": "Please select mobile number category", "titleCulture": "মোবাইল নম্বরের ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে মোবাইল নম্বরের ধরন নির্বাচন করুন"}, {"id": "village", "title": "Union", "family": "bioData", "orderId": 4, "viewType": "Spinner", "fieldName": "village", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "gone", "dependentID": "subVillage", "isMandatory": true, "errorMessage": "Please select the union", "titleCulture": "ইউনিয়ন/ওয়ার্ড", "localDataCache": "village", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি ইউনিয়ন/ওয়ার্ড নির্বাচন করুন"}, {"id": "subVillage", "title": "Village/Area", "family": "bioData", "orderId": 5, "viewType": "Spinner", "fieldName": "subVillage", "isEnabled": true, "isSummary": true, "isEditable": true, "visibility": "gone", "isMandatory": true, "errorMessage": "Please select the village/area", "titleCulture": "গ্রাম/এলাকা", "localDataCache": "subVillage", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি গ্রাম/এলাকা নির্বাচন করুন"}, {"id": "houseNumber", "hint": "Enter house and road number", "title": "House and Road Number", "family": "bioData", "orderId": 6, "viewType": "EditText", "condition": [], "fieldName": "houseNumber", "inputType": -1.0, "isEnabled": true, "isSummary": true, "maxLength": 100.0, "minLength": 1.0, "isEditable": true, "visibility": "visible", "hintCulture": "বাড়ি এবং রাস্তার নম্বর লিখুন", "isMandatory": false, "errorMessage": "", "titleCulture": "বাড়ি এবং রাস্তা নম্বর", "isNeededDefault": false, "cultureErrorMessage": ""}, {"id": "identityType", "title": "ID Type", "family": "bioData", "orderId": 5, "viewType": "Spinner", "condition": [{"eqList": ["nid", "brn"], "targetId": "identityValue", "visibility": "visible"}], "fieldName": "identityType", "isEnabled": true, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "nid", "name": "National ID", "cultureValue": "জাতীয় পরিচয় পত্র (NID)"}, {"id": "brn", "name": "BRN", "cultureValue": "জন্ম নিবন্ধন নম্বর (BRN)"}, {"id": "na", "name": "Not Available", "cultureValue": "সাথে নেই"}], "errorMessage": "Please select ID Type", "titleCulture": "আইডির ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে আইডির ধরন নির্বাচন করুন"}, {"id": "identityValue", "hint": "Enter National ID", "title": "National ID", "family": "bioData", "orderId": 6, "viewType": "EditText", "fieldName": "identityValue", "inputType": 3, "isEnabled": true, "maxLength": 17, "isEditable": true, "visibility": "gone", "hintCulture": "জাতীয় পরিচয়পত্র নম্বর লিখুন", "isMandatory": true, "titleCulture": "জাতীয় পরিচয়পত্র (NID)", "isNeededDefault": true}, {"id": "bioMetrics", "title": "Bio metrics", "viewType": "CardView", "familyOrder": 1.0, "titleCulture": "বায়োমেট্রিক্স"}, {"id": "gender", "title": "Gender", "family": "bioMetrics", "orderId": 0, "viewType": "SingleSelectionView", "condition": [{"eq": "Female", "targetId": "isPregnant", "visibility": "visible"}], "fieldName": "gender", "isEnabled": false, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Male", "name": "Male", "cultureValue": "পুরুষ"}, {"id": "Female", "name": "Female", "cultureValue": "নারী"}, {"id": "Others", "name": "Others", "cultureValue": "অন্যান্য"}], "orientation": 0.0, "errorMessage": "Please select a gender", "titleCulture": "লিঙ্গ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে লিঙ্গ নির্বাচন করুন", "enableSingleSelection": false}, {"id": "isPregnant", "title": "Is patient pregnant?", "family": "bioMetrics", "orderId": 1, "viewType": "SingleSelectionView", "condition": [], "fieldName": "isPregnant", "isEnabled": false, "isEditable": true, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "true", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "false", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "রোগী কি গর্ভবতী?", "isNeededDefault": true, "cultureErrorMessage": "একটি বৈধ অপসন নির্বাচন করুন"}, {"id": "dateOfBirth", "hint": "DD/MM/YYYY", "title": "Date of Birth", "family": "bioMetrics", "maxAge": 130, "orderId": 2, "viewType": "AgeOrDob", "fieldName": "dateOfBirth", "isEnabled": false, "isSummary": true, "isEditable": true, "visibility": "visible", "hintCulture": "দিন/মাস/বছর", "isMandatory": true, "titleCulture": "জন্ম তারিখ", "isNeededDefault": true, "disableFutureDate": true}, {"id": "height", "hint": "Enter Height", "title": "Height (in cm)", "family": "bioMetrics", "orderId": 3.0, "maxValue": 300.0, "minValue": 50.0, "viewType": "EditText", "condition": [], "fieldName": "height", "inputType": 8192.0, "isEnabled": true, "isSummary": false, "isEditable": true, "visibility": "visible", "hintCulture": "উচ্চতা লিখুন", "isMandatory": false, "errorMessage": "Height is required and must be in a range from 50 to 300", "titleCulture": "উচ্চতা (সেন্টিমিটারে)", "isNeededDefault": false}, {"id": "weight", "hint": "Enter Weight", "title": "Weight (in kg)", "family": "bioMetrics", "orderId": 4.0, "maxValue": 400.0, "minValue": 10.0, "viewType": "EditText", "condition": [], "fieldName": "weight", "inputType": 8192.0, "isEnabled": true, "isSummary": false, "isEditable": true, "visibility": "visible", "hintCulture": "ওজন লিখুন", "isMandatory": false, "errorMessage": "Weight is required and must be in a range from 10 to 400", "titleCulture": "ওজন (কিলোগ্রামে)", "isNeededDefault": false}, {"id": "bmi", "title": "BMI", "family": "bioMetrics", "orderId": 5, "viewType": "InformationLabel", "fieldName": "bmi", "isEditable": true, "titleCulture": "বিএমআই", "isNeededDefault": false}, {"id": "isRegularSmoker", "title": "Are you smoking or consuming tobacco in the past 12 months?", "family": "bioMetrics", "orderId": 6.0, "viewType": "SingleSelectionView", "condition": [], "fieldName": "isRegularSmoker", "isEnabled": true, "isSummary": false, "isEditable": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?", "isNeededDefault": true, "cultureErrorMessage": "একটি বৈধ অপসন নির্বাচন করুন"}, {"id": "patientHealthHistory", "title": "Health History", "viewType": "CardView", "familyOrder": 2.0, "titleCulture": "স্বাস্থ্য তথ্য"}, {"id": "heartAttack", "title": "Heart Attack", "family": "patientHealthHistory", "orderId": 0, "viewType": "SingleSelectionView", "condition": [], "fieldName": "heartAttack", "isEnabled": true, "isSummary": false, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "", "titleCulture": "হার্ট অ্যাটাক", "isNeededDefault": true}, {"id": "stroke", "title": "Stroke", "family": "patientHealthHistory", "orderId": 1, "viewType": "SingleSelectionView", "condition": [], "fieldName": "stroke", "isEnabled": true, "isSummary": false, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "", "titleCulture": "স্ট্রোক", "isNeededDefault": true}, {"id": "kidneyDisease", "title": "Kidney Disease", "family": "patientHealthHistory", "orderId": 2, "viewType": "SingleSelectionView", "condition": [], "fieldName": "kidneyDisease", "isEnabled": true, "isSummary": false, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "", "titleCulture": "কিডনি রোগ", "isNeededDefault": true}, {"id": "copd", "title": "COPD", "family": "patientHealthHistory", "orderId": 3, "viewType": "SingleSelectionView", "condition": [], "fieldName": "copd", "isEnabled": true, "isSummary": false, "isEditable": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "", "titleCulture": "সিওপিডি", "isNeededDefault": true}, {"id": "qrCard", "title": "Scan QR Code", "viewType": "CardView", "familyOrder": 3.0, "titleCulture": "QR কোড স্ক্যান করুন"}, {"id": "qrCode", "title": "Scan QR Code", "family": "qrCard", "viewType": "QRView", "fieldName": "qrCode", "isEditable": true, "isMandatory": false, "titleCulture": "QR কোড স্ক্যান করুন", "isNeededDefault": false}]}', 'registration', NULL, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(109, '{"formLayout":[{"id":"importantCounseling","viewType":"CardView","isSummary":true,"title":"Important counseling","titleCulture":"জরুরী পরামর্শ","visibility":"gone"},{"id":"ancWeightUnder","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your current weight is well below normal. According to your BMI, you should gain 12.5–18 kg throughout pregnancy. Weight usually starts increasing regularly from the 4th month. Therefore, maintaining a balanced diet, adequate rest, and regular weight monitoring from this stage is essential. Gaining too much or too little weight can be risky for both mother and baby."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় অনেক কম। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে ১২.৫–১৮ কেজি ওজন বৃদ্ধি প্রয়োজন। সাধারণত ৪র্থ মাস থেকে নিয়মিত ওজন বাড়া শুরু হয়। তাই এই সময় থেকে সুষম খাবার, পর্যাপ্ত বিশ্রাম এবং নিয়মিত ওজন পর্যবেক্ষণ জরুরি। খুব বেশি বা খুব কম ওজন বৃদ্ধি উভয়ই মা ও শিশুর জন্য ঝুঁকিপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":0.1},{"targetId":"bmi","lessThanOrEqual":18.49}],"fieldName":"ancWeightUnder","isNeededDefault":true},{"id":"ancWeightNormal","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your weight is within the normal range. According to your BMI, you should gain 11.5–16 kg throughout pregnancy. Weight usually starts increasing regularly from the 4th month. Maintaining a balanced diet and monitoring your weight regularly is essential. Gaining too much or too little weight can be risky for both mother and baby."],"instructionsCulture":["আপনার ওজন স্বাভাবিক সীমার মধ্যে আছে। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে ১১.৫–১৬ কেজি ওজন বৃদ্ধি প্রয়োজন। সাধারণত ৪র্থ মাস থেকে নিয়মিত ওজন বাড়তে শুরু করে। তাই সুষম খাবার গ্রহণ ও নিয়মিত ওজন পর্যালোচনা জরুরি। খুব বেশি বা খুব কম ওজন বৃদ্ধি উভয়ই মা ও শিশুর জন্য ঝুঁকিপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":18.5},{"targetId":"bmi","lessThanOrEqual":24.9}],"fieldName":"ancWeightNormal","isNeededDefault":true},{"id":"ancWeightOver","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your current weight is above the normal range. According to your BMI, you should aim to gain a total of 7–11.5 kg throughout your pregnancy. Gaining more than the recommended range can pose risks for both the mother and the baby, so it is important to monitor your weight regularly."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় বেশি। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে আপনার মোট ৭–১১.৫ কেজি ওজন বৃদ্ধি হওয়া উচিত। নির্ধারিত সীমার চেয়ে বেশি ওজন বৃদ্ধি মা ও শিশুর জন্য ঝুঁকির কারণ হতে পারে, তাই নিয়মিত ওজন পর্যবেক্ষণ করা গুরুত্বপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":25},{"targetId":"bmi","lessThanOrEqual":29.9}],"fieldName":"ancWeightOver","isNeededDefault":true},{"id":"ancWeightObese","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your current weight is significantly above the normal range. According to your BMI, you should aim to gain a total of 5–9 kg throughout your pregnancy. Gaining more than the recommended range can be risky for both you and your baby. Therefore, it is very important to monitor your weight regularly during pregnancy."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় অনেক বেশি। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে আপনার মোট ৫–৯ কেজি ওজন বৃদ্ধি হওয়া উচিত। নির্ধারিত সীমার চেয়ে বেশি ওজন বৃদ্ধি মা ও শিশুর জন্য ঝুঁকিপূর্ণ হতে পারে। তাই গর্ভকালীন সময়ে নিয়মিতভাবে ওজন পর্যবেক্ষণ করা খুবই গুরুত্বপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":30}],"fieldName":"ancWeightObese","isNeededDefault":true},{"id":"ancAnemiaMild","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Anemia","titleCulture":"রক্তস্বল্পতা","instructions":["You have mild anemia, which is common during pregnancy. Continue eating nutritious, iron-rich foods. Keep taking your iron tablets daily as advised."],"instructionsCulture":["আপনার হালকা রক্তস্বল্পতা আছে, যা গর্ভাবস্থায় খুবই সাধারণ। পুষ্টিকর ও আয়রনসমৃদ্ধ খাবার খেতে থাকুন। লেবু বা আমলকির মতো ভিটামিন C যুক্ত খাবার খান, এতে আয়রন ভালো কাজ করে। প্রতিদিন নিয়মিত আয়রন ট্যাবলেট গ্রহণ করুন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":10},{"targetId":"hemoglobin","lessThanOrEqual":10.9}],"fieldName":"ancAnemiaMild","isNeededDefault":true},{"id":"ancAnemiaModerate","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Anemia","titleCulture":"রক্তস্বল্পতা","instructions":["• You have moderate anemia in pregnancy. This can make you feel tired and weak, and it raises the risk of complications during delivery. For the baby, it increases the chance of preterm birth or low birth weight. So it''s worth taking care of this now.<br>• Eat more meat, liver, eggs, lentils, raw banana (kachkola), and green leafy vegetables every day.<br>• Eat foods rich in vitamin C, like lemon or amloki, with your meals; this helps your body absorb iron better.<br>• Don''t drink tea or coffee within an hour before or after eating, since it cuts iron absorption. Don''t take your iron tablet together with a calcium tablet or milk either, for the same reason; leave at least a 2-hour gap between them.<br>• Take your iron tablet every day as prescribed, even once you start feeling better; don''t stop on your own. Keep up with your follow-up visits.<br>• If you feel very tired, dizzy, short of breath, or notice your heart racing, contact your nearest health facility or doctor right away rather than waiting for your next visit."],"instructionsCulture":["• আপনার গর্ভাবস্থায় মাঝারি মাত্রার রক্তস্বল্পতা রয়েছে। এতে আপনি ক্লান্ত ও দুর্বল বোধ করতে পারেন, এবং প্রসবের সময় জটিলতার ঝুঁকি বাড়ে। শিশুর ক্ষেত্রে অপরিণত জন্ম বা কম ওজন নিয়ে জন্মের সম্ভাবনা বেড়ে যায়। তাই এখনই যত্ন নেওয়া জরুরি।<br>• প্রতিদিনের খাবারে মাংস, কলিজা, ডিম, ডাল, কাঁচকলা এবং সবুজ শাকসবজি বেশি রাখুন।<br>• খাবারের সাথে লেবু, আমলকি বা অন্য ভিটামিন C যুক্ত খাবার খান, এতে আয়রন শরীরে ভালোভাবে শোষিত হয়।<br>• খাওয়ার আগে বা পরে অন্তত ১ ঘণ্টা চা বা কফি পান করবেন না, এতে আয়রন শোষণ কমে যায়। আয়রন ট্যাবলেট ক্যালসিয়াম ট্যাবলেট বা দুধের সাথে একসাথে খাবেন না, এতেও আয়রন কম শোষিত হয়। দুটোর মধ্যে অন্তত ২ ঘণ্টার ব্যবধান রাখুন।<br>• ডাক্তারের পরামর্শ অনুযায়ী প্রতিদিন আয়রন ট্যাবলেট খান, শরীর ভালো লাগলেও নিজে থেকে বন্ধ করবেন না। নিয়মিত ফলোআপে যান।<br>• যদি প্রচণ্ড ক্লান্তি, মাথা ঘোরা, শ্বাসকষ্ট বা বুক ধড়ফড় অনুভব করেন, দেরি না করে নিকটস্থ স্বাস্থ্যকেন্দ্রে বা ডাক্তারের সাথে যোগাযোগ করুন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":7},{"targetId":"hemoglobin","lessThanOrEqual":9.9}],"fieldName":"ancAnemiaModerate","isNeededDefault":true},{"id":"ancAnemiaSevere","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Anemia","titleCulture":"রক্তস্বল্পতা","instructions":["You have severe anemia. Kindly visit the nearest hospital or doctor as soon as possible for further management. Only an iron-rich diet and iron tablets won’t be sufficient for you."],"instructionsCulture":["আপনার মারাত্মক রক্তস্বল্পতা রয়েছে। দ্রুত নিকটস্থ হাসপাতালে বা চিকিৎসকের কাছে যান। এবং ডাক্তারের পরামর্শ অনুযায়ী চিকিৎসা গ্রহণ করুন। শুধুমাত্র আয়রনসমৃদ্ধ খাবার ও ট্যাবলেট আপনার জন্য যথেষ্ট নয়।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":0.1},{"targetId":"hemoglobin","lessThanOrEqual":6.9}],"fieldName":"ancAnemiaSevere","isNeededDefault":true},{"id":"ancHighBpSystolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["Your blood pressure is higher than normal. During pregnancy, high blood pressure can cause serious problems for both you and your baby, such as pre-eclampsia or eclampsia.<br>Please visit the nearest health center today and see a doctor. Follow the doctor''s advice and check your blood pressure regularly."],"instructionsCulture":["আপনার রক্তচাপ স্বাভাবিকের তুলনায় বেশি পাওয়া গেছে। গর্ভাবস্থায়/ প্রসব পরবর্তী অবস্থায় উচ্চ রক্তচাপ থেকে যেকোনো সময় প্রি-এক্লাম্পসিয়া বা এক্লাম্পসিয়া হতে পারে, যা মা ও শিশুর জীবনের জন্য অত্যন্ত ঝুঁকিপূর্ণ। তাই দেরি না করে আজই নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ নিন। চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত রক্তচাপ পরীক্ষা ও ফলোআপ করবেন।"],"condition":[{"targetId":"systolic","greaterThanOrEqual":140}],"fieldName":"ancHighBpSystolic","isNeededDefault":true},{"id":"ancHighBpDiastolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["Your blood pressure is higher than normal. During pregnancy, high blood pressure can cause serious problems for both you and your baby, such as pre-eclampsia or eclampsia.<br>Please visit the nearest health center today and see a doctor. Follow the doctor''s advice and check your blood pressure regularly."],"instructionsCulture":["আপনার রক্তচাপ স্বাভাবিকের তুলনায় বেশি পাওয়া গেছে। গর্ভাবস্থায়/ প্রসব পরবর্তী অবস্থায় উচ্চ রক্তচাপ থেকে যেকোনো সময় প্রি-এক্লাম্পসিয়া বা এক্লাম্পসিয়া হতে পারে, যা মা ও শিশুর জীবনের জন্য অত্যন্ত ঝুঁকিপূর্ণ। তাই দেরি না করে আজই নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ নিন। চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত রক্তচাপ পরীক্ষা ও ফলোআপ করবেন।"],"condition":[{"targetId":"diastolic","greaterThanOrEqual":90}],"fieldName":"ancHighBpDiastolic","isNeededDefault":true},{"id":"ancLowSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"bloodSugar","eq":"fasting"},{"targetId":"bloodSugarFasting","greaterThanOrEqual":0.1},{"targetId":"bloodSugarFasting","lessThanOrEqual":3.9}],"fieldName":"ancLowSugarFasting","isNeededDefault":true},{"id":"ancLowSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"bloodSugar","eq":"random"},{"targetId":"bloodSugarRandom","greaterThanOrEqual":0.1},{"targetId":"bloodSugarRandom","lessThanOrEqual":3.9}],"fieldName":"ancLowSugarRandom","isNeededDefault":true},{"id":"ancHighSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["Your blood sugar level has been found to be high. High blood sugar during pregnancy may increase health risks for both the mother and the baby. Therefore, please visit the nearest health center as soon as possible for a doctor''s consultation and the necessary tests. Please bring your ANC card with you when you visit the health center."],"instructionsCulture":["আপনার রক্তে শর্করার মাত্রা বেশি পাওয়া গেছে। গর্ভাবস্থায় রক্তে শর্করা বেশি থাকলে মা ও শিশুর ঝুঁকি বাড়তে পারে। তাই দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ ও প্রয়োজনীয় পরীক্ষা করান। এবং যাওয়ার সময় আপনি ANC কার্ডটি সঙ্গে করে নিয়ে যাবেন।"],"condition":[{"targetId":"bloodSugar","eq":"fasting"},{"targetId":"bloodSugarFasting","greaterThanOrEqual":5.1}],"fieldName":"ancHighSugarFasting","isNeededDefault":true},{"id":"ancHighSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["Your blood sugar level has been found to be high. High blood sugar during pregnancy may increase health risks for both the mother and the baby. Therefore, please visit the nearest health center as soon as possible for a doctor''s consultation and the necessary tests. Please bring your ANC card with you when you visit the health center."],"instructionsCulture":["আপনার রক্তে শর্করার মাত্রা বেশি পাওয়া গেছে। গর্ভাবস্থায় রক্তে শর্করা বেশি থাকলে মা ও শিশুর ঝুঁকি বাড়তে পারে। তাই দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ ও প্রয়োজনীয় পরীক্ষা করান। এবং যাওয়ার সময় আপনি ANC কার্ডটি সঙ্গে করে নিয়ে যাবেন।"],"condition":[{"targetId":"bloodSugar","eq":"random"},{"targetId":"bloodSugarRandom","greaterThanOrEqual":8.5}],"fieldName":"ancHighSugarRandom","isNeededDefault":true},{"id":"nutritionCounselling","viewType":"CardView","isSummary":true,"title":"Nutrition Counselling","titleCulture":"পুষ্টি পরামর্শ","visibility":"gone"},{"id":"nutritionNoAnemia","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"","titleCulture":"","instructions":["Along with the usual three meals, have two extra meals every day. Whenever the mother feels hungry, give her something to eat.<br>Every day, include at least one food from each of these four groups:<br>1. Fish, eggs, liver, meat, milk, beans, or lentils such as red lentils, mung beans, peas, or black gram.<br>2. Rice, potatoes, or bread.<br>3. Green and colorful vegetables such as pumpkin, tomato, taro leaves, bottle gourd, spinach, red amaranth, beans, cauliflower, cabbage, and pointed gourd.<br>4. Seasonal fruits such as ripe papaya, mango, jackfruit, banana, guava, melon, watermelon, and pomegranate."],"instructionsCulture":["স্বাভাবিক ৩ বেলা খাবারের সাথে দিনে আরও ২ বার বাড়তি খাবার খেতে হবে। মায়ের যখনই ক্ষুধা লাগবে, তখনই খেতে দিন।<br>প্রতিদিন এই চার ভাগ থেকে অন্তত ১টি করে খাবার রাখুন:<br>১. মাছ, ডিম, কলিজা, মাংস, দুধ, শিমের বিচি, যেকোনো ডাল (মসুর, মুগ, মটর, মাষকলাই)।<br>২. ভাত, আলু, রুটি।<br>৩. রঙিন ও সবুজ শাকসবজি (কুমড়া, টমেটো, কচুশাক, লাউ, পালং, লালশাক, শিম, ফুলকপি, বাঁধাকপি, পটল ইত্যাদি)।<br>৪. মৌসুমি ফল (পাকা পেঁপে, আম, কাঁঠাল, কলা, পেয়ারা, বাঙ্গী, তরমুজ, ডালিম ইত্যাদি)।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":10.91}],"fieldName":"nutritionNoAnemia","isNeededDefault":true},{"id":"nutritionLowSugarFasting","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"","titleCulture":"","instructions":["Your blood sugar level is low. Take a sweet drink or something sugary, such as sugar, immediately and consult a doctor."],"instructionsCulture":["আপনার রক্তে চিনির পরিমান কমে গেছে। সঙ্গে সঙ্গে মিষ্টি পানীয় বা কোনো মিষ্টি খাবার যেমন চিনি বা চিনি দিয়ে সরবত খান এবং ডাক্তারের পরামর্শ নিন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":10.91},{"targetId":"bloodSugarFasting","greaterThanOrEqual":0.1},{"targetId":"bloodSugarFasting","lessThanOrEqual":3.99}],"fieldName":"nutritionLowSugarFasting","isNeededDefault":true},{"id":"nutritionLowSugarRandom","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"","titleCulture":"","instructions":["Your blood sugar level is low. Take a sweet drink or something sugary, such as sugar, immediately and consult a doctor."],"instructionsCulture":["আপনার রক্তে চিনির পরিমান কমে গেছে। সঙ্গে সঙ্গে মিষ্টি পানীয় বা কোনো মিষ্টি খাবার যেমন চিনি বা চিনি দিয়ে সরবত খান এবং ডাক্তারের পরামর্শ নিন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":10.91},{"targetId":"bloodSugarRandom","greaterThanOrEqual":0.1},{"targetId":"bloodSugarRandom","lessThanOrEqual":3.99}],"fieldName":"nutritionLowSugarRandom","isNeededDefault":true},{"id":"counselling","viewType":"CardView","isSummary":true,"title":"Counseling","titleCulture":"পরামর্শ","visibility":"gone"},{"id":"ancCareFirstTrimester","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Care during antenatal period","titleCulture":"গর্ভকালীন সময়ে যত্ন","instructions":["• During the first 12 weeks of pregnancy, take one folic acid tablet every day. It helps your baby''s brain develop properly.<br>• Get about 8 hours of sleep at night and take 2 hours of rest during the day.<br>• Avoid heavy physical work.<br>• Avoid sexual intercourse and unnecessary travel during this time, as they may increase the risk of miscarriage.<br>• During pregnancy, you should receive at least 4 antenatal care (ANC) check-ups. At least 1 of these should be with a doctor or at a health center.<br>• If you notice any danger signs during pregnancy, go to the nearest hospital immediately."],"instructionsCulture":["• গর্ভধারণের প্রথম ১২ সপ্তাহ প্রতিদিন ১টি করে ফলিক এসিড খেতে হবে, বাচ্চার মস্তিষ্ক গঠনের জন্য।<br>• রাতে ৮ ঘণ্টা ঘুম, দুপুরে ২ ঘণ্টা বিশ্রাম নিতে হবে।<br>• ভারী কাজ করা যাবে না।<br>• এই সময়ে সহবাস ও অপ্রয়োজনীয় ভ্রমণ এড়িয়ে চলুন, এতে গর্ভপাতের ঝুঁকি থাকে।<br>• গর্ভকালীন সময়ে কমপক্ষে ৪টি স্বাস্থ্যসেবা নিতে হবে এবং অন্তত ১টি গর্ভকালীন স্বাস্থ্যসেবা চিকিৎসকের কাছে অথবা স্বাস্থ্যকেন্দ্র হতে নিতে হবে।<br>• গর্ভাবস্থায় যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে যেতে হবে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":0},{"targetId":"gestationalAgeWeeks","lessThanOrEqual":12}],"fieldName":"ancCareFirstTrimester","isNeededDefault":true},{"id":"ancCareSecondTrimester","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Care during antenatal period","titleCulture":"গর্ভকালীন সময়ে যত্ন","instructions":["• Never take iron and calcium tablets at the same time. Take iron in the afternoon with lemon or another source of vitamin C, and take calcium in the morning and at night.<br>• Get at least 8 hours of sleep every day and take 2 hours of rest during the day.<br>• Avoid heavy physical work.<br>• Take the TT (tetanus) vaccine as advised by your doctor to help prevent tetanus after childbirth.<br>• Keep track of your baby''s movements. Your baby should move at least 10 times within 12 hours.<br>• During pregnancy, you should receive at least 4 antenatal care (ANC) check-ups. At least 1 of these should be with a doctor or at a health center.<br>• If you notice any danger signs during pregnancy, go to the nearest hospital immediately."],"instructionsCulture":["• আয়রন ও ক্যালসিয়াম বড়ি কখনো একসাথে খাওয়া যাবে না: দুপুরে আয়রন (সাথে লেবু), সকাল-রাতে ক্যালসিয়াম।<br>• প্রতিদিন কমপক্ষে ৮ ঘণ্টা ঘুম এবং দুপুরে ২ ঘণ্টা বিশ্রাম নিবেন।<br>• ভারী কাজ করা যাবে না।<br>• প্রসব পরবর্তী ধনুষ্টঙ্কার প্রতিরোধে চিকিৎসকের পরামর্শ অনুযায়ী টিটি টিকা নিতে হবে।<br>• বাচ্চার নড়াচড়া খেয়াল রাখতে হবে: প্রতি ১২ ঘণ্টায় অন্তত ১০ বার।<br>• গর্ভকালীন সময়ে কমপক্ষে ৪টি স্বাস্থ্যসেবা নিতে হবে এবং অন্তত ১টি গর্ভকালীন স্বাস্থ্যসেবা চিকিৎসকের কাছে অথবা স্বাস্থ্যকেন্দ্র হতে নিতে হবে।<br>• গর্ভাবস্থায় যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে যেতে হবে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":13},{"targetId":"gestationalAgeWeeks","lessThanOrEqual":28}],"fieldName":"ancCareSecondTrimester","isNeededDefault":true},{"id":"ancCareThirdTrimester","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Care during antenatal period","titleCulture":"গর্ভকালীন সময়ে যত্ন","instructions":["• Never take iron and calcium tablets at the same time. Take iron in the afternoon with lemon, and calcium in the morning and at night.<br>• Avoid heavy physical work.<br>• Keep track of your baby''s movements. Your baby should move at least 10 times within 12 hours.<br>• If you have not had one already, you must have an antenatal check-up with a doctor and an ultrasound during this time.<br>• If you notice any danger signs during pregnancy, go to the nearest hospital immediately."],"instructionsCulture":["• আয়রন ও ক্যালসিয়াম বড়ি কখনো একসাথে খাওয়া যাবে না: দুপুরে আয়রন (সাথে লেবু), সকাল-রাতে ক্যালসিয়াম।<br>• ভারী কাজ করা যাবে না।<br>• বাচ্চার নড়াচড়া খেয়াল রাখতে হবে: প্রতি ১২ ঘণ্টায় অন্তত ১০ বার।<br>• আগে না করা থাকলে এই সময়ে অবশ্যই চিকিৎসকের কাছ থেকে একটি গর্ভকালীন স্বাস্থ্যসেবা এবং আল্ট্রাসোনোগ্রাম করাতে হবে।<br>• গর্ভাবস্থায় যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে যেতে হবে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancCareThirdTrimester","isNeededDefault":true},{"id":"ancDangerSigns","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Danger signs during pregnancy","titleCulture":"গর্ভকালীন সময়ে বিপদচিহ্ন","instructions":["• Bleeding during pregnancy<br>• Heavy bleeding during or after childbirth / Retained placenta<br>• Swelling of the body, severe headache and blurred vision during pregnancy, labour or after childbirth<br>• Convulsions during pregnancy, labour or after childbirth<br>• Any part of the baby other than the head presenting first during labour<br>• Labour lasting more than 12 hours<br>• Fever or foul-smelling discharge for more than three days during pregnancy or after childbirth"],"instructionsCulture":["• গর্ভাবস্থায় রক্তস্রাব<br>• প্রসবের সময় বা প্রসবের পর খুব বেশি রক্তস্রাব, গর্ভফুল না পড়া<br>• গর্ভাবস্থায়, প্রসবকালে ও প্রসবের পর শরীরে পানি আসা, খুব বেশি মাথাব্যথা, চোখে ঝাপসা দেখা<br>• গর্ভাবস্থায়, প্রসবের সময় বা প্রসবের পর খিঁচুনি<br>• প্রসবের সময় বাচ্চার মাথা ছাড়া অন্য কোনো অঙ্গ প্রথম বের হয়ে আসা<br>• প্রসবযন্ত্রণা ১২ ঘণ্টার বেশি থাকা<br>• গর্ভাবস্থায় বা প্রসবের পর তিন দিনের বেশি জ্বর বা দুর্গন্ধযুক্ত স্রাব"],"fieldName":"ancDangerSigns","isNeededDefault":false},{"id":"ancBirthPreparedness","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"Birth preparedness and institutional delivery","titleCulture":"প্রসব পরিকল্পনা ও প্রাতিষ্ঠানিক প্রসব","instructions":["• Do not attempt to deliver the baby at home, as this can be dangerous for both the mother and the baby even if everything seems normal during pregnancy.<br>• Plan in advance which health facility you will go to for delivery.<br>• Start saving money from the beginning of pregnancy to cover expenses in case emergency medical care is needed.<br>• Determine the mother''s blood group early in pregnancy and arrange for a blood donor in advance for the time of delivery.<br>• Labour can begin at any time, so arrange transportation to the health facility in advance."],"instructionsCulture":["• বাড়িতে প্রসব করানোর চেষ্টা করা যাবে না কারণ তা মা ও শিশু উভয়ের জন্যই বিপদজনক।<br>• প্রসব করানোর জন্য কোন সেবা কেন্দ্রে যাবেন তা আগে থেকে পরিকল্পনা করে রাখতে হবে।<br>• গর্ভের শুরু থেকে টাকা জমানো শুরু করতে হবে যাতে জরুরি চিকিৎসার সময় খরচ করা যায়।<br>• গর্ভের শুরুতেই মায়ের রক্তের গ্রুপ জেনে প্রসবের সময় রক্তদাতা প্রস্তুত করে রাখতে হবে।<br>• প্রসব ব্যথা যেকোনো সময়েই উঠতে পারে তাই হাসপাতালে নেয়ার পরিবহণ আগেই ব্যবস্থা করে রাখতে হবে।"],"fieldName":"ancBirthPreparedness","isNeededDefault":false},{"id":"ancEssentialNewbornCare","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Essential newborn care","titleCulture":"নবজাতকের অত্যাবশ্যকীয় যত্ন","instructions":["• Immediately after birth, gently wipe the baby with a clean, dry, soft cotton cloth.<br>• After applying 7.1% chlorhexidine once, do not apply anything else to the baby''s umbilical cord. Keep the cord clean and dry.<br>• Immediately after drying the baby, place the newborn skin-to-skin with the mother. Then wrap the baby''s head and body with a cloth to keep the baby warm.<br>• Start breastfeeding within 1 hour of birth and give the baby the mother''s first milk (colostrum).<br>• Do not bathe the baby during the first 3 days after birth."],"instructionsCulture":["• জন্মের সাথে সাথে পরিষ্কার ও শুকনো নরম সুতি কাপড় দিয়ে মুছতে হবে।<br>• একবার ৭.১% ক্লোরহেক্সিডিন লাগানোর পর নাভিতে অন্য কিছুই না লাগানো এবং নাভি শুষ্ক রাখতে হবে।<br>• মোছানোর সাথে সাথে মায়ের ত্বকের সাথে নবজাতকের ত্বক সংস্পর্শে রাখতে হবে এবং পরবর্তীতে মাথা ও শরীর কাপড় জড়িয়ে উষ্ণ রাখতে হবে।<br>• জন্মের সাথে সাথে অবশ্যই ১ ঘণ্টার মধ্যেই মায়ের বুকের শাল দুধ খাওয়াতে হবে।<br>• জন্মের তিন দিনের মধ্যে কোনোভাবেই শিশুকে গোসল না করানো যাবে না।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancEssentialNewbornCare","isNeededDefault":true},{"id":"ancNewbornDangerSigns","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":5,"visibility":"gone","title":"Newborn danger signs","titleCulture":"নবজাতকের বিপদচিহ্ন","instructions":["• Fast breathing or the chest pulling in while breathing<br>• Unable to breastfeed or unable to suck<br>• Fever or the baby''s body becoming cold<br>• Baby is unusually weak or floppy<br>• Seizures<br>• Pus or infection around the umbilical cord"],"instructionsCulture":["• দ্রুত শ্বাস নেওয়া বা বুকের খাঁচা ডেবে যাওয়া<br>• বুকের দুধ টানতে না পারা বা না চোষা<br>• জ্বর বা শরীর ঠান্ডা হয়ে যাওয়া<br>• নেতিয়ে পড়া<br>• খিঁচুনি<br>• নাভি পাকা"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancNewbornDangerSigns","isNeededDefault":true},{"id":"ancColostrum","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":6,"visibility":"gone","title":"Importance of colostrum","titleCulture":"শালদুধের গুরুত্ব","instructions":["Breastfeeding your baby with colostrum, the first breast milk, is very beneficial for both the mother and the baby. It helps reduce bleeding after childbirth and helps the placenta come out more quickly. It also helps build a strong bond between the mother and baby. Colostrum is highly nutritious for the baby. It supports the baby''s growth and development, strengthens immunity, and helps the baby pass the first dark stool easily."],"instructionsCulture":["শালদুধ খাওয়ানো মায়ের ও শিশুর জন্য খুবই উপকারী। এটি মায়ের প্রসব পরবর্তী রক্তক্ষরণ কমায় এবং গর্ভফুল তাড়াতাড়ি পড়ে যায়। এছাড়াও, এটি মা ও শিশুর মধ্যে ভালো সম্পর্ক গড়ে তোলে। শিশুর জন্য শালদুধ অত্যন্ত পুষ্টিকর, যা তার বুদ্ধি ও বিকাশে সহায়ক, রোগ প্রতিরোধ ক্ষমতা বাড়ায় এবং প্রথম কালো পায়খানা সহজে বের হতে সাহায্য করে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancColostrum","isNeededDefault":true}]}', 'rmnch_anc_summary', 4, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
+	(107, '{"formLayout":[{"familyOrder":0,"id":"screeningQuestions","title":"Screening Questions","titleCulture":"স্ক্রিনিং প্রশ্নাবলী","viewType":"CardView"},{"family":"screeningQuestions","id":"osQ1Fever","orderId":1,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is the fever or body temperature higher than 100°F?","titleCulture":"জ্বর বা তাপমাত্রা ১০০ ডিগ্রি ফারেনহাইটের বেশি কি?","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ1Fever","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ2Diarrhea","orderId":2,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is there diarrhea or vomiting?","titleCulture":"পাতলা পায়খানা বা বমি আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ2Diarrhea","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ3HeadacheFever","orderId":3,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is there a severe headache along with the fever?","titleCulture":"জ্বরের সাথে অতিরিক্ত মাথা ব্যাথা আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ3HeadacheFever","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ4BlistersRashes","orderId":4,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Are there any fluid-filled blisters or red rashes on the body?","titleCulture":"শরীরের উপরে মেসতা ফুসকুড়ি বা লাল লাল দাগ/গাঁটা আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ4BlistersRashes","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ5Cough","orderId":5,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is there excessive cough or sputum?","titleCulture":"অতিরিক্ত কাশি বা কফ আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ5Cough","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ6ChestWall","orderId":6,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Does the lower chest wall cave in during breathing?","titleCulture":"বুকের নিচের অংশ ভিতরে ঢেবে যায় কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ6ChestWall","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ7RapidBreathing","orderId":7,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is the person breathing very rapidly?","titleCulture":"অতি দ্রুত শ্বাস-শ্বাস নিচ্ছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ7RapidBreathing","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ8Convulsions","orderId":8,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Are there convulsions/seizures with the fever?","titleCulture":"জ্বরের সাথে খিঁচুনি আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ8Convulsions","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ9Itching","orderId":9,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is there itching? If yes, is it worse at night or do other family members also have itching?","titleCulture":"চুলকানি আছে কিনা, থাকলে রাতে বাড়ে কিনা বা পরিবারের অন্যান্য সদস্যের আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ9Itching","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ10CoughTwoWeeks","orderId":10,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Has the cough lasted for more than 2 weeks?","titleCulture":"২ সপ্তাহের বেশি কাশি আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ10CoughTwoWeeks","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ11WeightLoss","orderId":11,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is the person losing weight rapidly?","titleCulture":"দ্রুত ওজন কমে যাচ্ছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ11WeightLoss","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ12AfternoonFever","orderId":12,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is there fever in the afternoon/evening, and does it subside after sweating?","titleCulture":"সন্ধ্যার পর অনিয়মিতভাবে জ্বর আছে কিনা এবং ঘাম দিয়ে ছেড় যায় কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ12AfternoonFever","isNeededDefault":false},{"family":"screeningQuestions","id":"osQ13EyeProblem","orderId":13,"isEnabled":true,"isMandatory":true,"isSummary":true,"optionsList":[{"cultureValue":"হ্যাঁ","id":"yes","name":"Yes"},{"cultureValue":"না","id":"no","name":"No"}],"optionType":"boolean","errorMessage":"Please select a valid option","cultureErrorMessage":"অনুগ্রহ করে বৈধ নির্বাচন করুন","title":"Is there any eye problem?","titleCulture":"চোখের সমস্যা আছে কিনা।","viewType":"SingleSelectionView","visibility":"visible","condition":[],"fieldName":"osQ13EyeProblem","isNeededDefault":false}]}', 'other_services', 104, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}') ON CONFLICT DO NOTHING;
+
+
+--
+-- Data for Name: form_meta_backup_bundle_20261223; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.form_meta_backup_bundle_20261223 (id, form_type, form_input, backed_up_at) VALUES
+	(107, 'other_services', '{"formLayout": [{"id": "screeningQuestions", "title": "Screening Questions", "viewType": "CardView", "familyOrder": 0, "titleCulture": "স্ক্রিনিং প্রশ্নাবলী"}, {"id": "osQ1Fever", "title": "Is the fever or body temperature higher than 100°F?", "family": "screeningQuestions", "orderId": 1, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ1Fever", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বর বা তাপমাত্রা ১০০ ডিগ্রি ফারেনহাইটের বেশি কি?", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ2Diarrhea", "title": "Is there diarrhea or vomiting?", "family": "screeningQuestions", "orderId": 2, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ2Diarrhea", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "পাতলা পায়খানা বা বমি আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ3HeadacheFever", "title": "Is there a severe headache along with the fever?", "family": "screeningQuestions", "orderId": 3, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ3HeadacheFever", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বরের সাথে অতিরিক্ত মাথা ব্যাথা আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ4BlistersRashes", "title": "Are there any fluid-filled blisters or red rashes on the body?", "family": "screeningQuestions", "orderId": 4, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ4BlistersRashes", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "শরীরের উপরে মেসতা ফুসকুড়ি বা লাল লাল দাগ/গাঁটা আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ5Cough", "title": "Is there excessive cough or sputum?", "family": "screeningQuestions", "orderId": 5, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ5Cough", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অতিরিক্ত কাশি বা কফ আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ6ChestWall", "title": "Does the lower chest wall cave in during breathing?", "family": "screeningQuestions", "orderId": 6, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ6ChestWall", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "বুকের নিচের অংশ ভিতরে ঢেবে যায় কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ7RapidBreathing", "title": "Is the person breathing very rapidly?", "family": "screeningQuestions", "orderId": 7, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ7RapidBreathing", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অতি দ্রুত শ্বাস-শ্বাস নিচ্ছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ8Convulsions", "title": "Are there convulsions/seizures with the fever?", "family": "screeningQuestions", "orderId": 8, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ8Convulsions", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বরের সাথে খিঁচুনি আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ9Itching", "title": "Is there itching? If yes, is it worse at night or do other family members also have itching?", "family": "screeningQuestions", "orderId": 9, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ9Itching", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চুলকানি আছে কিনা, থাকলে রাতে বাড়ে কিনা বা পরিবারের অন্যান্য সদস্যের আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ10CoughTwoWeeks", "title": "Has the cough lasted for more than 2 weeks?", "family": "screeningQuestions", "orderId": 10, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ10CoughTwoWeeks", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "২ সপ্তাহের বেশি কাশি আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ11WeightLoss", "title": "Is the person losing weight rapidly?", "family": "screeningQuestions", "orderId": 11, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ11WeightLoss", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "দ্রুত ওজন কমে যাচ্ছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ12AfternoonFever", "title": "Is there fever in the afternoon/evening, and does it subside after sweating?", "family": "screeningQuestions", "orderId": 12, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ12AfternoonFever", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "সন্ধ্যার পর অনিয়মিতভাবে জ্বর আছে কিনা এবং ঘাম দিয়ে ছেড় যায় কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ13EyeProblem", "title": "Is there any eye problem?", "family": "screeningQuestions", "orderId": 13, "viewType": "SingleSelectionView", "condition": [], "fieldName": "osQ13EyeProblem", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখের সমস্যা আছে কিনা।", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ14Others", "title": "Others", "family": "screeningQuestions", "orderId": 14, "viewType": "SingleSelectionView", "condition": [{"eq": "yes", "targetId": "osQ14OthersDescription", "visibility": "visible"}], "fieldName": "osQ14Others", "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অন্যান্য", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ14OthersDescription", "hint": "Describe the observation (max 250 characters)", "title": "Others - description", "family": "screeningQuestions", "orderId": 15, "viewType": "EditText", "condition": [], "fieldName": "Others description", "inputType": 1, "isEnabled": true, "isSummary": true, "maxLength": 250, "visibility": "gone", "hintCulture": "পর্যবেক্ষণ বর্ণনা করুন (সর্বোচ্চ ২৫০ অক্ষর)", "isMandatory": true, "titleCulture": "অন্যান্য - বর্ণনা", "isNeededDefault": false}]}', '2026-12-24 06:20:21.953602+00'),
+	(109, 'rmnch_anc_summary', '{"formLayout":[{"id":"importantCounseling","viewType":"CardView","isSummary":true,"title":"Important counseling","titleCulture":"জরুরী পরামর্শ","visibility":"gone"},{"id":"ancWeightUnder","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your current weight is well below normal. According to your BMI, you should gain 12.5–18 kg throughout pregnancy. Weight usually starts increasing regularly from the 4th month. Therefore, maintaining a balanced diet, adequate rest, and regular weight monitoring from this stage is essential. Gaining too much or too little weight can be risky for both mother and baby."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় অনেক কম। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে ১২.৫–১৮ কেজি ওজন বৃদ্ধি প্রয়োজন। সাধারণত ৪র্থ মাস থেকে নিয়মিত ওজন বাড়া শুরু হয়। তাই এই সময় থেকে সুষম খাবার, পর্যাপ্ত বিশ্রাম এবং নিয়মিত ওজন পর্যবেক্ষণ জরুরি। খুব বেশি বা খুব কম ওজন বৃদ্ধি উভয়ই মা ও শিশুর জন্য ঝুঁকিপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":0.1},{"targetId":"bmi","lessThanOrEqual":18.49}],"fieldName":"ancWeightUnder","isNeededDefault":true},{"id":"ancWeightNormal","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your weight is within the normal range. According to your BMI, you should gain 11.5–16 kg throughout pregnancy. Weight usually starts increasing regularly from the 4th month. Maintaining a balanced diet and monitoring your weight regularly is essential. Gaining too much or too little weight can be risky for both mother and baby."],"instructionsCulture":["আপনার ওজন স্বাভাবিক সীমার মধ্যে আছে। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে ১১.৫–১৬ কেজি ওজন বৃদ্ধি প্রয়োজন। সাধারণত ৪র্থ মাস থেকে নিয়মিত ওজন বাড়তে শুরু করে। তাই সুষম খাবার গ্রহণ ও নিয়মিত ওজন পর্যালোচনা জরুরি। খুব বেশি বা খুব কম ওজন বৃদ্ধি উভয়ই মা ও শিশুর জন্য ঝুঁকিপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":18.5},{"targetId":"bmi","lessThanOrEqual":24.9}],"fieldName":"ancWeightNormal","isNeededDefault":true},{"id":"ancWeightOver","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your current weight is above the normal range. According to your BMI, you should aim to gain a total of 7–11.5 kg throughout your pregnancy. Gaining more than the recommended range can pose risks for both the mother and the baby, so it is important to monitor your weight regularly."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় বেশি। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে আপনার মোট ৭–১১.৫ কেজি ওজন বৃদ্ধি হওয়া উচিত। নির্ধারিত সীমার চেয়ে বেশি ওজন বৃদ্ধি মা ও শিশুর জন্য ঝুঁকির কারণ হতে পারে, তাই নিয়মিত ওজন পর্যবেক্ষণ করা গুরুত্বপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":25},{"targetId":"bmi","lessThanOrEqual":29.9}],"fieldName":"ancWeightOver","isNeededDefault":true},{"id":"ancWeightObese","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Weight","titleCulture":"ওজন","instructions":["Your current weight is significantly above the normal range. According to your BMI, you should aim to gain a total of 5–9 kg throughout your pregnancy. Gaining more than the recommended range can be risky for both you and your baby. Therefore, it is very important to monitor your weight regularly during pregnancy."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় অনেক বেশি। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে আপনার মোট ৫–৯ কেজি ওজন বৃদ্ধি হওয়া উচিত। নির্ধারিত সীমার চেয়ে বেশি ওজন বৃদ্ধি মা ও শিশুর জন্য ঝুঁকিপূর্ণ হতে পারে। তাই গর্ভকালীন সময়ে নিয়মিতভাবে ওজন পর্যবেক্ষণ করা খুবই গুরুত্বপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":30}],"fieldName":"ancWeightObese","isNeededDefault":true},{"id":"ancAnemiaMild","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Anemia","titleCulture":"রক্তস্বল্পতা","instructions":["You have mild anemia, which is common during pregnancy. Continue eating nutritious, iron-rich foods. Keep taking your iron tablets daily as advised."],"instructionsCulture":["আপনার হালকা রক্তস্বল্পতা আছে, যা গর্ভাবস্থায় খুবই সাধারণ। পুষ্টিকর ও আয়রনসমৃদ্ধ খাবার খেতে থাকুন। লেবু বা আমলকির মতো ভিটামিন C যুক্ত খাবার খান, এতে আয়রন ভালো কাজ করে। প্রতিদিন নিয়মিত আয়রন ট্যাবলেট গ্রহণ করুন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":10},{"targetId":"hemoglobin","lessThanOrEqual":10.9}],"fieldName":"ancAnemiaMild","isNeededDefault":true},{"id":"ancAnemiaModerate","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Anemia","titleCulture":"রক্তস্বল্পতা","instructions":["• You have moderate anemia in pregnancy. This can make you feel tired and weak, and it raises the risk of complications during delivery. For the baby, it increases the chance of preterm birth or low birth weight. So it''s worth taking care of this now.<br>• Eat more meat, liver, eggs, lentils, raw banana (kachkola), and green leafy vegetables every day.<br>• Eat foods rich in vitamin C, like lemon or amloki, with your meals; this helps your body absorb iron better.<br>• Don''t drink tea or coffee within an hour before or after eating, since it cuts iron absorption. Don''t take your iron tablet together with a calcium tablet or milk either, for the same reason; leave at least a 2-hour gap between them.<br>• Take your iron tablet every day as prescribed, even once you start feeling better; don''t stop on your own. Keep up with your follow-up visits.<br>• If you feel very tired, dizzy, short of breath, or notice your heart racing, contact your nearest health facility or doctor right away rather than waiting for your next visit."],"instructionsCulture":["• আপনার গর্ভাবস্থায় মাঝারি মাত্রার রক্তস্বল্পতা রয়েছে। এতে আপনি ক্লান্ত ও দুর্বল বোধ করতে পারেন, এবং প্রসবের সময় জটিলতার ঝুঁকি বাড়ে। শিশুর ক্ষেত্রে অপরিণত জন্ম বা কম ওজন নিয়ে জন্মের সম্ভাবনা বেড়ে যায়। তাই এখনই যত্ন নেওয়া জরুরি।<br>• প্রতিদিনের খাবারে মাংস, কলিজা, ডিম, ডাল, কাঁচকলা এবং সবুজ শাকসবজি বেশি রাখুন।<br>• খাবারের সাথে লেবু, আমলকি বা অন্য ভিটামিন C যুক্ত খাবার খান, এতে আয়রন শরীরে ভালোভাবে শোষিত হয়।<br>• খাওয়ার আগে বা পরে অন্তত ১ ঘণ্টা চা বা কফি পান করবেন না, এতে আয়রন শোষণ কমে যায়। আয়রন ট্যাবলেট ক্যালসিয়াম ট্যাবলেট বা দুধের সাথে একসাথে খাবেন না, এতেও আয়রন কম শোষিত হয়। দুটোর মধ্যে অন্তত ২ ঘণ্টার ব্যবধান রাখুন।<br>• ডাক্তারের পরামর্শ অনুযায়ী প্রতিদিন আয়রন ট্যাবলেট খান, শরীর ভালো লাগলেও নিজে থেকে বন্ধ করবেন না। নিয়মিত ফলোআপে যান।<br>• যদি প্রচণ্ড ক্লান্তি, মাথা ঘোরা, শ্বাসকষ্ট বা বুক ধড়ফড় অনুভব করেন, দেরি না করে নিকটস্থ স্বাস্থ্যকেন্দ্রে বা ডাক্তারের সাথে যোগাযোগ করুন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":7},{"targetId":"hemoglobin","lessThanOrEqual":9.9}],"fieldName":"ancAnemiaModerate","isNeededDefault":true},{"id":"ancAnemiaSevere","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Anemia","titleCulture":"রক্তস্বল্পতা","instructions":["You have severe anemia. Kindly visit the nearest hospital or doctor as soon as possible for further management. Only an iron-rich diet and iron tablets won’t be sufficient for you."],"instructionsCulture":["আপনার মারাত্মক রক্তস্বল্পতা রয়েছে। দ্রুত নিকটস্থ হাসপাতালে বা চিকিৎসকের কাছে যান। এবং ডাক্তারের পরামর্শ অনুযায়ী চিকিৎসা গ্রহণ করুন। শুধুমাত্র আয়রনসমৃদ্ধ খাবার ও ট্যাবলেট আপনার জন্য যথেষ্ট নয়।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":0.1},{"targetId":"hemoglobin","lessThanOrEqual":6.9}],"fieldName":"ancAnemiaSevere","isNeededDefault":true},{"id":"ancHighBpSystolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["Your blood pressure is higher than normal. During pregnancy, high blood pressure can cause serious problems for both you and your baby, such as pre-eclampsia or eclampsia.<br>Please visit the nearest health center today and see a doctor. Follow the doctor''s advice and check your blood pressure regularly."],"instructionsCulture":["আপনার রক্তচাপ স্বাভাবিকের তুলনায় বেশি পাওয়া গেছে। গর্ভাবস্থায়/ প্রসব পরবর্তী অবস্থায় উচ্চ রক্তচাপ থেকে যেকোনো সময় প্রি-এক্লাম্পসিয়া বা এক্লাম্পসিয়া হতে পারে, যা মা ও শিশুর জীবনের জন্য অত্যন্ত ঝুঁকিপূর্ণ। তাই দেরি না করে আজই নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ নিন। চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত রক্তচাপ পরীক্ষা ও ফলোআপ করবেন।"],"condition":[{"targetId":"systolic","greaterThanOrEqual":140}],"fieldName":"ancHighBpSystolic","isNeededDefault":true},{"id":"ancHighBpDiastolic","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"Blood pressure","titleCulture":"রক্তচাপ","instructions":["Your blood pressure is higher than normal. During pregnancy, high blood pressure can cause serious problems for both you and your baby, such as pre-eclampsia or eclampsia.<br>Please visit the nearest health center today and see a doctor. Follow the doctor''s advice and check your blood pressure regularly."],"instructionsCulture":["আপনার রক্তচাপ স্বাভাবিকের তুলনায় বেশি পাওয়া গেছে। গর্ভাবস্থায়/ প্রসব পরবর্তী অবস্থায় উচ্চ রক্তচাপ থেকে যেকোনো সময় প্রি-এক্লাম্পসিয়া বা এক্লাম্পসিয়া হতে পারে, যা মা ও শিশুর জীবনের জন্য অত্যন্ত ঝুঁকিপূর্ণ। তাই দেরি না করে আজই নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ নিন। চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত রক্তচাপ পরীক্ষা ও ফলোআপ করবেন।"],"condition":[{"targetId":"diastolic","greaterThanOrEqual":90}],"fieldName":"ancHighBpDiastolic","isNeededDefault":true},{"id":"ancLowSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"bloodSugar","eq":"fasting"},{"targetId":"bloodSugarFasting","greaterThanOrEqual":0.1},{"targetId":"bloodSugarFasting","lessThanOrEqual":3.9}],"fieldName":"ancLowSugarFasting","isNeededDefault":true},{"id":"ancLowSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["• Check responsiveness. Can they talk and swallow?<br>• If yes: give fast-acting sugar (glucose, sugar water, juice), wait 10-15 minutes, recheck. If still unwell or it happens again, refer to a doctor the same day.<br>• If no (drowsy, confused, unconscious): don''t give anything by mouth. Lay them on their side, and take them to the nearest facility right away; don''t wait.<br>• Anyone who''s had an episode, regardless of outcome, should still see a doctor for the underlying cause."],"instructionsCulture":["• প্রথমে দেখুন সেবাগ্রহীতা সাড়া দিচ্ছেন কিনা এবং কথা বলতে বা গিলতে পারছেন কিনা।<br>• যদি সাড়া দেন এবং গিলতে পারেন: তাকে দ্রুত মিষ্টি কিছু খাওয়ান, যেমন চিনি-পানি, গ্লুকোজ, শরবত বা জুস। ১০-১৫ মিনিট অপেক্ষা করুন, তারপর আবার দেখুন তিনি কেমন বোধ করছেন। যদি ভালো না লাগে বা আবার একই সমস্যা হয়, দেরি না করে সেদিনই ডাক্তার দেখান।<br>• যদি তিনি ঘুমিয়ে থাকেন, অচেতন বা বিভ্রান্ত থাকেন: তাকে মুখে কিছু খাওয়াবেন না, এতে শ্বাসনালীতে আটকে যাওয়ার ঝুঁকি থাকে। তাকে একপাশে কাত করে শুইয়ে দিন এবং দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে নিয়ে যান, অপেক্ষা করবেন না।<br>• সব ক্ষেত্রেই মনে রাখবেন: বাড়িতে সুস্থ হয়ে গেলেও তাকে ডাক্তারের কাছে পরামর্শ নিতে বলুন।"],"condition":[{"targetId":"bloodSugar","eq":"random"},{"targetId":"bloodSugarRandom","greaterThanOrEqual":0.1},{"targetId":"bloodSugarRandom","lessThanOrEqual":3.9}],"fieldName":"ancLowSugarRandom","isNeededDefault":true},{"id":"ancHighSugarFasting","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["Your blood sugar level has been found to be high. High blood sugar during pregnancy may increase health risks for both the mother and the baby. Therefore, please visit the nearest health center as soon as possible for a doctor''s consultation and the necessary tests. Please bring your ANC card with you when you visit the health center."],"instructionsCulture":["আপনার রক্তে শর্করার মাত্রা বেশি পাওয়া গেছে। গর্ভাবস্থায় রক্তে শর্করা বেশি থাকলে মা ও শিশুর ঝুঁকি বাড়তে পারে। তাই দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ ও প্রয়োজনীয় পরীক্ষা করান। এবং যাওয়ার সময় আপনি ANC কার্ডটি সঙ্গে করে নিয়ে যাবেন।"],"condition":[{"targetId":"bloodSugar","eq":"fasting"},{"targetId":"bloodSugarFasting","greaterThanOrEqual":5.1}],"fieldName":"ancHighSugarFasting","isNeededDefault":true},{"id":"ancHighSugarRandom","family":"importantCounseling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Blood glucose","titleCulture":"রক্তের গ্লুকোজ","instructions":["Your blood sugar level has been found to be high. High blood sugar during pregnancy may increase health risks for both the mother and the baby. Therefore, please visit the nearest health center as soon as possible for a doctor''s consultation and the necessary tests. Please bring your ANC card with you when you visit the health center."],"instructionsCulture":["আপনার রক্তে শর্করার মাত্রা বেশি পাওয়া গেছে। গর্ভাবস্থায় রক্তে শর্করা বেশি থাকলে মা ও শিশুর ঝুঁকি বাড়তে পারে। তাই দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে গিয়ে চিকিৎসকের পরামর্শ ও প্রয়োজনীয় পরীক্ষা করান। এবং যাওয়ার সময় আপনি ANC কার্ডটি সঙ্গে করে নিয়ে যাবেন।"],"condition":[{"targetId":"bloodSugar","eq":"random"},{"targetId":"bloodSugarRandom","greaterThanOrEqual":8.5}],"fieldName":"ancHighSugarRandom","isNeededDefault":true},{"id":"nutritionCounselling","viewType":"CardView","isSummary":true,"title":"Nutrition Counselling","titleCulture":"পুষ্টি পরামর্শ","visibility":"gone"},{"id":"nutritionWeightUnder","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"","titleCulture":"","instructions":["Your current weight is well below normal. According to your BMI, you should gain 12.5–18 kg throughout pregnancy. Weight usually starts increasing regularly from the 4th month. Therefore, maintaining a balanced diet, adequate rest, and regular weight monitoring from this stage is essential. Gaining too much or too little weight can be risky for both mother and baby."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় অনেক কম। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে ১২.৫–১৮ কেজি ওজন বৃদ্ধি প্রয়োজন। সাধারণত ৪র্থ মাস থেকে নিয়মিত ওজন বাড়া শুরু হয়। তাই এই সময় থেকে সুষম খাবার, পর্যাপ্ত বিশ্রাম এবং নিয়মিত ওজন পর্যবেক্ষণ জরুরি। খুব বেশি বা খুব কম ওজন বৃদ্ধি উভয়ই মা ও শিশুর জন্য ঝুঁকিপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":0.1},{"targetId":"bmi","lessThanOrEqual":18.49}],"fieldName":"nutritionWeightUnder","isNeededDefault":true},{"id":"nutritionWeightNormal","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"","titleCulture":"","instructions":["Your weight is within the normal range. According to your BMI, you should gain 11.5–16 kg throughout pregnancy. Weight usually starts increasing regularly from the 4th month. Maintaining a balanced diet and monitoring your weight regularly is essential. Gaining too much or too little weight can be risky for both mother and baby."],"instructionsCulture":["আপনার ওজন স্বাভাবিক সীমার মধ্যে আছে। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে ১১.৫–১৬ কেজি ওজন বৃদ্ধি প্রয়োজন। সাধারণত ৪র্থ মাস থেকে নিয়মিত ওজন বাড়তে শুরু করে। তাই সুষম খাবার গ্রহণ ও নিয়মিত ওজন পর্যালোচনা জরুরি। খুব বেশি বা খুব কম ওজন বৃদ্ধি উভয়ই মা ও শিশুর জন্য ঝুঁকিপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":18.5},{"targetId":"bmi","lessThanOrEqual":24.9}],"fieldName":"nutritionWeightNormal","isNeededDefault":true},{"id":"nutritionWeightOver","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"","titleCulture":"","instructions":["Your current weight is above the normal range. According to your BMI, you should aim to gain a total of 7–11.5 kg throughout your pregnancy. Gaining more than the recommended range can pose risks for both the mother and the baby, so it is important to monitor your weight regularly."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় বেশি। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে আপনার মোট ৭–১১.৫ কেজি ওজন বৃদ্ধি হওয়া উচিত। নির্ধারিত সীমার চেয়ে বেশি ওজন বৃদ্ধি মা ও শিশুর জন্য ঝুঁকির কারণ হতে পারে, তাই নিয়মিত ওজন পর্যবেক্ষণ করা গুরুত্বপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":25},{"targetId":"bmi","lessThanOrEqual":29.9}],"fieldName":"nutritionWeightOver","isNeededDefault":true},{"id":"nutritionWeightObese","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"","titleCulture":"","instructions":["Your current weight is significantly above the normal range. According to your BMI, you should aim to gain a total of 5–9 kg throughout your pregnancy. Gaining more than the recommended range can be risky for both you and your baby. Therefore, it is very important to monitor your weight regularly during pregnancy."],"instructionsCulture":["আপনার বর্তমান ওজন স্বাভাবিকের তুলনায় অনেক বেশি। BMI অনুযায়ী পুরো গর্ভকালীন সময়ে আপনার মোট ৫–৯ কেজি ওজন বৃদ্ধি হওয়া উচিত। নির্ধারিত সীমার চেয়ে বেশি ওজন বৃদ্ধি মা ও শিশুর জন্য ঝুঁকিপূর্ণ হতে পারে। তাই গর্ভকালীন সময়ে নিয়মিতভাবে ওজন পর্যবেক্ষণ করা খুবই গুরুত্বপূর্ণ।"],"condition":[{"targetId":"bmi","greaterThanOrEqual":30}],"fieldName":"nutritionWeightObese","isNeededDefault":true},{"id":"nutritionAnemiaMild","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"","titleCulture":"","instructions":["You have mild anemia, which is common during pregnancy. Continue eating nutritious, iron-rich foods. Keep taking your iron tablets daily as advised."],"instructionsCulture":["আপনার হালকা রক্তস্বল্পতা আছে, যা গর্ভাবস্থায় খুবই সাধারণ। পুষ্টিকর ও আয়রনসমৃদ্ধ খাবার খেতে থাকুন। লেবু বা আমলকির মতো ভিটামিন C যুক্ত খাবার খান, এতে আয়রন ভালো কাজ করে। প্রতিদিন নিয়মিত আয়রন ট্যাবলেট গ্রহণ করুন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":10},{"targetId":"hemoglobin","lessThanOrEqual":10.99}],"fieldName":"nutritionAnemiaMild","isNeededDefault":true},{"id":"nutritionAnemiaModerate","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"","titleCulture":"","instructions":["In moderate anemia, eat more iron-rich foods such as meat, liver, eggs, green leafy vegetables, lentils, green plantain, and jaggery. Do not discard the water used for cooking rice or vegetables. Take vitamin C–rich foods (like lemon or amla) to improve iron absorption. Consult a doctor to adjust your iron tablet dose."],"instructionsCulture":["আপনার মাঝারি রক্তস্বল্পতা রয়েছে মাংস, কলিজা, ডিম, সবুজ শাকসবজি, ডাল, কাঁচাকলা জাতীয় খাবার বেশি করে খাবেন।  ভাত বা সবজি রান্নার পানি ফেলে দেবেন না। লেবু বা আমলকির মতো ভিটামিন C যুক্ত খাবার খান, এতে আয়রন ভালো কাজ করে। আয়রন ট্যাবলেটের মাত্রা ঠিক করতে ডাক্তারের পরামর্শ নিন।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":8},{"targetId":"hemoglobin","lessThanOrEqual":9.99}],"fieldName":"nutritionAnemiaModerate","isNeededDefault":true},{"id":"nutritionAnemiaSevere","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"","titleCulture":"","instructions":["You have severe anemia. Kindly visit a hospital or doctor as soon as possible for further management. Only Iron-rich diet and iron tablets won’t be sufficient for you."],"instructionsCulture":["আপনার মারাত্মক রক্তস্বল্পতা রয়েছে। দ্রুত হাসপাতালে বা চিকিৎসকের কাছে যান। এবং ডাক্তারের পরামর্শ অনুযায়ী চিকিৎসা গ্রহণ করুন। শুধুমাত্র আয়রনসমৃদ্ধ খাবার ও ট্যাবলেট আপনার জন্য যথেষ্ট নয়।"],"condition":[{"targetId":"hemoglobin","greaterThanOrEqual":0.1},{"targetId":"hemoglobin","lessThanOrEqual":7.99}],"fieldName":"nutritionAnemiaSevere","isNeededDefault":true},{"id":"nutritionLowSugarFasting","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"","titleCulture":"","instructions":["Your blood sugar level is low. Take a sweet drink or something sugary, such as sugar, immediately and consult a doctor."],"instructionsCulture":["আপনার রক্তে চিনির পরিমান কমে গেছে। সঙ্গে সঙ্গে মিষ্টি পানীয় বা কোনো মিষ্টি খাবার যেমন চিনি বা চিনি দিয়ে সরবত খান এবং ডাক্তারের পরামর্শ নিন।"],"condition":[{"targetId":"bloodSugarFasting","greaterThanOrEqual":0.1},{"targetId":"bloodSugarFasting","lessThanOrEqual":3.99}],"fieldName":"nutritionLowSugarFasting","isNeededDefault":true},{"id":"nutritionLowSugarRandom","family":"nutritionCounselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"","titleCulture":"","instructions":["Your blood sugar level is low. Take a sweet drink or something sugary, such as sugar, immediately and consult a doctor."],"instructionsCulture":["আপনার রক্তে চিনির পরিমান কমে গেছে। সঙ্গে সঙ্গে মিষ্টি পানীয় বা কোনো মিষ্টি খাবার যেমন চিনি বা চিনি দিয়ে সরবত খান এবং ডাক্তারের পরামর্শ নিন।"],"condition":[{"targetId":"bloodSugarRandom","greaterThanOrEqual":0.1},{"targetId":"bloodSugarRandom","lessThanOrEqual":3.99}],"fieldName":"nutritionLowSugarRandom","isNeededDefault":true},{"id":"counselling","viewType":"CardView","isSummary":true,"title":"Counseling","titleCulture":"পরামর্শ","visibility":"gone"},{"id":"ancCareFirstTrimester","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Care during antenatal period","titleCulture":"গর্ভকালীন সময়ে যত্ন","instructions":["• During the first 12 weeks of pregnancy, take one folic acid tablet every day. It helps your baby''s brain develop properly.<br>• Get about 8 hours of sleep at night and take 2 hours of rest during the day.<br>• Avoid heavy physical work.<br>• Avoid sexual intercourse and unnecessary travel during this time, as they may increase the risk of miscarriage.<br>• During pregnancy, you should receive at least 4 antenatal care (ANC) check-ups. At least 1 of these should be with a doctor or at a health center.<br>• If you notice any danger signs during pregnancy, go to the nearest hospital immediately."],"instructionsCulture":["• গর্ভধারণের প্রথম ১২ সপ্তাহ প্রতিদিন ১টি করে ফলিক এসিড খেতে হবে, বাচ্চার মস্তিষ্ক গঠনের জন্য।<br>• রাতে ৮ ঘণ্টা ঘুম, দুপুরে ২ ঘণ্টা বিশ্রাম নিতে হবে।<br>• ভারী কাজ করা যাবে না।<br>• এই সময়ে সহবাস ও অপ্রয়োজনীয় ভ্রমণ এড়িয়ে চলুন, এতে গর্ভপাতের ঝুঁকি থাকে।<br>• গর্ভকালীন সময়ে কমপক্ষে ৪টি স্বাস্থ্যসেবা নিতে হবে এবং অন্তত ১টি গর্ভকালীন স্বাস্থ্যসেবা চিকিৎসকের কাছে অথবা স্বাস্থ্যকেন্দ্র হতে নিতে হবে।<br>• গর্ভাবস্থায় যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে যেতে হবে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":0},{"targetId":"gestationalAgeWeeks","lessThanOrEqual":12}],"fieldName":"ancCareFirstTrimester","isNeededDefault":true},{"id":"ancCareSecondTrimester","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Care during antenatal period","titleCulture":"গর্ভকালীন সময়ে যত্ন","instructions":["• Never take iron and calcium tablets at the same time. Take iron in the afternoon with lemon or another source of vitamin C, and take calcium in the morning and at night.<br>• Get at least 8 hours of sleep every day and take 2 hours of rest during the day.<br>• Avoid heavy physical work.<br>• Take the TT (tetanus) vaccine as advised by your doctor to help prevent tetanus after childbirth.<br>• Keep track of your baby''s movements. Your baby should move at least 10 times within 12 hours.<br>• During pregnancy, you should receive at least 4 antenatal care (ANC) check-ups. At least 1 of these should be with a doctor or at a health center.<br>• If you notice any danger signs during pregnancy, go to the nearest hospital immediately."],"instructionsCulture":["• আয়রন ও ক্যালসিয়াম বড়ি কখনো একসাথে খাওয়া যাবে না: দুপুরে আয়রন (সাথে লেবু), সকাল-রাতে ক্যালসিয়াম।<br>• প্রতিদিন কমপক্ষে ৮ ঘণ্টা ঘুম এবং দুপুরে ২ ঘণ্টা বিশ্রাম নিবেন।<br>• ভারী কাজ করা যাবে না।<br>• প্রসব পরবর্তী ধনুষ্টঙ্কার প্রতিরোধে চিকিৎসকের পরামর্শ অনুযায়ী টিটি টিকা নিতে হবে।<br>• বাচ্চার নড়াচড়া খেয়াল রাখতে হবে: প্রতি ১২ ঘণ্টায় অন্তত ১০ বার।<br>• গর্ভকালীন সময়ে কমপক্ষে ৪টি স্বাস্থ্যসেবা নিতে হবে এবং অন্তত ১টি গর্ভকালীন স্বাস্থ্যসেবা চিকিৎসকের কাছে অথবা স্বাস্থ্যকেন্দ্র হতে নিতে হবে।<br>• গর্ভাবস্থায় যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে যেতে হবে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":13},{"targetId":"gestationalAgeWeeks","lessThanOrEqual":28}],"fieldName":"ancCareSecondTrimester","isNeededDefault":true},{"id":"ancCareThirdTrimester","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":1,"visibility":"gone","title":"Care during antenatal period","titleCulture":"গর্ভকালীন সময়ে যত্ন","instructions":["• Never take iron and calcium tablets at the same time. Take iron in the afternoon with lemon, and calcium in the morning and at night.<br>• Avoid heavy physical work.<br>• Keep track of your baby''s movements. Your baby should move at least 10 times within 12 hours.<br>• If you have not had one already, you must have an antenatal check-up with a doctor and an ultrasound during this time.<br>• If you notice any danger signs during pregnancy, go to the nearest hospital immediately."],"instructionsCulture":["• আয়রন ও ক্যালসিয়াম বড়ি কখনো একসাথে খাওয়া যাবে না: দুপুরে আয়রন (সাথে লেবু), সকাল-রাতে ক্যালসিয়াম।<br>• ভারী কাজ করা যাবে না।<br>• বাচ্চার নড়াচড়া খেয়াল রাখতে হবে: প্রতি ১২ ঘণ্টায় অন্তত ১০ বার।<br>• আগে না করা থাকলে এই সময়ে অবশ্যই চিকিৎসকের কাছ থেকে একটি গর্ভকালীন স্বাস্থ্যসেবা এবং আল্ট্রাসোনোগ্রাম করাতে হবে।<br>• গর্ভাবস্থায় যেকোনো বিপদচিহ্ন দেখা গেলে দ্রুত নিকটস্থ হাসপাতালে যেতে হবে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancCareThirdTrimester","isNeededDefault":true},{"id":"ancDangerSigns","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":2,"visibility":"gone","title":"Danger signs during pregnancy","titleCulture":"গর্ভকালীন সময়ে বিপদচিহ্ন","instructions":["• Bleeding during pregnancy<br>• Heavy bleeding during or after childbirth / Retained placenta<br>• Swelling of the body, severe headache and blurred vision during pregnancy, labour or after childbirth<br>• Convulsions during pregnancy, labour or after childbirth<br>• Any part of the baby other than the head presenting first during labour<br>• Labour lasting more than 12 hours<br>• Fever or foul-smelling discharge for more than three days during pregnancy or after childbirth"],"instructionsCulture":["• গর্ভাবস্থায় রক্তস্রাব<br>• প্রসবের সময় বা প্রসবের পর খুব বেশি রক্তস্রাব, গর্ভফুল না পড়া<br>• গর্ভাবস্থায়, প্রসবকালে ও প্রসবের পর শরীরে পানি আসা, খুব বেশি মাথাব্যথা, চোখে ঝাপসা দেখা<br>• গর্ভাবস্থায়, প্রসবের সময় বা প্রসবের পর খিঁচুনি<br>• প্রসবের সময় বাচ্চার মাথা ছাড়া অন্য কোনো অঙ্গ প্রথম বের হয়ে আসা<br>• প্রসবযন্ত্রণা ১২ ঘণ্টার বেশি থাকা<br>• গর্ভাবস্থায় বা প্রসবের পর তিন দিনের বেশি জ্বর বা দুর্গন্ধযুক্ত স্রাব"],"fieldName":"ancDangerSigns","isNeededDefault":false},{"id":"ancBirthPreparedness","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":3,"visibility":"gone","title":"Birth preparedness and institutional delivery","titleCulture":"প্রসব পরিকল্পনা ও প্রাতিষ্ঠানিক প্রসব","instructions":["• Do not attempt to deliver the baby at home, as this can be dangerous for both the mother and the baby even if everything seems normal during pregnancy.<br>• Plan in advance which health facility you will go to for delivery.<br>• Start saving money from the beginning of pregnancy to cover expenses in case emergency medical care is needed.<br>• Determine the mother''s blood group early in pregnancy and arrange for a blood donor in advance for the time of delivery.<br>• Labour can begin at any time, so arrange transportation to the health facility in advance."],"instructionsCulture":["• বাড়িতে প্রসব করানোর চেষ্টা করা যাবে না কারণ তা মা ও শিশু উভয়ের জন্যই বিপদজনক।<br>• প্রসব করানোর জন্য কোন সেবা কেন্দ্রে যাবেন তা আগে থেকে পরিকল্পনা করে রাখতে হবে।<br>• গর্ভের শুরু থেকে টাকা জমানো শুরু করতে হবে যাতে জরুরি চিকিৎসার সময় খরচ করা যায়।<br>• গর্ভের শুরুতেই মায়ের রক্তের গ্রুপ জেনে প্রসবের সময় রক্তদাতা প্রস্তুত করে রাখতে হবে।<br>• প্রসব ব্যথা যেকোনো সময়েই উঠতে পারে তাই হাসপাতালে নেয়ার পরিবহণ আগেই ব্যবস্থা করে রাখতে হবে।"],"fieldName":"ancBirthPreparedness","isNeededDefault":false},{"id":"ancEssentialNewbornCare","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":4,"visibility":"gone","title":"Essential newborn care","titleCulture":"নবজাতকের অত্যাবশ্যকীয় যত্ন","instructions":["• Immediately after birth, gently wipe the baby with a clean, dry, soft cotton cloth.<br>• After applying 7.1% chlorhexidine once, do not apply anything else to the baby''s umbilical cord. Keep the cord clean and dry.<br>• Immediately after drying the baby, place the newborn skin-to-skin with the mother. Then wrap the baby''s head and body with a cloth to keep the baby warm.<br>• Start breastfeeding within 1 hour of birth and give the baby the mother''s first milk (colostrum).<br>• Do not bathe the baby during the first 3 days after birth."],"instructionsCulture":["• জন্মের সাথে সাথে পরিষ্কার ও শুকনো নরম সুতি কাপড় দিয়ে মুছতে হবে।<br>• একবার ৭.১% ক্লোরহেক্সিডিন লাগানোর পর নাভিতে অন্য কিছুই না লাগানো এবং নাভি শুষ্ক রাখতে হবে।<br>• মোছানোর সাথে সাথে মায়ের ত্বকের সাথে নবজাতকের ত্বক সংস্পর্শে রাখতে হবে এবং পরবর্তীতে মাথা ও শরীর কাপড় জড়িয়ে উষ্ণ রাখতে হবে।<br>• জন্মের সাথে সাথে অবশ্যই ১ ঘণ্টার মধ্যেই মায়ের বুকের শাল দুধ খাওয়াতে হবে।<br>• জন্মের তিন দিনের মধ্যে কোনোভাবেই শিশুকে গোসল না করানো যাবে না।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancEssentialNewbornCare","isNeededDefault":true},{"id":"ancNewbornDangerSigns","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":5,"visibility":"gone","title":"Newborn danger signs","titleCulture":"নবজাতকের বিপদচিহ্ন","instructions":["• Fast breathing or the chest pulling in while breathing<br>• Unable to breastfeed or unable to suck<br>• Fever or the baby''s body becoming cold<br>• Baby is unusually weak or floppy<br>• Seizures<br>• Pus or infection around the umbilical cord"],"instructionsCulture":["• দ্রুত শ্বাস নেওয়া বা বুকের খাঁচা ডেবে যাওয়া<br>• বুকের দুধ টানতে না পারা বা না চোষা<br>• জ্বর বা শরীর ঠান্ডা হয়ে যাওয়া<br>• নেতিয়ে পড়া<br>• খিঁচুনি<br>• নাভি পাকা"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancNewbornDangerSigns","isNeededDefault":true},{"id":"ancColostrum","family":"counselling","viewType":"ExpandableInstruction","isSummary":true,"orderId":6,"visibility":"gone","title":"Importance of colostrum","titleCulture":"শালদুধের গুরুত্ব","instructions":["Breastfeeding your baby with colostrum, the first breast milk, is very beneficial for both the mother and the baby. It helps reduce bleeding after childbirth and helps the placenta come out more quickly. It also helps build a strong bond between the mother and baby. Colostrum is highly nutritious for the baby. It supports the baby''s growth and development, strengthens immunity, and helps the baby pass the first dark stool easily."],"instructionsCulture":["শালদুধ খাওয়ানো মায়ের ও শিশুর জন্য খুবই উপকারী। এটি মায়ের প্রসব পরবর্তী রক্তক্ষরণ কমায় এবং গর্ভফুল তাড়াতাড়ি পড়ে যায়। এছাড়াও, এটি মা ও শিশুর মধ্যে ভালো সম্পর্ক গড়ে তোলে। শিশুর জন্য শালদুধ অত্যন্ত পুষ্টিকর, যা তার বুদ্ধি ও বিকাশে সহায়ক, রোগ প্রতিরোধ ক্ষমতা বাড়ায় এবং প্রথম কালো পায়খানা সহজে বের হতে সাহায্য করে।"],"condition":[{"targetId":"gestationalAgeWeeks","greaterThanOrEqual":29}],"fieldName":"ancColostrum","isNeededDefault":true}]}', '2026-12-24 06:20:21.953602+00'),
+	(106, 'enrollment', '{
   "formLayout": [
     {
-      "familyOrder": 1,
-      "id": "pregnancyHistory",
-      "title": "Pregnancy History",
-      "titleCulture": "গর্ভাবস্থার ইতিহাস",
+      "familyOrder": 0.0,
       "viewType": "CardView",
-      "visibility": "gone"
-    },
-    {
-      "family": "pregnancyHistory",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "gravida",
-      "inputType": 2,
-      "isEnabled": true,
-      "isMandatory": true,
-      "minValue": 1,
-      "orderId": 0,
-      "title": "Gravida",
-      "titleCulture": "সর্বমোট গর্ভসংখ্যা (এই গর্ভ সহ)",
-      "viewType": "EditText",
-      "visibility": "gone"
-    },
-    {
-      "family": "pregnancyHistory",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "parity",
-      "infoTitle": "Includes current pregnancy outcome",
-      "infoTitleCulture": "প্রথম PNC ভিজিটের সময় ধারণকৃত",
-      "inputType": 2,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": true,
-      "minValue": 1,
-      "orderId": 1,
-      "title": "Parity (Number of Total Births)",
-      "titleCulture": "জন্ম সংখ্যা (মোট সন্তান জন্মদানের সংখ্যা)",
-      "viewType": "EditText",
-      "visibility": "gone"
-    },
-    {
-      "family": "pregnancyHistory",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "livingChildren",
-      "infoTitle": "Includes current pregnancy outcome-newborn",
-      "infoTitleCulture": "বর্তমান গর্ভাবস্থার ফলাফল অন্তর্ভুক্ত",
-      "inputType": 2,
-      "isEnabled": true,
-      "isMandatory": true,
-      "minValue": 1,
-      "orderId": 2,
-      "title": "Number of Living Children",
-      "titleCulture": "জীবিত সন্তান সংখ্যা",
-      "viewType": "EditText",
-      "visibility": "gone"
-    },
-    {
-      "familyOrder": 2,
-      "id": "maternalHealthAssessment",
-      "title": "Maternal Health Assessment",
-      "titleCulture": "মাতৃস্বাস্থ্য মূল্যায়ন",
-      "viewType": "CardView",
-      "visibility": "visible"
-    },
-    {
-      "applyDecimalFilter": true,
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "temperature",
-      "infoTitle": "0 – If temperature could not be measured",
-      "infoTitleCulture": "0 – যদি তাপমাত্রা পরিমাপ করা না যায়",
-      "inputType": 8192,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": true,
-      "minValue": 0,
-      "orderId": 0,
-      "title": "Temperature",
-      "titleCulture": "তাপমাত্রা (ফারেনহাইট)",
-      "unitMeasurement": "°F",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "pulse",
-      "inputType": 3,
-      "isEnabled": true,
-      "isMandatory": true,
-      "orderId": 1,
-      "title": "Pulse",
-      "titleCulture": "নাড়ির গতি (প্রতি মিনিটে)",
-      "unitMeasurement": "per minute",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "applyDecimalFilter": true,
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "weight",
-      "infoTitle": "0 – If the weight could not be measured",
-      "infoTitleCulture": "0 – যদি ওজন পরিমাপ করা না যায়",
-      "inputType": 8192,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": true,
-      "minValue": 0,
-      "orderId": 2,
-      "title": "Weight",
-      "titleCulture": "ওজন(কেজি)",
-      "unitMeasurement": "kg",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "htnPatient",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 3,
-      "title": "Known HTN Patient",
-      "titleCulture": "আগে থেকেই উচ্চ রক্তচাপ আছে কিনা?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "eclampsia",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 4,
-      "title": "Had Pre-eclampsia/ Eclampsia during current pregnancy",
-      "titleCulture": "বর্তমান গর্ভাবস্থায় প্রি-এক্ল্যাম্পসিয়া / এক্ল্যাম্পসিয়া ছিল কি না?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "onTreatmentHtnEclampsia",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 5,
-      "title": "On treatment for HTN/ Pre-eclampsia/ Eclampsia",
-      "titleCulture": "উচ্চ রক্তচাপের /  প্রি-এক্ল্যাম্পসিয়া / এক্ল্যাম্পসিয়া চিকিৎসা নিচ্ছেন কি না?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "bloodPressure",
-      "isEnabled": true,
-      "isMandatory": false,
-      "orderId": 6,
-      "title": "Blood Pressure",
-      "titleCulture": "রক্তচাপ",
-      "viewType": "TextLabel",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "systolic",
-      "infoTitle": "0 –If BP could not be measured",
-      "infoTitleCulture": "0 – যদি রক্তচাপ পরিমাপ করা না যায়",
-      "inputType": 3,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": true,
-      "maxLength": 3,
-      "orderId": 7,
-      "title": "Systolic",
-      "titleCulture": "সিস্টোলিক",
-      "unitMeasurement": "mmHg",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "diastolic",
-      "infoTitle": "0 –If BP could not be measured",
-      "infoTitleCulture": "0 – যদি রক্তচাপ পরিমাপ করা না যায়",
-      "inputType": 3,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": true,
-      "maxLength": 3,
-      "orderId": 8,
-      "title": "Diastolic",
-      "titleCulture": "ডায়াস্টোলিক",
-      "unitMeasurement": "mmHg",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "edema",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "present",
-          "name": "Present"
-        },
-        {
-          "cultureValue": "না",
-          "id": "absent",
-          "name": "Absent"
-        }
-      ],
-      "orderId": 9,
-      "title": "Edema",
-      "titleCulture": "ইডিমা",
-      "viewType": "SingleSelectionView",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "urinaryAlbumin",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "১।হ্যাঁ",
-          "id": "Present",
-          "name": "Present"
-        },
-        {
-          "cultureValue": "২। না",
-          "id": "Absent",
-          "name": "Absent"
-        },
-        {
-          "cultureValue": "N/A",
-          "id": "NA",
-          "name": "N/A"
-        }
-      ],
-      "orderId": 10,
-      "title": "Urinary Albumin",
-      "titleCulture": "প্রস্রাব পরীক্ষায় অ্যালবুমিন আছে কি না?",
-      "viewType": "SingleSelectionView",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "urinaryBilirubin",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "present",
-          "name": "Present"
-        },
-        {
-          "cultureValue": "না",
-          "id": "absent",
-          "name": "Absent"
-        },
-        {
-          "cultureValue": "N/A",
-          "id": "na",
-          "name": "N/A"
-        }
-      ],
-      "orderId": 11,
-      "title": "Urinary Bilirubin",
-      "titleCulture": "প্রস্রাব পরীক্ষায় বিলিরুবিন আছে কি না?",
-      "viewType": "SingleSelectionView",
-      "visibility": "visible"
-    },
-    {
-      "applyDecimalFilter": true,
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "hemoglobin",
-      "infoTitle": "0 – If Hb could not be measured",
-      "infoTitleCulture": "0 – যদি হিমোগ্লোবিন (Hb) পরিমাপ করা না যায়",
-      "inputType": 8192,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": false,
-      "minValue": 0,
-      "orderId": 12,
-      "title": "Hemoglobin (Hb)",
-      "titleCulture": "হিমোগ্লোবিন (Hb)- রক্ত পরীক্ষা",
-      "unitMeasurement": "g/dL",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "dmPatient",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 13,
-      "title": "Known DM patient",
-      "titleCulture": "আগে থেকেই ডায়াবেটিস আছে কিনা?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "gdmPatient",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 14,
-      "title": "Known GDM patient",
-      "titleCulture": "গর্ভকালীন/  গর্ভাবস্থায় ডায়াবেটিস ছিল কিনা?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "onTreatmentDmGdm",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 15,
-      "title": "On treatment for DM/GDM",
-      "titleCulture": "ডায়াবেটিস / গর্ভকালীন ডায়াবেটিসের চিকিৎসা নিচ্ছেন কি না?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "condition": [
-        {
-          "eq": "random",
-          "targetId": "randomBloodSugar",
-          "visibility": "visible"
-        },
-        {
-          "eq": "fasting",
-          "targetId": "fastingBloodSugar",
-          "visibility": "visible"
-        }
-      ],
-      "family": "maternalHealthAssessment",
-      "id": "bloodSugar",
-      "isEnabled": true,
-      "isMandatory": false,
-      "optionsList": [
-        {
-          "cultureValue": "ফাস্টিং",
-          "id": "fasting",
-          "name": "Fasting"
-        },
-        {
-          "cultureValue": "বা র‍্যান্ডম",
-          "id": "random",
-          "name": "Random"
-        }
-      ],
-      "orderId": 16,
-      "title": "Blood Sugar",
-      "titleCulture": "প্রস্রাব পরীক্ষায় বিলিরুবিন আছে কি না?",
-      "viewType": "SingleSelectionView",
-      "visibility": "visible"
-    },
-    {
-      "applyDecimalFilter": true,
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "fastingBloodSugar",
-      "infoTitle": "0 –If  Blood sugar could not be measured",
-      "infoTitleCulture": "0 – যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়",
-      "inputType": 8192,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": false,
-      "minValue": 0,
-      "orderId": 17,
-      "title": "Fasting",
-      "titleCulture": "ফাস্টিং",
-      "unitMeasurement": "mmol/L",
-      "viewType": "EditText",
-      "visibility": "gone"
-    },
-    {
-      "applyDecimalFilter": true,
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "randomBloodSugar",
-      "infoTitle": "0 –If  Blood sugar could not be measured",
-      "infoTitleCulture": "0 – যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়",
-      "inputType": 8192,
-      "isEnabled": true,
-      "isInfo": "visible",
-      "isMandatory": false,
-      "minValue": 0,
-      "orderId": 18,
-      "title": "Random",
-      "titleCulture": "বা র‍্যান্ডম",
-      "unitMeasurement": "mmol/L",
-      "viewType": "EditText",
-      "visibility": "gone"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "Danger signs",
-      "hintCulture": "বিপদ চিহ্ন",
-      "id": "postpartumDangerSigns",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "অতিরিক্ত রক্তক্ষরণ (৩০ মিনিটে ২টা প্যাড ভিজে যাচ্ছে )",
-          "displayOrder": 1,
-          "id": 1,
-          "name": "Heavy bleeding",
-          "type": "postpartumDangerSigns",
-          "value": "heavyBleeding"
-        },
-        {
-          "cultureValue": "দুর্গন্ধযুক্ত স্রাব",
-          "displayOrder": 2,
-          "id": 2,
-          "name": "Foul-smelling discharge",
-          "type": "postpartumDangerSigns",
-          "value": "foulSmellingDischarge"
-        },
-        {
-          "cultureValue": "তীব্র তল পেটের/ তল পেটের ব্যথা",
-          "displayOrder": 3,
-          "id": 3,
-          "name": "Severe abdominal pain",
-          "type": "postpartumDangerSigns",
-          "value": "severeAbdominalPain"
-        },
-        {
-          "cultureValue": "তীব্র মাথাব্যথা / দৃষ্টি সমস্যা / খিঁচুনি",
-          "displayOrder": 4,
-          "id": 4,
-          "name": "Severe headache/vision/convulsions",
-          "type": "postpartumDangerSigns",
-          "value": "severeHeadacheVisionConvulsions"
-        },
-        {
-          "cultureValue": "পারিনিয়াল ক্ষতের স্রাব/ পেরিনিয়াম টিয়ার/ ছেঁড়া",
-          "displayOrder": 5,
-          "id": 5,
-          "name": "Perineal wound discharge",
-          "type": "postpartumDangerSigns",
-          "value": "perinealWoundDischarge"
-        },
-        {
-          "cultureValue": "স্তনের ব্যথা বা ফোলা সহ জ্বর",
-          "displayOrder": 6,
-          "id": 6,
-          "name": "Breast pain/swelling with fever",
-          "type": "postpartumDangerSigns",
-          "value": "breastPainSwellingFever"
-        },
-        {
-          "cultureValue": "কোনোটিই নেই",
-          "displayOrder": 7,
-          "id": 7,
-          "name": "None",
-          "type": "postpartumDangerSigns",
-          "value": "none"
-        },
-        {
-          "cultureValue": "কোনোটিই নেই",
-          "displayOrder": 8,
-          "id": 8,
-          "name": "Other",
-          "type": "postpartumDangerSigns",
-          "value": "other"
-        }
-      ],
-      "orderId": 19,
-      "title": "Danger Signs present",
-      "titleCulture": "প্রসবের পর কোনো জটিলতা আছে কি?",
-      "viewType": "DialogCheckbox",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "vitaminAConsumed",
-      "isEnabled": true,
-      "isMandatory": true,
-      "optionsList": [
-        {
-          "cultureValue": "হ্যাঁ",
-          "id": "yes",
-          "name": "Yes"
-        },
-        {
-          "cultureValue": "না",
-          "id": "no",
-          "name": "No"
-        }
-      ],
-      "orderId": 20,
-      "title": "Vitamin A capsule consumed",
-      "titleCulture": "ভিটামিন এ ক্যাপসুল দেয়া হয়েছে কিনা?",
-      "viewType": "RadioGroup",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "ifaTablets",
-      "isEnabled": false,
-      "orderId": 21,
-      "title": "IFA tables",
-      "titleCulture": "কতটি আয়রন বড়ি খেয়েছেন?",
-      "viewType": "TextLabel",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "ifaTabletsConsumed",
-      "inputType": 3,
-      "isEnabled": true,
-      "isMandatory": true,
-      "minValue": 0,
-      "orderId": 22,
-      "title": "Total Consumed till now",
-      "titleCulture": "এ পর্যন্ত মোট সেবন",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "ifaTabletsProvided",
-      "inputType": 3,
-      "isEnabled": true,
-      "isMandatory": true,
-      "minValue": 0,
-      "orderId": 23,
-      "title": "Provided",
-      "titleCulture": "প্রদত্ত ঔষধ / সাপ্লিমেন্ট",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "id": "calciumTablets",
-      "isEnabled": false,
-      "orderId": 24,
-      "title": "Calcium tablets",
-      "titleCulture": "কতটি ক্যালসিয়াম বড়ি খেয়েছেন?",
-      "viewType": "TextLabel",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "calciumTabletsConsumed",
-      "inputType": 3,
-      "isEnabled": true,
-      "isMandatory": true,
-      "minValue": 0,
-      "orderId": 25,
-      "title": "Total Consumed till now",
-      "titleCulture": "এ পর্যন্ত মোট সেবন",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "family": "maternalHealthAssessment",
-      "hint": "[Enter number]",
-      "hintCulture": "[সংখ্যা লিখুন]",
-      "id": "calciumTabletsProvided",
-      "inputType": 3,
-      "isEnabled": true,
-      "isMandatory": true,
-      "minValue": 0,
-      "orderId": 26,
-      "title": "Provided",
-      "titleCulture": "প্রদত্ত ঔষধ / সাপ্লিমেন্ট",
-      "viewType": "EditText",
-      "visibility": "visible"
-    },
-    {
-      "familyOrder": 3,
-      "id": "postpartumContraception",
-      "title": "Postpartum Contraception",
-      "titleCulture": "প্রসব পরবর্তী পরিবার পরিকল্পনা পদ্ধতির ব্যবহার",
-      "viewType": "CardView"
-    },
-    {
-      "family": "postpartumContraception",
-      "id": "familyPlanningMethods",
-      "isEnabled": true,
-      "isMandatory": true,
-      "localDataCache": "familyPlanningMethods",
-      "optionsList": [
-        {
-          "cultureValue": "পিল",
-          "id": "pills",
-          "name": "Pills"
-        },
-        {
-          "cultureValue": "ইঞ্জেকশান",
-          "id": "injectables",
-          "name": "Injectables"
-        },
-        {
-          "cultureValue": "নরপ্লান্ট",
-          "id": "implant",
-          "name": "Implant"
-        },
-        {
-          "cultureValue": "আই ইউ ডি  (গর্ভনিরোধক যন্ত্র)",
-          "id": "iud",
-          "name": "IUD"
-        },
-        {
-          "cultureValue": "কন্ডম",
-          "id": "condoms",
-          "name": "Condoms"
-        },
-        {
-          "cultureValue": "মহিলা বন্ধ্যাকরণ",
-          "id": "sterilizationFemale",
-          "name": "Sterilization (F)"
-        },
-        {
-          "cultureValue": "পুরুষ বন্ধ্যাকরণ",
-          "id": "sterilizationMale",
-          "name": "Sterilization (M)"
-        },
-        {
-          "cultureValue": "কোনোটি নয়",
-          "id": "none",
-          "name": "None"
-        }
-      ],
-      "orderId": 0,
-      "title": "Modern Family planning method being used",
-      "titleCulture": "কোন ধরনের পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করছেন?",
-      "viewType": "Spinner",
-      "visibility": "visible"
-    },
-    {
-      "familyOrder": 4,
-      "id": "counselling",
-      "isSummary": true,
-      "title": "COUNSELING & EDUCATION",
-      "titleCulture": "পরামর্শ",
-      "viewType": "CardView",
-      "visibility": "gone"
-    },
-    {
-      "family": "counselling",
-      "id": "counsellingMotherCare",
-      "isSummary": true,
-      "orderId": 1,
-      "title": "Care of the Mother",
-      "titleCulture": "মায়ের যত্ন",
-      "viewType": "TextLabel",
-      "visibility": "gone"
-    },
-    {
-      "family": "counselling",
-      "id": "motherCare",
-      "instructions": [
-        "Using the health worker job aid, provide counseling to the mother on postnatal care, danger signs, and family planning"
-      ],
-      "instructionsCulture": [
-        "স্বাস্থ্যকর্মী কর্মসহায়িকা ব্যবহার করে প্রসব পরবর্তী  মায়ের যত্ন, বিপদচিহ্ন, ও পরিবার পরিকল্পনা নিয়ে পরামর্শ দিন।"
-      ],
-      "isSummary": true,
-      "orderId": 2,
-      "title": "Postnatal Care of the Mother",
-      "titleCulture": "সব পরবর্তী মায়ের পরিচর্যাঃ",
-      "viewType": "Instruction",
-      "visibility": "gone"
-    },
-    {
-      "family": "counselling",
-      "id": "newbornCare",
-      "instructions": [
-        "Using the health worker job aid, provide counseling on essential newborn care, exclusive breastfeeding for the first 6 months, and how to recognize newborn danger signs."
-      ],
-      "instructionsCulture": [
-        "স্বাস্থ্যকর্মী কর্মসহায়িকা ব্যবহার করে নবজাতকের প্রাথমিক যত্ন, ৬ মাস পর্যন্ত শুধুমাত্র মায়ের বুকের দুধ খাওয়ানো এবং নবজাতকের বিপদসংকেত চিনতে পরামর্শ দিন।"
-      ],
-      "isSummary": true,
-      "orderId": 3,
-      "title": "Newborn Care",
-      "titleCulture": "নবজাতকের যত্ন",
-      "viewType": "Instruction",
-      "visibility": "gone"
-    },
-    {
-      "errorMessage": "Please select a valid option",
-      "family": "summary",
-      "fieldName": "Referral Facility",
-      "id": "referralFacility",
-      "isMandatory": false,
-      "isSummary": true,
-      "optionsList": [
-        {
-          "cultureValue": "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র",
-          "id": "uhfwc",
-          "name": "UHFWC (Union health and family welfare center)"
-        },
-        {
-          "cultureValue": "মাতৃ ও শিশু কল্যাণ কেন্দ্র",
-          "id": "mcwc",
-          "name": "MCWC (Mother and Child Welfare Center)"
-        },
-        {
-          "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স",
-          "id": "uhc",
-          "name": "UHC (Upazila Health complex)"
-        },
-        {
-          "cultureValue": "জেলা সদর হাসপাতাল",
-          "id": "districtHospital",
-          "name": "District Hospital"
-        },
-        {
-          "cultureValue": "মেডিকেল কলেজ হাসপাতাল",
-          "id": "medicalCollegeHospital",
-          "name": "Medical College Hospital"
-        }
-      ],
-      "orderId": 0,
-      "title": "Referral Facility",
-      "titleCulture": "রেফারেল স্বাস্থ্যসেবা কেন্দ্র",
-      "viewType": "Spinner",
-      "visibility": "gone"
-    }
-  ]
-}', 'pncMother', 4, true, false, NULL, NULL, '2024-06-11 09:45:45.046819+00', '2024-06-11 09:45:45.046819+00', '{COMMUNITY}'),
-	(101, '{
-  "formLayout": [
-    {
-      "familyOrder": 0,
-      "id": "clientProfileAssessment",
-      "title": "Client Profile & Assessment",
-      "titleCulture": "ক্লায়েন্ট প্রোফাইল এবং মূল্যায়ন",
-      "viewType": "CardView"
-    },
-    {
-      "family": "clientProfileAssessment",
-      "fieldName": "Number of Living Children",
-      "hint": "Enter Number of Living Children",
-      "hintCulture": "জীবিত সন্তানের সংখ্যা লিখুন",
-      "id": "numberOfLivingChildren",
-      "inputType": 3,
-      "isEnabled": true,
-      "isMandatory": false,
-      "isNeededDefault": true,
-      "isNotDefault": false,
-      "isSummary": true,
-      "orderId": 1,
-      "maxLength": 2,
-      "minValue": 0,
-      "title": "Number of Living Children",
-      "titleCulture": "জীবিত বাচ্চার সংখ্যা",
-      "viewType": "EditText",
-      "visibility": "visible",
-      "condition": [
-        {
-          "greaterThanOrEqual": 1,
-          "targetId": "ageOfLastChild",
-          "visibility": "visible"
-        }
-        ]
-    },
-    {
-      "disableFutureDate": true,
-      "family": "clientProfileAssessment",
-      "fieldName": "Age of last child",
-      "id": "ageOfLastChild",
-      "isEnabled": true,
-      "maxAge": 18,
-      "isMandatory": false,
-      "isNeededDefault": true,
-      "isSummary": false,
-      "title": "Age of last child",
-      "hideDob": true,
-      "titleCulture": "সবচেয়ে ছোট সন্তানের বয়স কত?",
-      "viewType": "AgeYMD",
-      "orderId": 2,
-      "visibility": "gone"
-    },
-    {
-      "defaultValue": null,
-      "errorMessage": "Please select Desire for children in future",
-      "cultureErrorMessage": "অনুগ্রহ করে ভবিষ্যতে সন্তান নেওয়ার ইচ্ছা নির্বাচন করুন",
-      "family": "clientProfileAssessment",
-      "fieldName": "Desire for children in future",
-      "id": "desireForChildrenInFuture",
-      "isEditable": true,
-      "isEnabled": true,
-      "isMandatory": false,
-      "isNeededDefault": true,
-      "isSummary": true,
-      "optionsList": [
-        {
-          "id": "yesWithin2Yrs",
-          "name": "Yes  within 2 yrs",
-          "cultureValue": "হ্যাঁ, ২ বছরের মধ্যে"
-        },
-        {
-          "id": "yesAfter2Yrs",
-          "name": "Yes after 2 yrs",
-          "cultureValue": "হ্যাঁ, ২ বছরের পরে"
-        },
-        {
-          "id": "noMoreChildren",
-          "name": "No",
-          "cultureValue": "না"
-        },
-        {
-          "id": "unsure",
-          "name": "Unsure",
-          "cultureValue": "সিদ্ধান্ত নেয়নি"
-        }
-      ],
-      "condition": [
-      ],
-      "title": "Desire for children in future",
-      "titleCulture": "আপনার কি ভবিষ্যতে সন্তান নেওয়ার ইচ্ছা আছে?",
-      "orderId": 3,
-      "viewType": "Spinner",
-      "visibility": "visible"
-    },
-    {
-      "condition": [
-      ],
-      "defaultValue": null,
-      "errorMessage": "Please select Current use of modern methods of Family Planning",
-      "cultureErrorMessage": "অনুগ্রহ করে পরিবার পরিকল্পনার আধুনিক পদ্ধতির বর্তমান ব্যবহার নির্বাচন করুন",
-      "family": "clientProfileAssessment",
-      "fieldName": "Current use of modern methods of Family Planning",
-      "id": "familyPlanningMethods",
-      "isEditable": true,
-      "isEnabled": true,
-      "isMandatory": false,
-      "isNeededDefault": true,
-      "isSummary": true,
-      "optionsList": [
-        {
-          "id": "pills",
-          "name": "Pills",
-          "cultureValue": "পিল"
-        },
-        {
-          "id": "injectables",
-          "name": "Injectables",
-          "cultureValue": "ইঞ্জেকশান"
-        },
-        {
-          "id": "implant",
-          "name": "Implant",
-          "cultureValue": "নরপ্লান্ট"
-        },
-        {
-          "id": "iud",
-          "name": "IUD",
-          "cultureValue": "আই ইউ ডি  (গর্ভনিরোধক যন্ত্র)"
-        },
-        {
-          "id": "condoms",
-          "name": "Condoms",
-          "cultureValue": "কন্ডম"
-        },
-        {
-          "id": "sterilizationFemale",
-          "name": "Sterilization (F)",
-          "cultureValue": "মহিলা বন্ধ্যাকরণ"
-        },
-        {
-          "id": "sterilizationMale",
-          "name": "Sterilization (M)",
-          "cultureValue": "পুরুষ বন্ধ্যাকরণ"
-        },
-        {
-          "id": "none",
-          "name": "None",
-          "cultureValue": "কোনোটি নয়"
-        }
-      ],
-      "title": "Current use of modern methods of Family Planning",
-      "titleCulture": "বর্তমানে কি আধুনিক পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করছেন?",
-      "orderId": 4,
-      "viewType": "Spinner",
-      "visibility": "visible"
-    }
-  ]
-}
-', 'family_planning', 100, true, false, NULL, NULL, '2025-03-04 11:33:54.828253+00', '2025-03-04 11:33:54.828253+00', '{COMMUNITY}'),
-	(102, '{
-    "formLayout": [
-        {
-            "familyOrder": 0,
-            "id": "pregnancyDetailsAndHistory",
-            "title": "Pregnancy Details & History",
-            "titleCulture": "গর্ভাবস্থার বিবরণ এবং ইতিহাস",
-            "viewType": "CardView"
-        },
-        {
-            "disableFutureDate": true,
-            "errorMessage": "This field is required",
-            "family": "pregnancyDetailsAndHistory",
-            "hint": "DD-MM-YYYY",
-            "hintCulture": "দিন-মাস-বছর",
-            "id": "lmp",
-            "isEnabled": true,
-            "isMandatory": true,
-            "orderId": 1,
-            "title": "LMP (Last Menstrual Period)",
-            "titleCulture": "শেষ মাসিক শুরুর তারিখ",
-            "viewType": "DatePicker",
-            "visibility": "visible"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "TooEarlyTitle",
-            "orderId": 2,
-            "textLabelColor": "#991b1b",
-            "textLabelStyle": "bold",
-            "title": "⚠️ Pregnancy Too Early to Assess",
-            "titleCulture": "⚠️ গর্ভাবস্থা মূল্যায়নের জন্য খুব প্রাথমিক পর্যায়",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "TooEarlyDesc1",
-            "orderId": 3,
-            "textLabelColor": "#7f1d1d",
-            "title": "Pregnancy assessment can only be conducted after 6 weeks from LMP.",
-            "titleCulture": "এলএমপি থেকে ৬ সপ্তাহ পরেই কেবল গর্ভাবস্থা মূল্যায়ন করা সম্ভব।",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "TooEarlyDesc2",
-            "orderId": 4,
-            "textLabelColor": "#7f1d1d",
-            "textLabelStyle": "bold",
-            "title": "Please revisit after 6 weeks for complete pregnancy profile assessment.",
-            "titleCulture": "সম্পূর্ণ গর্ভাবস্থা প্রোফাইল মূল্যায়নের জন্য দয়া করে ৬ সপ্তাহ পরে আবার আসুন।",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "EDDTitle",
-            "isEnabled": false,
-            "orderId": 5,
-            "title": "👶 EDD (Expected Date of Delivery)",
-            "titleCulture": "সম্ভাব্য প্রসবের তারিখ",
-            "hint": "[Auto-calculate]\nDD-MM-YYYY",
-            "hintCulture": "দিন-মাস-বছর",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "EDD",
-            "isEnabled": false,
-            "orderId": 5,
-            "textLabelStyle": "bold",
-            "title": "",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "gestationalWeekTitle",
-            "isEnabled": false,
-            "orderId": 6,
-            "title": "📅 Gestational Week",
-            "titleCulture": "গর্ভ সপ্তাহ",
-            "hint": "[Auto-calculate]\n_______ weeks",
-            "hintCulture": "[স্বয়ংক্রিয়ভাবে গণনা]\n_______ সপ্তাহ",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "gestationalWeek",
-            "isEnabled": false,
-            "orderId": 6,
-            "textLabelColor": "#4f46e5",
-            "textLabelStyle": "bold",
-            "title": "",
-            "viewType": "TextLabel",
-            "visibility": "gone"
-        },
-        {
-            "family": "pregnancyDetailsAndHistory",
-            "id": "pregnancyTest",
-            "isEnabled": true,
-            "isMandatory": true,
-            "optionsList": [
-                {
-                    "cultureValue": "১. হ্যাঁ – গর্ভবতী",
-                    "id": "Positive",
-                    "name": "Done- Positive"
-                },
-                {
-                    "cultureValue": "২. না",
-                    "id": "NotDoneYet",
-                    "name": "Not done yet"
-                }
-            ],
-            "orderId": 7,
-            "title": "Pregnancy Test",
-            "titleCulture": "গর্ভবতী পরীক্ষা কি করেছেন?",
-            "viewType": "Spinner",
-            "visibility": "gone"
-        },
-        {
-            "condition": [
-                {
-                    "greaterThanOrEqual": "2",
-                    "targetId": "parity",
-                    "visibility": "visible"
-                },
-                {
-                    "lessThanOrEqual": "1",
-                    "targetId": "livingChildren",
-                    "visibility": "gone"
-                },
-                {
-                    "lessThanOrEqual": "1",
-                    "targetId": "ageOfLastChild",
-                    "visibility": "gone"
-                }
-            ],
-            "family": "pregnancyDetailsAndHistory",
-            "hint": "[Enter number]",
-            "hintCulture": "[সংখ্যা লিখুন]",
-            "id": "gravida",
-            "inputType": 2,
-            "isEnabled": true,
-            "isMandatory": true,
-            "orderId": 8,
-            "title": "Gravida (Number of total pregnancies)",
-            "titleCulture": "সর্বমোট গর্ভসংখ্যা (এই গর্ভ সহ)",
-            "viewType": "EditText",
-            "visibility": "gone"
-        },
-        {
-            "condition": [
-                {
-                    "greaterThanOrEqual": "1",
-                    "targetId": "livingChildren",
-                    "visibility": "visible"
-                },
-                {
-                    "lessThanOrEqual": "0",
-                    "targetId": "ageOfLastChild",
-                    "visibility": "gone"
-                }
-            ],
-            "family": "pregnancyDetailsAndHistory",
-            "hint": "[Enter number]",
-            "hintCulture": "[সংখ্যা লিখুন]",
-            "id": "parity",
-            "infoTitle": "Add prompt for Health workers to probe and include both live and still births",
-            "infoTitleCulture": "স্বাস্থ্যকর্মীদের জন্য প্রম্পট যোগ করুন যাতে তারা তদন্ত করে জীবিত এবং মৃত উভয় জন্ম অন্তর্ভুক্ত করে",
-            "inputType": 2,
-            "isEnabled": true,
-            "isInfo": "visible",
-            "isMandatory": true,
-            "orderId": 9,
-            "title": "Parity (Number of total births)",
-            "titleCulture": "জন্ম সংখ্যা (মোট সন্তান জন্মদানের সংখ্যা)",
-            "viewType": "EditText",
-            "visibility": "gone"
-        },
-        {
-            "condition": [
-                {
-                    "greaterThanOrEqual": "1",
-                    "targetId": "ageOfLastChild",
-                    "visibility": "visible"
-                }
-            ],
-            "family": "pregnancyDetailsAndHistory",
-            "hint": "[Enter number]",
-            "hintCulture": "[সংখ্যা লিখুন]",
-            "id": "livingChildren",
-            "inputType": 2,
-            "isEnabled": true,
-            "isMandatory": true,
-            "orderId": 10,
-            "title": "Number of Living Children",
-            "titleCulture": "জীবিত বাচ্চার সংখ্যা",
-            "viewType": "EditText",
-            "visibility": "gone"
-        },
-        {
-            "disableFutureDate": true,
-            "family": "pregnancyDetailsAndHistory",
-            "id": "ageOfLastChild",
-            "isEnabled": true,
-            "isMandatory": false,
-            "orderId": 11,
-            "hideDob": true,
-            "title": "Age of last child",
-            "titleCulture": "সবচেয়ে ছোট সন্তানের বয়স কত?",
-            "hint": "[Enter number]\n______ Yrs______Months\nIf child is < 1year old then show in months only (enter as 0 yrs and no.of months)",
-            "hintCulture": "[সংখ্যা লিখুন]\n______ বছর ______ মাস\nশিশুর বয়স ১ বছরের কম হলে শুধুমাত্র মাসে দেখানো হবে (০ বছর এবং মোট মাস লিখুন)।",
-            "viewType": "AgeYMD",
-            "visibility": "gone"
-        }
-    ],
-    "time": 1771328934559
-}', 'pwProfile', 101, true, false, NULL, NULL, '2026-02-23 04:33:40.106666+00', '2026-02-23 04:33:40.106666+00', '{COMMUNITY}'),
-	(103, '{
-    "formLayout":
-    [
-        {
-            "familyOrder": 0,
-            "id": "maternalDeath",
-            "title": "Maternal Death",
-            "titleCulture": "মাতৃমৃত্যু",
-            "viewType": "CardView"
-        },
-        {
-            "family": "maternalDeath",
-            "fieldName": "Time of death",
-            "id": "timeOfDeath",
-            "orderId": 1,
-            "isSummary": false,
-            "viewType": "Spinner",
-            "isEnabled": true,
-            "title": "Time of death",
-            "titleCulture": "মৃত্যুর সময়",
-            "errorMessage": "Please select time of death",
-            "errorMessageCulture": "অনুগ্রহ করে মৃত্যুর সময় নির্বাচন করুন",
-            "visibility": "visible",
-            "optionsList":
-            [
-                {
-                    "id": "beforeDelivery",
-                    "name": "Before delivery",
-                    "cultureValue": "প্রসবের পূর্বে"
-                },
-                {
-                    "id": "duringChildbirth",
-                    "name": "During childbirth",
-                    "cultureValue": "প্রসবের সময়"
-                },
-                {
-                    "id": "within42DaysAfterDelivery",
-                    "name": "Within 42 days after Delivery",
-                    "cultureValue": "প্রসবের ৪২ দিনের মধ্যে"
-                }
-            ],
-            "condition":
-            [
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "gestationMonthAtDeath",
-                    "visibility": "visible"
-                },
-                {
-                    "eqList":
-                    [
-                        "beforeDelivery",
-                        "within42DaysAfterDelivery",
-                        "duringChildbirth"
-                    ],
-                    "targetId": "abortion",
-                    "visibility": "gone"
-                },
-                {
-                    "eqList":
-                    [
-                        "beforeDelivery",
-                        "within42DaysAfterDelivery",
-                        "duringChildbirth"
-                    ],
-                    "targetId": "gestationMonthAtAbortion",
-                    "visibility": "gone"
-                },
-                {
-                    "eqList":
-                    [
-                        "beforeDelivery",
-                        "within42DaysAfterDelivery",
-                        "duringChildbirth"
-                    ],
-                    "targetId": "typeOfAbortion",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "deliveryOutcomes",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "deliveryOutcome",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "liveBirthNumbers",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "stillbirthNumbers",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "placeOfDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "dateOfDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "modeOfDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "birthAttendant",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "anyComplicationsDuringDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "complicationsDuringDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "counsellingAdverseEvent",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "counsellingAbortion",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "counsellingStillBirth",
-                    "visibility": "gone"
-                },
-                {
-                    "eq": "beforeDelivery",
-                    "targetId": "counsellingNeonatalDeath",
-                    "visibility": "gone"
-                },
-                {
-                    "eqList":
-                    [
-                        "beforeDelivery",
-                        "within42DaysAfterDelivery",
-                        "duringChildbirth"
-                    ],
-                    "targetId": "causeOfDeath",
-                    "visibility": "visible"
-                }
-            ]
-        },
-        {
-            "family": "maternalDeath",
-            "fieldName": "Gestation month at the time of death",
-            "id": "gestationMonthAtDeath",
-            "orderId": 2,
-            "isSummary": false,
-            "viewType": "EditText",
-            "inputType": 2,
-            "isMandatory": true,
-            "isEnabled": true,
-            "title": "Gestation month at the time of death",
-            "titleCulture": "মৃত্যুর সময় গর্ভকাল (মাস)",
-            "errorMessage": "Please enter gestation month",
-            "errorMessageCulture": "অনুগ্রহ করে গর্ভকাল (মাস) লিখুন",
-            "visibility": "gone",
-            "hint": "Enter gestation month",
-            "hintCulture": "গর্ভকাল (মাস) লিখুন",
-            "maxLength": 2,
-            "minValue": 1,
-            "maxValue": 10
-        },
-        {
-            "family": "maternalDeath",
-            "fieldName": "Cause of death",
-            "id": "causeOfDeath",
-            "orderId": 3,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "DialogCheckbox",
-            "isEnabled": true,
-            "title": "Cause of death",
-            "titleCulture": "মাতৃমৃত্যুর কারণ",
-            "errorMessage": "Please select cause of death",
-            "errorMessageCulture": "অনুগ্রহ করে মাতৃমৃত্যুর কারণ নির্বাচন করুন",
-            "visibility": "gone",
-            "hint": "Cause of death",
-            "hintCulture": "মাতৃমৃত্যুর কারণ নির্বাচন করুন",
-            "optionsList":
-            [
-                {
-                    "id": "excessiveBleeding",
-                    "name": "Excessive bleeding",
-                    "cultureValue": "অতিরিক্ত রক্তক্ষরণ"
-                },
-                {
-                    "id": "infection",
-                    "name": "Infection",
-                    "cultureValue": "সংক্রমণ"
-                },
-                {
-                    "id": "hypertensiveDisorder",
-                    "name": "Hypertensive disorder (Eclampsia)",
-                    "cultureValue": "উচ্চ রক্তচাপজনিত জটিলতা (ইক্ল্যাম্পসিয়া)"
-                },
-                {
-                    "id": "obstructedLabor",
-                    "name": "Obstructed labor",
-                    "cultureValue": "বাধাগ্রস্থ প্রসব"
-                },
-                {
-                    "id": "uterineRupture",
-                    "name": "Uterine rupture",
-                    "cultureValue": "জরায়ু ফেটে যাওয়া"
-                },
-                {
-                    "id": "unsafeAbortion",
-                    "name": "Unsafe abortion",
-                    "cultureValue": "অনিরাপদ গর্ভপাত"
-                },
-                {
-                    "id": "severeAnemia",
-                    "name": "Severe Anemia",
-                    "cultureValue": "মারাত্মক রক্তস্বল্পতা"
-                },
-                {
-                    "id": "otherMedicalComplications",
-                    "name": "Other medical complications",
-                    "cultureValue": "অন্যান্য চিকিৎসাজনিত জটিলতা"
-                }
-            ],
-            "condition":
-            []
-        },
-        {
-            "familyOrder": 1,
-            "id": "abortion",
-            "title": "Abortion",
-            "titleCulture": "গর্ভপাত",
-            "viewType": "CardView"
-        },
-        {
-            "family": "abortion",
-            "fieldName": "Gestation month at the time of abortion",
-            "id": "gestationMonthAtAbortion",
-            "orderId": 1,
-            "isSummary": false,
-            "viewType": "EditText",
-            "inputType": 2,
-            "isEnabled": true,
-            "title": "Gestation month at the time of abortion",
-            "titleCulture": "গর্ভপাতের সময় গর্ভকাল (মাস)",
-            "errorMessage": "Please enter gestation month (must be less than 6 months)",
-            "errorMessageCulture": "অনুগ্রহ করে গর্ভকাল (মাস) লিখুন (৬ মাসের কম হতে হবে)",
-            "visibility": "visible",
-            "hint": "Enter gestation month",
-            "hintCulture": "গর্ভকাল (মাস) লিখুন",
-            "maxLength": 1,
-            "minValue": 1,
-            "maxValue": 5,
-            "condition":
-            [
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "typeOfAbortion",
-                    "visibility": "visible"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "deliveryOutcomes",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "deliveryOutcome",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "liveBirthNumbers",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "stillbirthNumbers",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "placeOfDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "dateOfDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "modeOfDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "birthAttendant",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "anyComplicationsDuringDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "complicationsDuringDelivery",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "counsellingAdverseEvent",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "counsellingAbortion",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "counsellingStillBirth",
-                    "visibility": "gone"
-                },
-                {
-                    "greaterThanOrEqual": 1,
-                    "targetId": "counsellingNeonatalDeath",
-                    "visibility": "gone"
-                }
-            ]
-        },
-        {
-            "family": "abortion",
-            "fieldName": "Type of Abortion",
-            "id": "typeOfAbortion",
-            "orderId": 2,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "SingleSelectionView",
-            "isEnabled": true,
-            "title": "Type of Abortion",
-            "titleCulture": "গর্ভপাতের ধরন",
-            "errorMessage": "Please select type of abortion",
-            "errorMessageCulture": "অনুগ্রহ করে গর্ভপাতের ধরন নির্বাচন করুন",
-            "visibility": "gone",
-            "optionsList":
-            [
-                {
-                    "id": "spontaneous",
-                    "name": "Spontaneous",
-                    "cultureValue": "অনাকাঙ্খিত গর্ভপাত"
-                },
-                {
-                    "id": "induced",
-                    "name": "Induced",
-                    "cultureValue": "ইচ্ছাকৃতভাবে/চিকিৎসার মাধ্যমে গর্ভপাত"
-                }
-            ],
-            "condition":
-            []
-        },
-        {
-            "familyOrder": 2,
-            "id": "deliveryOutcomes",
-            "title": "Delivery outcomes",
-            "titleCulture": "প্রসবের ফলাফল",
-            "viewType": "CardView"
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Delivery outcome",
-            "id": "deliveryOutcome",
-            "orderId": 1,
-            "isSummary": false,
-            "viewType": "TextLabel",
-            "isMandatory": false,
-            "isEnabled": true,
-            "title": "Delivery outcome",
-            "titleCulture": "প্রসবের ফলাফল",
-            "visibility": "visible"
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Live Birth Numbers",
-            "id": "liveBirthNumbers",
-            "orderId": 2,
-            "isSummary": false,
-            "viewType": "EditText",
-            "inputType": 2,
-            "isMandatory": true,
-            "isEnabled": true,
-            "title": "Live Birth",
-            "titleCulture": "জীবিত জন্ম",
-            "errorMessage": "Please enter number of live births",
-            "errorMessageCulture": "অনুগ্রহ করে জীবিত জন্মের সংখ্যা লিখুন",
-            "visibility": "visible",
-            "hint": "Enter number",
-            "hintCulture": "সংখ্যা লিখুন",
-            "maxLength": 1,
-            "minValue": 0,
-            "maxValue": 5,
-            "condition":
-            []
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Stillbirth Numbers",
-            "id": "stillbirthNumbers",
-            "orderId": 3,
-            "isSummary": false,
-            "viewType": "EditText",
-            "inputType": 2,
-            "isMandatory": true,
-            "isEnabled": true,
-            "title": "Stillbirth",
-            "titleCulture": "মৃত জন্ম",
-            "errorMessage": "Please enter number of stillbirths",
-            "errorMessageCulture": "অনুগ্রহ করে মৃত জন্মের সংখ্যা লিখুন",
-            "visibility": "visible",
-            "hint": "Enter number",
-            "hintCulture": "সংখ্যা লিখুন",
-            "maxLength": 2,
-            "minValue": 0
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Place of delivery",
-            "id": "placeOfDelivery",
-            "orderId": 4,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "SingleSelectionView",
-            "isEnabled": true,
-            "title": "Place of delivery",
-            "titleCulture": "প্রসবের স্থান",
-            "errorMessage": "Please select place of delivery",
-            "errorMessageCulture": "অনুগ্রহ করে প্রসবের স্থান নির্বাচন করুন",
-            "visibility": "visible",
-            "optionsList":
-            [
-                {
-                    "id": "home",
-                    "name": "Home",
-                    "cultureValue": "বাড়িতে"
-                },
-                {
-                    "id": "govtHealthFacility",
-                    "name": "Government Health Facility",
-                    "cultureValue": "সরকারি স্বাস্থ্যকেন্দ্রে"
-                },
-                {
-                    "id": "privateFacility",
-                    "name": "Private facility",
-                    "cultureValue": "বেসরকারি স্বাস্থ্যকেন্দ্রে"
-                }
-            ],
-            "condition":
-            [
-                {
-                    "eq": "home",
-                    "targetId": "birthAttendant",
-                    "visibility": "visible"
-                }
-            ]
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Date of delivery",
-            "id": "dateOfDelivery",
-            "orderId": 5,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "DatePicker",
-            "isEnabled": true,
-            "title": "Date of delivery",
-            "titleCulture": "প্রসবের তারিখ",
-            "errorMessage": "Please select date of delivery",
-            "errorMessageCulture": "অনুগ্রহ করে প্রসবের তারিখ নির্বাচন করুন",
-            "visibility": "visible",
-            "hint": "Select date",
-            "hintCulture": "তারিখ নির্বাচন করুন",
-            "disableFutureDate": true
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Mode of Delivery",
-            "id": "modeOfDelivery",
-            "orderId": 6,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "SingleSelectionView",
-            "isEnabled": true,
-            "title": "Mode of Delivery",
-            "titleCulture": "প্রসবের পদ্ধতি",
-            "errorMessage": "Please select mode of delivery",
-            "errorMessageCulture": "অনুগ্রহ করে প্রসবের পদ্ধতি নির্বাচন করুন",
-            "visibility": "visible",
-            "optionsList":
-            [
-                {
-                    "id": "normalDelivery",
-                    "name": "Normal Delivery",
-                    "cultureValue": "স্বাভাবিক"
-                },
-                {
-                    "id": "assistedDelivery",
-                    "name": "Assisted Delivery",
-                    "cultureValue": "প্রসবে সহায়তা নিয়ে প্রসব করাতে হয়েছে (ভ্যাকুয়াম কাপ বা ফোরসেপ ব্যবহার করে প্রসব)"
-                },
-                {
-                    "id": "cesareanSection",
-                    "name": "Cesarean Section",
-                    "cultureValue": "সিজারিয়ান"
-                }
-            ]
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Birth Attendant",
-            "id": "birthAttendant",
-            "orderId": 7,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "Spinner",
-            "isEnabled": true,
-            "title": "Birth Attendant",
-            "titleCulture": "প্রসবের সহায়তাকারী",
-            "errorMessage": "Please select birth attendant",
-            "errorMessageCulture": "অনুগ্রহ করে প্রসবের সহায়তাকারী নির্বাচন করুন",
-            "visibility": "gone",
-            "optionsList":
-            [
-                {
-                    "id": "fwv",
-                    "name": "FWV (Family welfare visitor)",
-                    "cultureValue": "এফ ডাব্লিউ ভি"
-                },
-                {
-                    "id": "csbaBrac",
-                    "name": "CSBA-BRAC (Community based Skilled birth attendant)",
-                    "cultureValue": "সি এস বি এ (ব্র্যাক)"
-                },
-                {
-                    "id": "csbaOther",
-                    "name": "CSBA-Other (Community based Skilled birth attendant)",
-                    "cultureValue": "সি এস বি এ (অন্যান্য)"
-                },
-                {
-                    "id": "healthWorker",
-                    "name": "Health worker",
-                    "cultureValue": "স্বাস্থ্যকর্মী"
-                },
-                {
-                    "id": "nurse",
-                    "name": "Nurse",
-                    "cultureValue": "নার্স"
-                },
-                {
-                    "id": "midwife",
-                    "name": "Midwife",
-                    "cultureValue": "মিডওয়াইফ"
-                },
-                {
-                    "id": "doctor",
-                    "name": "Doctor",
-                    "cultureValue": "ডাক্তার"
-                },
-                {
-                    "id": "untrainedBirthAttendant",
-                    "name": "Untrained Birth attendant",
-                    "cultureValue": "অপ্রশিক্ষিত ধাত্রী"
-                },
-                {
-                    "id": "other",
-                    "name": "Other",
-                    "cultureValue": "অন্যান্য"
-                }
-            ]
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Any complications during delivery?",
-            "id": "anyComplicationsDuringDelivery",
-            "orderId": 8,
-            "isSummary": false,
-            "isMandatory": true,
-            "viewType": "SingleSelectionView",
-            "isEnabled": true,
-            "title": "Any complications during delivery?",
-            "titleCulture": "প্রসব কালীন কোন জটিলতা হয়েছিল কিনা",
-            "errorMessage": "Please select if there were any complications",
-            "errorMessageCulture": "অনুগ্রহ করে নির্বাচন করুন যে কোন জটিলতা ছিল কিনা",
-            "visibility": "visible",
-            "optionsList":
-            [
-                {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
-                },
-                {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
-                }
-            ],
-            "optionType": "boolean",
-            "condition":
-            [
-                {
-                    "eq": "yes",
-                    "targetId": "complicationsDuringDelivery",
-                    "visibility": "visible"
-                }
-            ]
-        },
-        {
-            "family": "deliveryOutcomes",
-            "fieldName": "Complications during delivery",
-            "id": "complicationsDuringDelivery",
-            "orderId": 9,
-            "isSummary": false,
-            "viewType": "DialogCheckbox",
-            "isMandatory": true,
-            "isEnabled": true,
-            "title": "Complications during delivery",
-            "titleCulture": "প্রসবকালীন জটিলতা",
-            "errorMessage": "Please select complications",
-            "errorMessageCulture": "অনুগ্রহ করে জটিলতা নির্বাচন করুন",
-            "visibility": "gone",
-            "hint": "complications",
-            "hintCulture": "জটিলতা নির্বাচন করুন",
-            "optionsList":
-            [
-                {
-                    "id": "excessiveBleeding",
-                    "name": "Excessive bleeding",
-                    "cultureValue": "অতিরিক্ত রক্তক্ষরণ"
-                },
-                {
-                    "id": "convulsions",
-                    "name": "Convulsions",
-                    "cultureValue": "খিঁচুনি"
-                },
-                {
-                    "id": "prolongedLabor",
-                    "name": "Prolonged labor",
-                    "cultureValue": "বিলম্বিত প্রসব"
-                },
-                {
-                    "id": "obstructedLabor",
-                    "name": "Obstructed labor",
-                    "cultureValue": "বাধাগ্রস্ত প্রসব"
-                },
-                {
-                    "id": "multipleBirths",
-                    "name": "Multiple births",
-                    "cultureValue": "জমজ প্রসব"
-                },
-                {
-                    "id": "retainedPlacenta",
-                    "name": "Retained Placenta",
-                    "cultureValue": "গর্ভফুল আটকে গিয়েছিল"
-                },
-                {
-                    "id": "other",
-                    "name": "Other",
-                    "cultureValue": "অন্যান্য"
-                },
-                {
-                    "id": "dontKnow",
-                    "name": "Don''t know",
-                    "cultureValue": "জানা নেই"
-                }
-            ]
-        },
-        {
-            "familyOrder": 4,
-            "id": "counsellingAdverseEvent",
-            "isSummary": true,
-            "title": "Counselling in case of adverse event",
-            "titleCulture": "প্রতিকূল ঘটনার ক্ষেত্রে কাউন্সেলিং",
-            "viewType": "CardView"
-        },
-        {
-            "family": "counsellingAdverseEvent",
-            "fieldName": "Emotional Support",
-            "id": "counsellingEmotionalSupport",
-            "orderId": 1,
-            "isSummary": true,
-            "viewType": "Instruction",
-            "isMandatory": false,
-            "isEnabled": true,
-            "title": "Emotional Support",
-            "titleCulture": "মানসিক সহায়তা",
-            "visibility": "visible",
-            "instructions":
-            [
-                "I am very sorry for your loss. I know this is an incredibly difficult time for you and your family. What you are feeling right now - whether it''s sadness, anger, confusion, or numbness - all of these feelings are completely normal. There is no right or wrong way to grieve.",
-                "It''s important that you allow yourself to feel these emotions. Don''t hold them inside. Talk to your partner, your family, or someone you trust about how you''re feeling. Some days will be harder than others, and that''s okay. Healing takes time, and everyone heals at their own pace.",
-                "If you feel comfortable, you can also connect with other mothers who have experienced similar losses. There are support groups available that can help. And if you ever feel overwhelmed or need professional support, please don''t hesitate to reach out. We are here to help you.",
-                "Remember, seeking help is a sign of strength, not weakness. Your feelings matter, and you deserve support during this difficult time."
-            ],
-            "instructionsCulture":
-            [
-                "আমি আপনার ক্ষতির জন্য খুব দুঃখিত। আমি জানি এটি আপনার এবং আপনার পরিবারের জন্য একটি অবিশ্বাস্যভাবে কঠিন সময়। আপনি এখন যা অনুভব করছেন - তা দুঃখ, রাগ, বিভ্রান্তি বা অসাড়তা হোক - এই সমস্ত অনুভূতি সম্পূর্ণ স্বাভাবিক। শোক করার কোন সঠিক বা ভুল উপায় নেই।",
-                "আপনার নিজের জন্য এই আবেগগুলো অনুভব করা গুরুত্বপূর্ণ। এগুলো ভিতরে রাখবেন না। আপনার সঙ্গী, পরিবার বা কাউকে বিশ্বাস করেন এমন কারো সাথে আপনার অনুভূতি সম্পর্কে কথা বলুন। কিছু দিন অন্যদের চেয়ে কঠিন হবে, এবং সেটা ঠিক আছে। নিরাময়ের জন্য সময় লাগে, এবং প্রত্যেকে নিজের গতিতে নিরাময় করে।",
-                "আপনি যদি স্বাচ্ছন্দ্য বোধ করেন, আপনি অন্যান্য মায়েদের সাথেও সংযুক্ত হতে পারেন যারা অনুরূপ ক্ষতি অনুভব করেছেন। সহায়তা গোষ্ঠী উপলব্ধ যা সাহায্য করতে পারে। এবং যদি আপনি কখনও অভিভূত বোধ করেন বা পেশাদার সহায়তার প্রয়োজন হয়, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করতে দ্বিধা করবেন না। আমরা এখানে আপনাকে সাহায্য করার জন্য আছি।",
-                "মনে রাখবেন, সাহায্য চাওয়া শক্তির লক্ষণ, দুর্বলতা নয়। আপনার অনুভূতি গুরুত্বপূর্ণ, এবং এই কঠিন সময়ে আপনি সহায়তার যোগ্য।"
-            ]
-        },
-        {
-            "family": "counsellingAdverseEvent",
-            "fieldName": "Future Pregnancy Planning",
-            "id": "counsellingFuturePregnancyPlanning",
-            "orderId": 2,
-            "isSummary": true,
-            "viewType": "Instruction",
-            "isMandatory": false,
-            "isEnabled": true,
-            "title": "Future Pregnancy Planning",
-            "titleCulture": "ভবিষ্যত গর্ভাবস্থার পরিকল্পনা",
-            "visibility": "visible",
-            "instructions":
-            [
-                "I know this may be difficult to think about right now, but I want to talk to you about family planning for your future health and wellbeing",
-                "It''s very important to wait at least 6 months before becoming pregnant again. Your body needs this time to heal completely, both physically and emotionally. Becoming pregnant too soon can increase risks for you and your future baby.",
-                "To prevent pregnancy during this time, I recommend using a family planning method. We have several options available: IUD, contraceptive pills, injections, condoms, and other methods. We can discuss which method would work best for you based on your health and preferences. All of these methods are safe and effective.",
-                "Remember, you can become pregnant again even before your periods return, so it''s important to start family planning right away if you don''t want to conceive immediately.",
-                "When you and your family decide you''re ready to try for another pregnancy, please come see us first. We''ll make sure you''re taking folic acid tablets, eating well, and managing any health conditions. We''ll also help you register for antenatal care as early as possible in your next pregnancy - ideally within the first 3 months - so we can monitor you closely and ensure a healthy pregnancy."
-            ],
-            "instructionsCulture":
-            [
-                "আমি জানি এটি এখন ভাবতে কঠিন হতে পারে, কিন্তু আমি আপনার ভবিষ্যত স্বাস্থ্য এবং সুস্থতার জন্য পরিবার পরিকল্পনা সম্পর্কে কথা বলতে চাই",
-                "আবার গর্ভবতী হওয়ার আগে কমপক্ষে 6 মাস অপেক্ষা করা খুবই গুরুত্বপূর্ণ। আপনার শরীরের এই সময় প্রয়োজন সম্পূর্ণভাবে নিরাময়ের জন্য, শারীরিক এবং মানসিক উভয়ভাবেই। খুব শীঘ্রই গর্ভবতী হওয়া আপনার এবং আপনার ভবিষ্যত শিশুর জন্য ঝুঁকি বাড়াতে পারে।",
-                "এই সময়ে গর্ভাবস্থা প্রতিরোধ করতে, আমি একটি পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করার পরামর্শ দিই। আমাদের কাছে বেশ কয়েকটি বিকল্প উপলব্ধ: IUD, গর্ভনিরোধক বড়ি, ইনজেকশন, কনডম এবং অন্যান্য পদ্ধতি। আমরা আপনার স্বাস্থ্য এবং পছন্দের উপর ভিত্তি করে কোন পদ্ধতিটি আপনার জন্য সবচেয়ে ভাল কাজ করবে তা নিয়ে আলোচনা করতে পারি। এই সমস্ত পদ্ধতি নিরাপদ এবং কার্যকর।",
-                "মনে রাখবেন, আপনার মাসিক ফিরে আসার আগেও আপনি আবার গর্ভবতী হতে পারেন, তাই যদি আপনি অবিলম্বে গর্ভধারণ করতে না চান তবে পরিবার পরিকল্পনা শুরু করা গুরুত্বপূর্ণ।",
-                "যখন আপনি এবং আপনার পরিবার সিদ্ধান্ত নেন যে আপনি আরেকটি গর্ভাবস্থার জন্য প্রস্তুত, অনুগ্রহ করে প্রথমে আমাদের দেখুন। আমরা নিশ্চিত করব যে আপনি ফলিক অ্যাসিড ট্যাবলেট গ্রহণ করছেন, ভাল খাচ্ছেন এবং কোন স্বাস্থ্য সমস্যা পরিচালনা করছেন। আমরা আপনার পরবর্তী গর্ভাবস্থায় যত তাড়াতাড়ি সম্ভব - আদর্শভাবে প্রথম 3 মাসের মধ্যে - প্রসবপূর্ব যত্নের জন্য নিবন্ধন করতে সাহায্য করব যাতে আমরা আপনাকে ঘনিষ্ঠভাবে পর্যবেক্ষণ করতে পারি এবং একটি সুস্থ গর্ভাবস্থা নিশ্চিত করতে পারি।"
-            ]
-        }
-    ]
-}
-', 'pregnancyOutcome', 102, true, false, NULL, NULL, '2026-02-23 04:33:40.106+00', '2026-02-23 04:33:40.106+00', '{COMMUNITY}'),
-	(25, '{"time": 1678841138701, "formLayout": [{"id": "symptomsLog", "title": "Symptoms", "viewType": "CardView", "familyOrder": 1.0, "titleCulture": "লক্ষণ"}, {"id": "hasSymptoms", "title": "Has the Patient had any symptoms since the last follow up?", "family": "symptomsLog", "orderId": 0.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "ncdSymptoms", "visibility": "visible"}, {"eq": "No", "targetId": "newWorseningSymptoms", "visibility": "gone"}], "fieldName": "Has the Patient had any symptoms since the last follow up?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "শেষ ফলোআপের পর থেকে রোগীর কি কোনও লক্ষণ দেখা দিয়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "ncdSymptoms", "title": "Select Symptoms", "family": "symptomsLog", "orderId": 1.0, "viewType": "DialogCheckbox", "condition": [], "fieldName": "Select Symptoms", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [], "errorMessage": "Please select the symptoms", "titleCulture": "লক্ষণ নির্বাচন করুন", "isNeededDefault": true}, {"id": "newWorseningSymptoms", "hint": "Type your comments", "title": "Any new or worsening symptoms", "family": "symptomsLog", "orderId": 1.0, "viewType": "EditText", "condition": [], "fieldName": "Any new or worsening symptoms", "inputType": 96.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "আপনার মন্তব্য লিখুন", "isMandatory": true, "errorMessage": "Please enter valid comments", "isNotDefault": false, "titleCulture": "নতুন বা আগের তুলনায় বেড়ে যাওয়া উপসর্গ", "onlyAlphabets": true, "isNeededDefault": true, "নতুন বা খারাপ লক্ষণ": "নতুন বা খারাপ লক্ষণ"}, {"id": "compliance", "title": "Are you taking medication regularly?", "family": "symptomsLog", "orderId": 2.0, "viewType": "Spinner", "fieldName": "Are you taking medication regularly?", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "titleSummary": "Medication Adherence", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন", "titleSummaryCulture": "ঔষধ আনুগত্য"}, {"id": "bpLog", "title": "Blood Pressure & Vitals", "viewType": "CardView", "familyOrder": 2.0, "titleCulture": "রক্তচাপের গুরুত্বপূর্ণ উপাদান", "isDefaultVisible": true}, {"id": "height", "hint": "Enter Height", "title": "Height (in cm)", "family": "bpLog", "maxValue": 300.0, "minValue": 50.0, "viewType": "EditText", "condition": [], "fieldName": "Height", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "উচ্চতা লিখুন", "isMandatory": true, "errorMessage": "Height is required and must be in a range from 50 to 300", "isNotDefault": true, "titleCulture": "উচ্চতা (সেন্টিমিটারে)", "isNeededDefault": true, "cultureErrorMessage": "উচ্চতা প্রয়োজন এবং ৫০ থেকে ১০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "weight", "hint": "Enter Weight", "title": "Weight (in kg)", "family": "bpLog", "maxValue": 400.0, "minValue": 10.0, "viewType": "EditText", "condition": [], "fieldName": "Weight (in kg)", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "ওজন লিখুন", "isMandatory": true, "errorMessage": "Weight is required and must be in a range from 10 to 400", "titleCulture": "ওজন (কিলোগ্রামে)", "isNeededDefault": true, "cultureErrorMessage": "ওজন প্রয়োজন এবং ৫০ থেকে ১০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "bmi", "title": "BMI", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "titleCulture": "বিএমআই"}, {"id": "bpLogDetails", "title": "Blood Pressure", "family": "bpLog", "maxValue": 300.0, "minValue": 30.0, "viewType": "BP", "fieldName": "Blood Pressure", "isEnabled": true, "isSummary": true, "maxLength": 3.0, "totalCount": 3.0, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a blood pressure value", "instructions": ["Ensure participant has rested for at least 5 minutes before capturing readings.", "Ensure participant is sitting calmly on a chair/stool with their feet flat on the floor, their back upright and supported.", "Rest the participant''s arm on a flat surface at heart level.", "Place the bottom of the cuff above the bend of the elbow.", "Take at least 2 readings (on separate arms of the participant) with a gap/break of 1 minute between the two readings and record both results."], "titleCulture": "রক্তচাপ", "titleSummary": "Average Blood Pressure", "pulseMaxValue": 300.0, "pulseMinValue": 35.0, "mandatoryCount": 1.0, "isNeededDefault": true, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের ভ্যালু লিখুন", "instructionsCulture": ["নিশ্চিত করুন যে অংশগ্রহণকারী রিডিং ক্যাপচার করার আগে কমপক্ষে 5 মিনিটের জন্য বিশ্রাম নিয়েছে।", "নিশ্চিত করুন যে অংশগ্রহণকারী একটি চেয়ার/স্টুলে তাদের পা মেঝেতে সমতল রেখে শান্তভাবে বসে আছে এবং তাদের পিঠ সোজা এবং সমর্থিত।", "হার্ট লেভেলে সমতল পৃষ্ঠে অংশগ্রহণকারীর বাহু বিশ্রাম করুন।", "কাফের নীচের অংশটি কনুইয়ের বাঁকের উপরে রাখুন।", "দুটি রিডিংয়ের মধ্যে 1 মিনিটের ব্যবধান/ব্রেক সহ কমপক্ষে 2টি রিডিং নিন (অংশগ্রহণকারীর পৃথক বাহুতে) এবং উভয় ফলাফল রেকর্ড করুন।"], "titleSummaryCulture": "গড় রক্তচাপ"}, {"id": "isRegularSmoker", "title": "Are you a regular smoker or have you been a regular smoker in the past 12 months?", "family": "bpLog", "viewType": "SingleSelectionView", "condition": [], "fieldName": "Are you a regular smoker or have you been a regular smoker in the past 12 months?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": true, "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": false, "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা আপনি গত ১২ বছরে নিয়মিত ধূমপায়ী ছিলেন?", "isNeededDefault": true, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "cvdRisk", "title": "CVD Risk", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "visibility": "gone", "titleCulture": "সিভিডি ঝুঁকি"}, {"id": "glucoseLog", "title": "Blood Glucose", "viewType": "CardView", "familyOrder": 3.0, "titleCulture": "ব্লাড গ্লুকোজ", "isDefaultVisible": true}, {"id": "glucoseType", "title": "Name of Investigation", "family": "glucoseLog", "orderId": 1.0, "viewType": "Spinner", "condition": [{"eqList": ["fbs", "rbs"], "targetId": "glucose", "visibility": "visible"}], "fieldName": "Name of Investigation", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "fbs", "name": "FBS (Before Meal)", "cultureValue": "এফবিএস (খালি পেটে)"}, {"id": "rbs", "name": "RBS (After Meal)", "cultureValue": "আরবিএস (ভরা পেটে)"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "পরীক্ষার নাম", "isNeededDefault": false, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glucose", "hint": "Enter Glucose Reading", "title": "Blood Glucose", "family": "glucoseLog", "maxValue": 33.0, "minValue": 0.6, "viewType": "EditText", "condition": [], "fieldName": "Blood Glucose", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "গ্লুকোজ রিডিং লিখুন", "isMandatory": true, "errorMessage": "Please select a valid option", "titleCulture": "ব্লাড গ্লুকোজ", "unitMeasurement": "mmol/L", "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "hba1c", "hint": "Enter HbA1c Reading", "title": "HbA1c", "family": "glucoseLog", "maxValue": 50.0, "minValue": 1.0, "viewType": "EditText", "condition": [], "fieldName": "HbA1c", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "HbA1c রিডিং লিখুন", "isMandatory": false, "errorMessage": "", "titleCulture": "HbA1c", "unitMeasurement": "%"}]}', 'ncd', 21, true, false, NULL, NULL, '2026-02-26 11:42:42.401382+00', '2026-02-26 11:42:42.401382+00', '{COMMUNITY}'),
-	(17, '{
-  "formLayout": [
-    {
-      "familyOrder": 0,
       "id": "bioData",
       "title": "Bio Data",
-      "titleCulture": "ব্যক্তিগত তথ্য",
-      "viewType": "CardView"
+      "titleCulture": "বায়োডাটা"
     },
     {
       "condition": [
         {
           "eqList": [
-            "nid","brn"
+            "nid",
+            "brn"
           ],
-          "targetId": "national_id",
+          "targetId": "identityValue",
           "visibility": "visible"
         }
       ],
@@ -4427,7 +2515,7 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
       "cultureErrorMessage": "অনুগ্রহ করে আইডির ধরন নির্বাচন করুন",
       "family": "bioData",
       "fieldName": "idType",
-      "id": "id_type",
+      "id": "identityType",
       "isEditable": true,
       "isEnabled": true,
       "isMandatory": true,
@@ -4436,22 +2524,22 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
         {
           "id": "nid",
           "name": "National ID",
-          "cultureValue": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)"
+          "cultureValue": "জাতীয় পরিচয় পত্র (NID)"
         },
         {
           "id": "brn",
           "name": "BRN",
-          "cultureValue": "জন্ম নিবন্ধন আইডি (Birth Reg ID) (<১৮ বছর)"
+          "cultureValue": "জন্ম নিবন্ধন নম্বর (BRN)"
         },
         {
           "id": "na",
           "name": "Not Available",
-          "cultureValue": "জন্ম নিবন্ধন নম্বর"
+          "cultureValue": "সাথে নেই"
         }
       ],
       "title": "ID Type",
       "titleCulture": "আইডির ধরন",
-      "orderId": 1,
+      "orderId": 0,
       "viewType": "Spinner",
       "visibility": "visible"
     },
@@ -4460,58 +2548,290 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
       "fieldName": "National ID",
       "hint": "Enter National ID",
       "hintCulture": "জাতীয় পরিচয়পত্র নম্বর লিখুন",
-      "id": "national_id",
+      "id": "identityValue",
       "inputType": 96,
       "isEnabled": true,
       "isMandatory": true,
       "isNeededDefault": true,
-      "orderId": 2,
+      "orderId": 1,
       "title": "National ID",
       "titleCulture": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)",
       "viewType": "EditText",
       "visibility": "gone"
     },
     {
-      "family": "bioData",
-      "fieldName": "Name",
-      "hint": "Enter Name",
-      "hintCulture": "নাম লিখুন",
-      "id": "name",
-      "inputType": 96,
-      "isEnabled": true,
-      "isMandatory": true,
+      "fieldName": "Full Name",
+      "visibility": "visible",
+      "minLength": 2.0,
+      "errorMessage": "Full name is required and must be length of 2 to 100",
+      "isSummary": true,
       "isNeededDefault": true,
-      "orderId": 3,
-      "title": "Name",
+      "title": "Full Name",
+      "hintCulture": "নাম লিখুন",
       "titleCulture": "নাম",
+      "condition": [],
+      "isEditable": true,
+      "hint": "Enter Full Name",
+      "isEnabled": true,
+      "onlyAlphabets": true,
       "viewType": "EditText",
-      "visibility": "visible"
+      "inputType": 96.0,
+      "id": "fullName",
+      "family": "bioData",
+      "isMandatory": true,
+      "maxLength": 100.0,
+      "cultureErrorMessage": "পুরো নাম আবশ্যক এবং এর দৈর্ঘ্য ২ থেকে ১০০ এর মধ্যে হতে হবে।"
     },
     {
+      "condition": [
+        {
+          "eq": "0",
+          "targetId": "phoneNumberCategory",
+          "visibility": "gone"
+        }
+      ],
       "family": "bioData",
       "fieldName": "Mobile Number",
       "hint": "Enter Mobile Number",
       "hintCulture": "মোবাইল নম্বর লিখুন",
-      "id": "phone_number",
+      "id": "phoneNumber",
       "inputType": 3,
       "isEnabled": true,
       "maxLength": 11,
       "minLength": 1,
+      "naValue": 0,
       "isMandatory": true,
       "isNeededDefault": true,
-      "orderId": 9,
+      "orderId": 3,
       "title": "Mobile Number",
       "titleCulture": "মোবাইল নম্বর",
       "viewType": "EditText",
       "visibility": "visible",
       "optionType": "phoneNumberWithoutCountryCode",
-      "startsWith": ["01"]
+      "startsWith": [
+        "01"
+      ]
+    },
+    {
+      "errorMessage": "Please select mobile number category",
+      "cultureErrorMessage": "অনুগ্রহ করে মোবাইল নম্বরের ধরন নির্বাচন করুন",
+      "family": "bioData",
+      "fieldName": "phoneNumberCategory",
+      "id": "phoneNumberCategory",
+      "isEditable": true,
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "optionsList": [
+        {
+          "id": "Personal",
+          "name": "Personal (Self)",
+          "cultureValue": "ব্যাক্তিগত (নিজস্ব)"
+        },
+        {
+          "id": "Family Member",
+          "name": "Family Member",
+          "cultureValue": "পরিবারের সদস্য"
+        },
+        {
+          "id": "Friend",
+          "name": "Friend",
+          "cultureValue": "প্রতিবেশী/বন্ধু"
+        }
+      ],
+      "title": "Mobile number category",
+      "titleCulture": "মোবাইল নম্বরের ধরন",
+      "orderId": 4,
+      "viewType": "Spinner",
+      "visibility": "visible"
+    },
+    {
+      "localDataCache": "chiefdom",
+      "fieldName": "Upazila",
+      "visibility": "visible",
+      "errorMessage": "",
+      "isSummary": true,
+      "title": "Upazila",
+      "titleCulture": "উপজেলা",
+      "condition": [],
+      "isEnabled": true,
+      "viewType": "Spinner",
+      "id": "chiefdom",
+      "family": "bioData",
+      "dependentID": "village",
+      "isMandatory": true,
+      "cultureErrorMessage": ""
+    },
+    {
+      "fieldName": "Union",
+      "visibility": "visible",
+      "orderId": 6.0,
+      "errorMessage": "Please select the union",
+      "isNeededDefault": true,
+      "title": "Union",
+      "titleCulture": "ইউনিয়ন/ওয়ার্ড",
+      "dependentID": "subVillage",
+      "condition": [],
+      "isEnabled": true,
+      "viewType": "Spinner",
+      "id": "village",
+      "family": "bioData",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি ইউনিয়ন/ওয়ার্ড নির্বাচন করুন"
+    },
+    {
+      "fieldName": "Village/Area",
+      "visibility": "visible",
+      "orderId": 7.0,
+      "errorMessage": "Please select the village/area",
+      "isNeededDefault": true,
+      "title": "Village/Area",
+      "titleCulture": "গ্রাম/এলাকা",
+      "condition": [
+        {
+          "targetId": "otherVillage",
+          "visibility": "visible",
+          "eq": "Other"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "Spinner",
+      "id": "subVillage",
+      "family": "bioData",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি গ্রাম/এলাকা নির্বাচন করুন"
+    },
+    {
+      "isNotDefault": false,
+      "fieldName": "Village Name",
+      "visibility": "gone",
+      "errorMessage": "Please enter a valid village name",
+      "isSummary": true,
+      "title": "Village Name",
+      "hintCulture": "গ্রামের নাম লিখুন",
+      "titleCulture": "গ্রামের নাম",
+      "condition": [],
+      "hint": "Enter Village Name",
+      "isEnabled": true,
+      "viewType": "EditText",
+      "inputType": -1.0,
+      "id": "otherVillage",
+      "family": "bioData",
+      "isMandatory": true,
+      "maxLength": 100.0,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক গ্রামের নাম লিখুন"
+    },
+    {
+      "fieldName": "House and Road Number",
+      "visibility": "visible",
+      "minLength": 1.0,
+      "errorMessage": "",
+      "isSummary": true,
+      "title": "House and Road Number",
+      "hintCulture": "বাড়ি এবং রাস্তার নম্বর লিখুন",
+      "titleCulture": "বাড়ি এবং রাস্তা নম্বর",
+      "condition": [],
+      "isEditable": true,
+      "hint": "Enter house and road number",
+      "isEnabled": true,
+      "viewType": "EditText",
+      "inputType": -1.0,
+      "id": "houseNumber",
+      "family": "bioData",
+      "isMandatory": false,
+      "maxLength": 100.0,
+      "cultureErrorMessage": ""
+    },
+    {
+      "familyOrder": 3.0,
+      "viewType": "CardView",
+      "id": "bioMetrics",
+      "title": "Bio metrics",
+      "titleCulture": "বায়োমেট্রিক্স"
+    },
+    {
+      "orientation": 0.0,
+      "fieldName": "Gender",
+      "visibility": "visible",
+      "errorMessage": "Please select a gender",
+      "isSummary": true,
+      "isNeededDefault": true,
+      "title": "Gender",
+      "titleCulture": "লিঙ্গ",
+      "optionType": "string",
+      "condition": [
+        {
+          "targetId": "isPregnant",
+          "visibility": "visible",
+          "eq": "Female"
+        },
+        {
+          "targetId": "diabetesDiagnosis",
+          "visibility": "visible",
+          "targetOption": "Gestational Diabetes(GDM)",
+          "eq": "Female"
+        }
+      ],
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Male",
+          "cultureValue": "পুরুষ",
+          "id": "Male"
+        },
+        {
+          "name": "Female",
+          "cultureValue": "মহিলা",
+          "id": "Female"
+        },
+        {
+          "name": "Other",
+          "cultureValue": "অন্যান্য",
+          "id": "Other"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "gender",
+      "family": "bioMetrics",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে লিঙ্গ নির্বাচন করুন"
+    },
+    {
+      "orientation": 0.0,
+      "fieldName": "Is patient pregnant?",
+      "visibility": "gone",
+      "errorMessage": "Please select a valid option",
+      "isNeededDefault": true,
+      "title": "Is patient pregnant?",
+      "titleCulture": "রোগী কি গর্ভবতী?",
+      "optionType": "boolean",
+      "condition": [],
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "true"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "false"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "isPregnant",
+      "family": "bioMetrics",
+      "isMandatory": true,
+      "cultureErrorMessage": "একটি বৈধ অপসন নির্বাচন করুন"
     },
     {
       "disableFutureDate": true,
-      "family": "bioData",
+      "family": "bioMetrics",
       "fieldName": "Age",
-      "id": "date_of_birth",
+      "id": "dateOfBirth",
       "isEnabled": true,
       "maxAge": 130,
       "isMandatory": true,
@@ -4522,141 +2842,429 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
       "hint": "DD/MM/YYYY",
       "hintCulture": "দিন/মাস/বছর",
       "viewType": "AgeOrDob",
-      "orderId": 4,
+      "orderId": 5,
       "visibility": "visible"
     },
     {
-      "errorMessage": "Please select a valid option",
-      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক অপশন নির্বাচন করুন",
-      "family": "bioData",
-      "fieldName": "Gender",
-      "id": "gender",
+      "isNotDefault": true,
+      "fieldName": "Height",
+      "visibility": "visible",
+      "orderId": 3.0,
+      "maxValue": 300.0,
+      "errorMessage": "Height is required and must be in a range from 50 to 300",
+      "isSummary": false,
+      "title": "Height (in cm)",
+      "hintCulture": "উচ্চতা লিখুন",
+      "titleCulture": "উচ্চতা (সেন্টিমিটারে)",
+      "condition": [],
+      "minValue": 50.0,
+      "isEditable": true,
+      "hint": "Enter Height",
       "isEnabled": true,
-      "isMandatory": true,
+      "viewType": "EditText",
+      "inputType": 8192.0,
+      "id": "height",
+      "family": "bioMetrics",
+      "isMandatory": false
+    },
+    {
+      "isNotDefault": false,
+      "fieldName": "Weight",
+      "visibility": "visible",
+      "orderId": 4.0,
+      "maxValue": 400.0,
+      "errorMessage": "Weight is required and must be in a range from 10 to 400",
+      "isSummary": false,
+      "title": "Weight (in kg)",
+      "hintCulture": "ওজন লিখুন",
+      "titleCulture": "ওজন (কিলোগ্রামে)",
+      "condition": [],
+      "minValue": 10.0,
+      "isEditable": true,
+      "hint": "Enter Weight",
+      "isEnabled": true,
+      "viewType": "EditText",
+      "inputType": 8192.0,
+      "id": "weight",
+      "family": "bioMetrics",
+      "isMandatory": false
+    },
+    {
+      "isEditable": true,
+      "viewType": "InformationLabel",
+      "id": "bmi",
+      "family": "bioMetrics",
+      "title": "BMI",
+      "titleCulture": "বিএমআই"
+    },
+    {
+      "orientation": 0.0,
+      "fieldName": "Are you smoking or consuming tobacco in the past 12 months?",
+      "visibility": "visible",
+      "orderId": 6.0,
+      "errorMessage": "Please select a valid option",
+      "isDefaultVisible": true,
+      "isSummary": false,
+      "parentFamily": "bpLog",
       "isNeededDefault": true,
-      "isSummary": true,
-      "orderId": 5,
-      "optionsList": [
+      "title": "Are you smoking or consuming tobacco in the past 12 months?",
+      "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?",
+      "optionType": "boolean",
+      "condition": [
         {
-          "name": "Male",
-          "cultureValue": "পুরুষ",
-          "id": "male"
-        },
-        {
-          "name": "Female",
-          "cultureValue": "মহিলা",
-          "id": "female"
-        },
-        {
-          "id": "Other",
-          "name": "Other",
-          "cultureValue": "অন্যান্য"
+          "targetId": "smokerTypes",
+          "visibility": "visible",
+          "eq": "Yes"
         }
       ],
-      "title": "Gender",
-      "titleCulture": "লিঙ্গ",
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
+      "isEnabled": true,
       "viewType": "SingleSelectionView",
-      "visibility": "visible"
+      "id": "isRegularSmoker",
+      "family": "bioMetrics",
+      "isMandatory": true,
+      "cultureErrorMessage": "একটি বৈধ অপসন নির্বাচন করুন"
     },
     {
-      "family": "bioData",
-      "id": "guardian",
+      "familyOrder": 4.0,
+      "viewType": "CardView",
+      "id": "patientDiagnosisStatus",
+      "parentFamily": "bpLog",
+      "title": "Patient Status",
+      "titleCulture": "রোগীর অবস্থা"
+    },
+    {
+      "orientation": 1.0,
+      "fieldName": "Hypertension Diagnosis",
+      "visibility": "visible",
+      "errorMessage": "Please select a valid option",
+      "parentFamily": "bpLog",
+      "isNeededDefault": true,
+      "title": "Hypertension Diagnosis",
+      "disableOnPrefill": true,
+      "titleCulture": "উচ্চ রক্তচাপ নির্ণয়",
+      "optionType": "string",
+      "condition": [
+        {
+          "targetId": "hypertensionStatus",
+          "visibility": "visible",
+          "eq": "Yes"
+        }
+      ],
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
       "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "isHtnDiagnosis",
+      "family": "patientDiagnosisStatus",
       "isMandatory": true,
-      "orderId": 6,
-      "title": "Guardian Name",
-      "titleCulture": "মাতা/ অভিভাবকের নাম",
-      "hint": "Drop down list of all registered members from the house",
-      "hintCulture": "ঘরের সকল নিবন্ধিত সদস্যদের ড্রপডাউন তালিকা",
-      "viewType": "Spinner",
+      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
+    },
+    {
+      "orientation": 1.0,
+      "fieldName": "Patient Type",
       "visibility": "gone",
-      "localDataCache": "guardian"
-    },
-    {
       "errorMessage": "Please select a valid option",
-      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক অপশন নির্বাচন করুন",
-      "family": "bioData",
-      "fieldName": "Marital Status",
-      "id": "maritalStatus",
-      "isEnabled": true,
-      "isMandatory": true,
+      "parentFamily": "bpLog",
       "isNeededDefault": true,
-      "isSummary": true,
-      "orderId": 7,
+      "title": "Patient Type",
+      "disableOnPrefill": true,
+      "titleCulture": "রোগীর ধরণ",
+      "condition": [],
       "optionsList": [
-          {
-              "name": "Married",
-              "cultureValue": "বিবাহিত",
-              "id": "married"
-          },
-          {
-              "name": "Single",
-              "cultureValue": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত)",
-              "id": "single"
-          },
-          {
-              "id": "unmarried",
-              "name": "Unmarried",
-              "cultureValue": "অবিবাহিত"
-          }
+        {
+          "name": "Newly Diagnosed",
+          "cultureValue": "নতুনভাবে ডায়াগনোসড",
+          "id": "newlyDiagnosedHypertension"
+        },
+        {
+          "name": "Known Patient",
+          "cultureValue": "পুরাতন রোগী",
+          "id": "knownPatientHypertension"
+        }
       ],
-      "title": "Marital Status",
-      "titleCulture": "বৈবাহিক অবস্থা",
+      "isEnabled": true,
       "viewType": "SingleSelectionView",
-      "visibility": "visible",
-      "isInfo": "visible",
-      "infoTitle": "Select single if (Separated/Divorced/Partner deceased)",
-      "infoTitleCulture": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত) হলে ''একক'' নির্বাচন করুন"
+      "id": "hypertensionStatus",
+      "family": "patientDiagnosisStatus",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
     },
     {
+      "orientation": 1.0,
+      "fieldName": "Diabetes Diagnosis",
+      "visibility": "visible",
       "errorMessage": "Please select a valid option",
-      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক অপশন নির্বাচন করুন",
-      "family": "bioData",
-      "fieldName": "Disability",
-      "id": "disability",
-      "isEnabled": true,
-      "isMandatory": true,
+      "parentFamily": "bpLog",
       "isNeededDefault": true,
-      "isSummary": true,
-      "orderId": 8,
-      "optionsList": [
-          {
-              "name": "Present",
-              "cultureValue": "Present",
-              "id": "present"
-          },
-          {
-              "name": "Absent",
-              "cultureValue": "Absent",
-              "id": "absent"
-          }
+      "title": "Diabetes Diagnosis",
+      "disableOnPrefill": true,
+      "titleCulture": "ডায়াবেটিস নির্ণয়",
+      "optionType": "string",
+      "condition": [
+        {
+          "targetId": "diabetesStatus",
+          "visibility": "visible",
+          "eq": "Yes"
+        },
+        {
+          "targetId": "diabetesDiagnosis",
+          "visibility": "visible",
+          "eq": "Yes"
+        }
       ],
-      "title": "Disability",
-      "titleCulture": "বিকলাঙ্গতা",
-      "viewType": "SingleSelectionView",
-      "visibility": "visible",
-      "isInfo": "visible",
-      "infoTitle": "Who has great difficulty or cannot see, hear, walk, climb, do things independently",
-      "infoTitleCulture": "যার খুব অসুবিধা হয় অথবা সে স্বাধীনভাবে দেখতে, শুনতে, হাঁটতে, আরোহণ করতে, কিছু করতে পারে না"
-    },
-    
-    {
-      "family": "bioData",
-      "fieldName": "Is Household Head",
-      "id": "is_house_hold_head",
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
       "isEnabled": true,
-      "isMandatory": false,
+      "viewType": "SingleSelectionView",
+      "id": "isDiabetesDiagnosis",
+      "family": "patientDiagnosisStatus",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
+    },
+    {
+      "orientation": 1.0,
+      "fieldName": "Patient Type",
+      "visibility": "gone",
+      "errorMessage": "Please select a valid option",
+      "parentFamily": "bpLog",
       "isNeededDefault": true,
-      "orderId": 10,
-      "title": "Is Household Head",
-      "titleCulture": "পরিবারের প্রধান কি না",
-      "viewType": "CheckBox",
-      "visibility": "gone"
+      "title": "Patient Type",
+      "disableOnPrefill": true,
+      "titleCulture": "রোগীর ধরণ",
+      "condition": [],
+      "optionsList": [
+        {
+          "name": "Newly Diagnosed",
+          "cultureValue": "নতুনভাবে ডায়াগনোসড",
+          "id": "newlyDiagnosedDiabetes"
+        },
+        {
+          "name": "Known Patient",
+          "cultureValue": "পুরাতন রোগী",
+          "id": "knownPatientDiabetes"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "diabetesStatus",
+      "family": "patientDiagnosisStatus",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
+    },
+    {
+      "orientation": 1.0,
+      "fieldName": "Diagnosis",
+      "visibility": "gone",
+      "errorMessage": "Please select a valid option",
+      "isNeededDefault": true,
+      "title": "Diagnosis",
+      "titleCulture": "রোগ নির্ণয়",
+      "condition": [],
+      "optionsList": [
+        {
+          "name": "Diabetes Mellitus Type 2",
+          "cultureValue": "ডায়াবেটিস টাইপ ২",
+          "id": "dmType2"
+        },
+        {
+          "name": "Diabetes Mellitus Type 1",
+          "cultureValue": "ডায়াবেটিস টাইপ ১",
+          "id": "dmType1"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "Spinner",
+      "id": "diabetesDiagnosis",
+      "family": "patientDiagnosisStatus",
+      "isMandatory": true,
+      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
+    },
+    {
+      "familyOrder": 5.0,
+      "viewType": "CardView",
+      "id": "patientHealthHistory",
+      "parentFamily": "bpLog",
+      "title": "Health History",
+      "titleCulture": "স্বাস্থ্য তথ্য"
+    },
+    {
+      "fieldName": "Heart Attack",
+      "visibility": "visible",
+      "errorMessage": "",
+      "isSummary": false,
+      "parentFamily": "bpLog",
+      "isNeededDefault": true,
+      "title": "Heart Attack",
+      "titleCulture": "হার্ট অ্যাটাক",
+      "condition": [],
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "heartAttack",
+      "family": "patientHealthHistory",
+      "isMandatory": true
+    },
+    {
+      "fieldName": "Stroke",
+      "visibility": "visible",
+      "errorMessage": "",
+      "isSummary": false,
+      "parentFamily": "bpLog",
+      "isNeededDefault": true,
+      "title": "Stroke",
+      "titleCulture": "স্ট্রোক",
+      "condition": [],
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "stroke",
+      "family": "patientHealthHistory",
+      "isMandatory": true
+    },
+    {
+      "fieldName": "Kidney Disease",
+      "visibility": "visible",
+      "errorMessage": "",
+      "isSummary": false,
+      "parentFamily": "bpLog",
+      "isNeededDefault": true,
+      "title": "Kidney Disease",
+      "titleCulture": "কিডনি রোগ",
+      "condition": [],
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "kidneyDisease",
+      "family": "patientHealthHistory",
+      "isMandatory": true
+    },
+    {
+      "fieldName": "COPD",
+      "visibility": "visible",
+      "errorMessage": "",
+      "isSummary": false,
+      "parentFamily": "bpLog",
+      "isNeededDefault": true,
+      "title": "COPD",
+      "titleCulture": "সিওপিডি",
+      "condition": [],
+      "isEditable": true,
+      "optionsList": [
+        {
+          "name": "Yes",
+          "cultureValue": "হ্যাঁ",
+          "id": "Yes"
+        },
+        {
+          "name": "No",
+          "cultureValue": "না",
+          "id": "No"
+        }
+      ],
+      "isEnabled": true,
+      "viewType": "SingleSelectionView",
+      "id": "copd",
+      "family": "patientHealthHistory",
+      "isMandatory": true
+    },
+    {
+      "familyOrder": 5.0,
+      "viewType": "CardView",
+      "id": "qrCard",
+      "parentFamily": "bpLog",
+      "title": "Scan QR Code",
+      "titleCulture": "QR কোড স্ক্যান করুন"
+    },
+    {
+      "isEditable": true,
+      "viewType": "QRView",
+      "id": "qrCode",
+      "parentFamily": "bpLog",
+      "family": "qrCard",
+      "title": "Scan QR Code",
+      "isMandatory": true,
+      "titleCulture": "QR কোড স্ক্যান করুন"
     }
-  ]
-}
-', 'household_member_registration', NULL, true, false, NULL, NULL, '2024-02-13 11:30:07.740468+00', '2024-02-13 11:30:07.740468+00', '{COMMUNITY}'),
-	(16, '
+  ],
+  "time": 1.678841138701E12
+}', '2026-12-24 06:20:21.953602+00') ON CONFLICT DO NOTHING;
+
+
+--
+-- Data for Name: form_meta_backup_uhis3396; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.form_meta_backup_uhis3396 (id, form_type, form_input, backed_up_at) VALUES
+	(16, 'household_registration', '
 {
     "formLayout": [
         {
@@ -4928,8 +3536,704 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
         }
     ]
 }
-', 'household_registration', NULL, true, false, NULL, NULL, '2024-02-13 11:30:07.740468+00', '2024-02-13 11:30:07.740468+00', '{COMMUNITY}'),
-	(23, '
+', '2026-12-24 06:20:21.659398+00'),
+	(17, 'household_member_registration', '{
+  "formLayout": [
+    {
+      "familyOrder": 0,
+      "id": "bioData",
+      "title": "Bio Data",
+      "titleCulture": "ব্যক্তিগত তথ্য",
+      "viewType": "CardView"
+    },
+    {
+      "condition": [
+        {
+          "eqList": [
+            "nid","brn"
+          ],
+          "targetId": "national_id",
+          "visibility": "visible"
+        }
+      ],
+      "defaultValue": null,
+      "errorMessage": "Please select ID Type",
+      "cultureErrorMessage": "অনুগ্রহ করে আইডির ধরন নির্বাচন করুন",
+      "family": "bioData",
+      "fieldName": "idType",
+      "id": "id_type",
+      "isEditable": true,
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "optionsList": [
+        {
+          "id": "nid",
+          "name": "National ID",
+          "cultureValue": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)"
+        },
+        {
+          "id": "brn",
+          "name": "BRN",
+          "cultureValue": "জন্ম নিবন্ধন আইডি (Birth Reg ID) (<১৮ বছর)"
+        },
+        {
+          "id": "na",
+          "name": "Not Available",
+          "cultureValue": "জন্ম নিবন্ধন নম্বর"
+        }
+      ],
+      "title": "ID Type",
+      "titleCulture": "আইডির ধরন",
+      "orderId": 1,
+      "viewType": "Spinner",
+      "visibility": "visible"
+    },
+    {
+      "family": "bioData",
+      "fieldName": "National ID",
+      "hint": "Enter National ID",
+      "hintCulture": "জাতীয় পরিচয়পত্র নম্বর লিখুন",
+      "id": "national_id",
+      "inputType": 96,
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "orderId": 2,
+      "title": "National ID",
+      "titleCulture": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)",
+      "viewType": "EditText",
+      "visibility": "gone"
+    },
+    {
+      "family": "bioData",
+      "fieldName": "Name",
+      "hint": "Enter Name",
+      "hintCulture": "নাম লিখুন",
+      "id": "name",
+      "inputType": 96,
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "orderId": 3,
+      "title": "Name",
+      "titleCulture": "নাম",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "bioData",
+      "fieldName": "Mobile Number",
+      "hint": "Enter Mobile Number",
+      "hintCulture": "মোবাইল নম্বর লিখুন",
+      "id": "phone_number",
+      "inputType": 3,
+      "isEnabled": true,
+      "maxLength": 11,
+      "minLength": 1,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "orderId": 9,
+      "title": "Mobile Number",
+      "titleCulture": "মোবাইল নম্বর",
+      "viewType": "EditText",
+      "visibility": "visible",
+      "optionType": "phoneNumberWithoutCountryCode",
+      "startsWith": ["01"]
+    },
+    {
+      "disableFutureDate": true,
+      "family": "bioData",
+      "fieldName": "Age",
+      "id": "date_of_birth",
+      "isEnabled": true,
+      "maxAge": 130,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "isSummary": true,
+      "title": "Date of Birth",
+      "titleCulture": "জন্ম তারিখ",
+      "hint": "DD/MM/YYYY",
+      "hintCulture": "দিন/মাস/বছর",
+      "viewType": "AgeOrDob",
+      "orderId": 4,
+      "visibility": "visible"
+    },
+    {
+      "errorMessage": "Please select a valid option",
+      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক অপশন নির্বাচন করুন",
+      "family": "bioData",
+      "fieldName": "Gender",
+      "id": "gender",
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "isSummary": true,
+      "orderId": 5,
+      "optionsList": [
+        {
+          "name": "Male",
+          "cultureValue": "পুরুষ",
+          "id": "male"
+        },
+        {
+          "name": "Female",
+          "cultureValue": "মহিলা",
+          "id": "female"
+        },
+        {
+          "id": "Other",
+          "name": "Other",
+          "cultureValue": "অন্যান্য"
+        }
+      ],
+      "title": "Gender",
+      "titleCulture": "লিঙ্গ",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible"
+    },
+    {
+      "family": "bioData",
+      "id": "guardian",
+      "isEnabled": true,
+      "isMandatory": true,
+      "orderId": 6,
+      "title": "Guardian Name",
+      "titleCulture": "মাতা/ অভিভাবকের নাম",
+      "hint": "Drop down list of all registered members from the house",
+      "hintCulture": "ঘরের সকল নিবন্ধিত সদস্যদের ড্রপডাউন তালিকা",
+      "viewType": "Spinner",
+      "visibility": "gone",
+      "localDataCache": "guardian"
+    },
+    {
+      "errorMessage": "Please select a valid option",
+      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক অপশন নির্বাচন করুন",
+      "family": "bioData",
+      "fieldName": "Marital Status",
+      "id": "maritalStatus",
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "isSummary": true,
+      "orderId": 7,
+      "optionsList": [
+          {
+              "name": "Married",
+              "cultureValue": "বিবাহিত",
+              "id": "married"
+          },
+          {
+              "name": "Single",
+              "cultureValue": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত)",
+              "id": "single"
+          },
+          {
+              "id": "unmarried",
+              "name": "Unmarried",
+              "cultureValue": "অবিবাহিত"
+          }
+      ],
+      "title": "Marital Status",
+      "titleCulture": "বৈবাহিক অবস্থা",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible",
+      "isInfo": "visible",
+      "infoTitle": "Select single if (Separated/Divorced/Partner deceased)",
+      "infoTitleCulture": "একক (বিচ্ছিন্ন/বিবাহবিচ্ছেদ/সঙ্গী মৃত) হলে ''একক'' নির্বাচন করুন"
+    },
+    {
+      "errorMessage": "Please select a valid option",
+      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক অপশন নির্বাচন করুন",
+      "family": "bioData",
+      "fieldName": "Disability",
+      "id": "disability",
+      "isEnabled": true,
+      "isMandatory": true,
+      "isNeededDefault": true,
+      "isSummary": true,
+      "orderId": 8,
+      "optionsList": [
+          {
+              "name": "Present",
+              "cultureValue": "Present",
+              "id": "present"
+          },
+          {
+              "name": "Absent",
+              "cultureValue": "Absent",
+              "id": "absent"
+          }
+      ],
+      "title": "Disability",
+      "titleCulture": "বিকলাঙ্গতা",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible",
+      "isInfo": "visible",
+      "infoTitle": "Who has great difficulty or cannot see, hear, walk, climb, do things independently",
+      "infoTitleCulture": "যার খুব অসুবিধা হয় অথবা সে স্বাধীনভাবে দেখতে, শুনতে, হাঁটতে, আরোহণ করতে, কিছু করতে পারে না"
+    },
+    
+    {
+      "family": "bioData",
+      "fieldName": "Is Household Head",
+      "id": "is_house_hold_head",
+      "isEnabled": true,
+      "isMandatory": false,
+      "isNeededDefault": true,
+      "orderId": 10,
+      "title": "Is Household Head",
+      "titleCulture": "পরিবারের প্রধান কি না",
+      "viewType": "CheckBox",
+      "visibility": "gone"
+    }
+  ]
+}
+', '2026-12-24 06:20:21.659398+00'),
+	(21, 'pncChild', '
+{
+    "formLayout":
+    [
+        {
+            "familyOrder": 0,
+            "id": "pncChild",
+            "orderId": 1,
+            "title": "Child Details",
+            "titleCulture": "",
+            "viewType": "CardView"
+        },
+        {
+            "family": "pncChild",
+            "id": "congenitalDefect",
+            "fieldName": "Congenital defect",
+            "condition":
+            [],
+            "orderId": 2,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "Does the child have any congenital defect?",
+            "titleCulture": "শিশুর কি কোনো জন্মগত ত্রুটি আছে কিনা?",
+            "visibility": "visible"
+        },
+        {
+            "family": "pncChild",
+            "id": "weight",
+            "fieldName": "Weight",
+            "orderId": 3,
+            "hint": "",
+            "hintCulture": "",
+            "inputType": 8192,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "errorMessage": "Please select a valid option",
+            "title": "Weight",
+            "titleCulture": "ওজন (কেজি)",
+            "viewType": "EditText",
+            "visibility": "visible"
+        },
+        {
+            "family": "pncChild",
+            "id": "childFeedLast24Hrs",
+            "fieldName": "What was fed in the last 24 hours",
+            "orderId": 4,
+            "viewType": "DialogCheckbox",
+            "localDataCache": "childFeedLast24Hrs",
+            "isEnabled": true,
+            "isMandatory": true,
+            "hint": "Food",
+            "isNeededDefault": true,
+            "errorMessage": "Please select a valid option",
+            "title": "What was the child fed in the last 24 hours?",
+            "titleCulture": "গত ২৪ ঘন্টায় শিশুকে কি কি খাওয়ানো হয়েছে?",
+            "visibility": "visible",
+            "isSummary": true,
+            "condition":
+            [
+                {
+                    "eq": "other",
+                    "targetId": "otherChildFeed",
+                    "visibility": "visible"
+                }
+            ]
+        },
+        {
+            "family": "pncChild",
+            "id": "otherChildFeed",
+            "fieldName": "Other Feed",
+            "errorMessage": "Please enter a valid value",
+            "hint": "Enter Other Feed",
+            "hintCulture": "",
+            "inputType": 96,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "isNotDefault": false,
+            "orderId": 5,
+            "isSummary": true,
+            "title": "Other Feed",
+            "titleCulture": "Other Feed",
+            "viewType": "EditText",
+            "isInfo": "gone",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "hrsBreastFed",
+            "fieldName": "Breast feed after birth in hrs",
+            "orderId": 6,
+            "hint": "",
+            "hintCulture": "",
+            "inputType": 2,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "isSummary": true,
+            "errorMessage": "Please select a valid option",
+            "title": "Within how many hours after birth was breastfed?",
+            "titleCulture": "প্রসবের কত ঘণ্টার মধ্যে মায়ের বুকের দুধ খাওয়ানো হয়েছে?",
+            "viewType": "EditText",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "monthAdditionalFeedGiven",
+            "fieldName": "Additional food started month",
+            "orderId": 7,
+            "hint": "",
+            "hintCulture": "",
+            "inputType": 2,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "7",
+                    "name": "7 Months",
+                    "cultureValue": "৭ মাসে"
+                },
+                {
+                    "id": "8",
+                    "name": "8 Months",
+                    "cultureValue": "৮ মাসে"
+                },
+                {
+                    "id": "9",
+                    "name": "9 Months",
+                    "cultureValue": "৯ মাসে"
+                }
+            ],
+            "readOnly": true,
+            "errorMessage": "Please select a valid option",
+            "title": "At what month was additional food started?",
+            "titleCulture": "শিশুকে  বাড়তি খাবার কত মাসে শুরু করা হয়েছে?",
+            "viewType": "Spinner",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "childBreastFeeding",
+            "fieldName": "Breast feeding",
+            "orderId": 8,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "Is the child breastfeeding?",
+            "titleCulture": " শিশু মায়ের বুকের দুধ খাচ্ছে কি না?",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "additionalFood24Hrs",
+            "fieldName": "Additional Food in 24 Hrs",
+            "orderId": 9,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "In the past 24 hours, was the child given additional food?",
+            "titleCulture": "গত ২৪ ঘন্টায় শিশুকে কোনো বাড়তি খাবার দেওয়া হয়েছে কি?",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "receivedVaccine",
+            "fieldName": "Received vaccines",
+            "orderId": 10,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "Has the child received vaccines?",
+            "titleCulture": "শিশু টিকা নিয়েছে কি না?",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "dewormingMedicine",
+            "fieldName": "Deworming medication",
+            "orderId": 11,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "Has the child taken deworming medicine?",
+            "titleCulture": "শিশু  কৃমিনাশক ওষুধ খেয়েছি কি?",
+            "visibility": "gone"
+        },
+        {
+            "family": "pncChild",
+            "id": "anyIllness",
+            "fieldName": "Illness/Complications",
+            "condition":
+            [
+                {
+                    "eq": "yes",
+                    "targetId": "childIllnessType",
+                    "visibility": "visible"
+                },
+                {
+                    "eq": "yes",
+                    "targetId": "childReferral",
+                    "visibility": "visible"
+                },
+                {
+                    "eq": "no",
+                    "targetId": "childReferralFacilityType",
+                    "visibility": "gone"
+                }
+            ],
+            "orderId": 12,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "Any Illness/Complications",
+            "titleCulture": "কোনো রোগ বা জটিলতা আছে কি?",
+            "visibility": "visible"
+        },
+        {
+            "family": "pncChild",
+            "id": "childIllnessType",
+            "fieldName": "Specify Complications",
+            "orderId": 13,
+            "viewType": "DialogCheckbox",
+            "localDataCache": "childIllnessType",
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "errorMessage": "Please select a valid option",
+            "title": "If any complication, specify",
+            "titleCulture": "কোনো জটিলতা থাকলে লিখুন",
+            "isInfo": "gone",
+            "visibility": "gone",
+            "isSummary": true,
+            "condition":
+            []
+        },
+        {
+            "family": "pncChild",
+            "id": "childReferral",
+            "fieldName": "Referred",
+            "condition":
+            [
+                {
+                    "eq": "yes",
+                    "targetId": "childReferralFacilityType",
+                    "visibility": "visible"
+                }
+            ],
+            "orderId": 14,
+            "isEnabled": true,
+            "isMandatory": true,
+            "isNeededDefault": true,
+            "viewType": "SingleSelectionView",
+            "errorMessage": "Please select a valid option",
+            "isSummary": true,
+            "optionsList":
+            [
+                {
+                    "id": "yes",
+                    "name": "Yes",
+                    "cultureValue": "হ্যাঁ"
+                },
+                {
+                    "id": "no",
+                    "name": "No",
+                    "cultureValue": "না"
+                }
+            ],
+            "optionType": "boolean",
+            "readOnly": true,
+            "title": "Has referral been made?",
+            "titleCulture": "রেফারেল করা হয়েছে কিনা?",
+            "visibility": "gone"
+        },
+        {
+            "condition":
+            [],
+            "defaultValue": null,
+            "errorMessage": "Please select Referral Facility",
+            "cultureErrorMessage": "অনুগ্রহ করে রেফারেল সুবিধার ধরন নির্বাচন করুন",
+            "family": "pncChild",
+            "fieldName": "Referral place",
+            "id": "childReferralFacilityType",
+            "isEditable": true,
+            "isEnabled": true,
+            "isMandatory": false,
+            "isNeededDefault": true,
+            "isSummary": true,
+            "orderId": 15,
+            "optionsList":
+            [
+                {
+                    "id": "medicalCollegeHospital",
+                    "name": "Medical College Hospital",
+                    "cultureValue": "মেডিকেল কলেজ হাসপাতাল"
+                },
+                {
+                    "id": "governmentHospital",
+                    "name": "Government Hospital",
+                    "cultureValue": "সরকারি হাসপাতাল"
+                },
+                {
+                    "id": "upazilaHealthComplex",
+                    "name": "Upazila Health Complex",
+                    "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"
+                },
+                {
+                    "id": "privateHospital",
+                    "name": "Private Hospital/Clinic",
+                    "cultureValue": "বেসরকারি হাসপাতাল/ক্লিনিক"
+                },
+                {
+                    "id": "hwc",
+                    "name": "Health & Family Welfare Center",
+                    "cultureValue": "স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"
+                },
+                {
+                    "id": "communityClinic",
+                    "name": "Community Clinic",
+                    "cultureValue": "কমিউনিটি ক্লিনিক"
+                }
+            ],
+            "title": "Referral place",
+            "titleCulture": "রেফারেলের স্থান",
+            "viewType": "Spinner",
+            "visibility": "gone"
+        }
+    ],
+    "time": 1772173111827
+}
+', '2026-12-24 06:20:21.659398+00'),
+	(23, 'anc', '
 {
   "formLayout": [
     {
@@ -6110,374 +5414,1823 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
     }
   ]
 }
-', 'anc', 4, true, false, NULL, NULL, '2024-03-07 10:44:17.226369+00', '2024-03-07 10:44:17.226369+00', '{COMMUNITY}'),
-	(21, '
-{
+', '2026-12-24 06:20:21.659398+00'),
+	(24, 'pncMother', '{
+  "formLayout": [
+    {
+      "familyOrder": 1,
+      "id": "pregnancyHistory",
+      "title": "Pregnancy History",
+      "titleCulture": "গর্ভাবস্থার ইতিহাস",
+      "viewType": "CardView",
+      "visibility": "gone"
+    },
+    {
+      "family": "pregnancyHistory",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "gravida",
+      "inputType": 2,
+      "isEnabled": true,
+      "isMandatory": true,
+      "minValue": 1,
+      "orderId": 0,
+      "title": "Gravida",
+      "titleCulture": "সর্বমোট গর্ভসংখ্যা (এই গর্ভ সহ)",
+      "viewType": "EditText",
+      "visibility": "gone"
+    },
+    {
+      "family": "pregnancyHistory",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "parity",
+      "infoTitle": "Includes current pregnancy outcome",
+      "infoTitleCulture": "প্রথম PNC ভিজিটের সময় ধারণকৃত",
+      "inputType": 2,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": true,
+      "minValue": 1,
+      "orderId": 1,
+      "title": "Parity (Number of Total Births)",
+      "titleCulture": "জন্ম সংখ্যা (মোট সন্তান জন্মদানের সংখ্যা)",
+      "viewType": "EditText",
+      "visibility": "gone"
+    },
+    {
+      "family": "pregnancyHistory",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "livingChildren",
+      "infoTitle": "Includes current pregnancy outcome-newborn",
+      "infoTitleCulture": "বর্তমান গর্ভাবস্থার ফলাফল অন্তর্ভুক্ত",
+      "inputType": 2,
+      "isEnabled": true,
+      "isMandatory": true,
+      "minValue": 1,
+      "orderId": 2,
+      "title": "Number of Living Children",
+      "titleCulture": "জীবিত সন্তান সংখ্যা",
+      "viewType": "EditText",
+      "visibility": "gone"
+    },
+    {
+      "familyOrder": 2,
+      "id": "maternalHealthAssessment",
+      "title": "Maternal Health Assessment",
+      "titleCulture": "মাতৃস্বাস্থ্য মূল্যায়ন",
+      "viewType": "CardView",
+      "visibility": "visible"
+    },
+    {
+      "applyDecimalFilter": true,
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "temperature",
+      "infoTitle": "0 – If temperature could not be measured",
+      "infoTitleCulture": "0 – যদি তাপমাত্রা পরিমাপ করা না যায়",
+      "inputType": 8192,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": true,
+      "minValue": 0,
+      "orderId": 0,
+      "title": "Temperature",
+      "titleCulture": "তাপমাত্রা (ফারেনহাইট)",
+      "unitMeasurement": "°F",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "pulse",
+      "inputType": 3,
+      "isEnabled": true,
+      "isMandatory": true,
+      "orderId": 1,
+      "title": "Pulse",
+      "titleCulture": "নাড়ির গতি (প্রতি মিনিটে)",
+      "unitMeasurement": "per minute",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "applyDecimalFilter": true,
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "weight",
+      "infoTitle": "0 – If the weight could not be measured",
+      "infoTitleCulture": "0 – যদি ওজন পরিমাপ করা না যায়",
+      "inputType": 8192,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": true,
+      "minValue": 0,
+      "orderId": 2,
+      "title": "Weight",
+      "titleCulture": "ওজন(কেজি)",
+      "unitMeasurement": "kg",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "htnPatient",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 3,
+      "title": "Known HTN Patient",
+      "titleCulture": "আগে থেকেই উচ্চ রক্তচাপ আছে কিনা?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "eclampsia",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 4,
+      "title": "Had Pre-eclampsia/ Eclampsia during current pregnancy",
+      "titleCulture": "বর্তমান গর্ভাবস্থায় প্রি-এক্ল্যাম্পসিয়া / এক্ল্যাম্পসিয়া ছিল কি না?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "onTreatmentHtnEclampsia",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 5,
+      "title": "On treatment for HTN/ Pre-eclampsia/ Eclampsia",
+      "titleCulture": "উচ্চ রক্তচাপের /  প্রি-এক্ল্যাম্পসিয়া / এক্ল্যাম্পসিয়া চিকিৎসা নিচ্ছেন কি না?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "bloodPressure",
+      "isEnabled": true,
+      "isMandatory": false,
+      "orderId": 6,
+      "title": "Blood Pressure",
+      "titleCulture": "রক্তচাপ",
+      "viewType": "TextLabel",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "systolic",
+      "infoTitle": "0 –If BP could not be measured",
+      "infoTitleCulture": "0 – যদি রক্তচাপ পরিমাপ করা না যায়",
+      "inputType": 3,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": true,
+      "maxLength": 3,
+      "orderId": 7,
+      "title": "Systolic",
+      "titleCulture": "সিস্টোলিক",
+      "unitMeasurement": "mmHg",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "diastolic",
+      "infoTitle": "0 –If BP could not be measured",
+      "infoTitleCulture": "0 – যদি রক্তচাপ পরিমাপ করা না যায়",
+      "inputType": 3,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": true,
+      "maxLength": 3,
+      "orderId": 8,
+      "title": "Diastolic",
+      "titleCulture": "ডায়াস্টোলিক",
+      "unitMeasurement": "mmHg",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "edema",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "present",
+          "name": "Present"
+        },
+        {
+          "cultureValue": "না",
+          "id": "absent",
+          "name": "Absent"
+        }
+      ],
+      "orderId": 9,
+      "title": "Edema",
+      "titleCulture": "ইডিমা",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "urinaryAlbumin",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "১।হ্যাঁ",
+          "id": "Present",
+          "name": "Present"
+        },
+        {
+          "cultureValue": "২। না",
+          "id": "Absent",
+          "name": "Absent"
+        },
+        {
+          "cultureValue": "N/A",
+          "id": "NA",
+          "name": "N/A"
+        }
+      ],
+      "orderId": 10,
+      "title": "Urinary Albumin",
+      "titleCulture": "প্রস্রাব পরীক্ষায় অ্যালবুমিন আছে কি না?",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "urinaryBilirubin",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "present",
+          "name": "Present"
+        },
+        {
+          "cultureValue": "না",
+          "id": "absent",
+          "name": "Absent"
+        },
+        {
+          "cultureValue": "N/A",
+          "id": "na",
+          "name": "N/A"
+        }
+      ],
+      "orderId": 11,
+      "title": "Urinary Bilirubin",
+      "titleCulture": "প্রস্রাব পরীক্ষায় বিলিরুবিন আছে কি না?",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible"
+    },
+    {
+      "applyDecimalFilter": true,
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "hemoglobin",
+      "infoTitle": "0 – If Hb could not be measured",
+      "infoTitleCulture": "0 – যদি হিমোগ্লোবিন (Hb) পরিমাপ করা না যায়",
+      "inputType": 8192,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": false,
+      "minValue": 0,
+      "orderId": 12,
+      "title": "Hemoglobin (Hb)",
+      "titleCulture": "হিমোগ্লোবিন (Hb)- রক্ত পরীক্ষা",
+      "unitMeasurement": "g/dL",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "dmPatient",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 13,
+      "title": "Known DM patient",
+      "titleCulture": "আগে থেকেই ডায়াবেটিস আছে কিনা?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "gdmPatient",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 14,
+      "title": "Known GDM patient",
+      "titleCulture": "গর্ভকালীন/  গর্ভাবস্থায় ডায়াবেটিস ছিল কিনা?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "onTreatmentDmGdm",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 15,
+      "title": "On treatment for DM/GDM",
+      "titleCulture": "ডায়াবেটিস / গর্ভকালীন ডায়াবেটিসের চিকিৎসা নিচ্ছেন কি না?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "condition": [
+        {
+          "eq": "random",
+          "targetId": "randomBloodSugar",
+          "visibility": "visible"
+        },
+        {
+          "eq": "fasting",
+          "targetId": "fastingBloodSugar",
+          "visibility": "visible"
+        }
+      ],
+      "family": "maternalHealthAssessment",
+      "id": "bloodSugar",
+      "isEnabled": true,
+      "isMandatory": false,
+      "optionsList": [
+        {
+          "cultureValue": "ফাস্টিং",
+          "id": "fasting",
+          "name": "Fasting"
+        },
+        {
+          "cultureValue": "বা র‍্যান্ডম",
+          "id": "random",
+          "name": "Random"
+        }
+      ],
+      "orderId": 16,
+      "title": "Blood Sugar",
+      "titleCulture": "প্রস্রাব পরীক্ষায় বিলিরুবিন আছে কি না?",
+      "viewType": "SingleSelectionView",
+      "visibility": "visible"
+    },
+    {
+      "applyDecimalFilter": true,
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "fastingBloodSugar",
+      "infoTitle": "0 –If  Blood sugar could not be measured",
+      "infoTitleCulture": "0 – যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়",
+      "inputType": 8192,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": false,
+      "minValue": 0,
+      "orderId": 17,
+      "title": "Fasting",
+      "titleCulture": "ফাস্টিং",
+      "unitMeasurement": "mmol/L",
+      "viewType": "EditText",
+      "visibility": "gone"
+    },
+    {
+      "applyDecimalFilter": true,
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "randomBloodSugar",
+      "infoTitle": "0 –If  Blood sugar could not be measured",
+      "infoTitleCulture": "0 – যদি রক্তের গ্লুকোজ পরিমাপ করা না যায়",
+      "inputType": 8192,
+      "isEnabled": true,
+      "isInfo": "visible",
+      "isMandatory": false,
+      "minValue": 0,
+      "orderId": 18,
+      "title": "Random",
+      "titleCulture": "বা র‍্যান্ডম",
+      "unitMeasurement": "mmol/L",
+      "viewType": "EditText",
+      "visibility": "gone"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "Danger signs",
+      "hintCulture": "বিপদ চিহ্ন",
+      "id": "postpartumDangerSigns",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "অতিরিক্ত রক্তক্ষরণ (৩০ মিনিটে ২টা প্যাড ভিজে যাচ্ছে )",
+          "displayOrder": 1,
+          "id": 1,
+          "name": "Heavy bleeding",
+          "type": "postpartumDangerSigns",
+          "value": "heavyBleeding"
+        },
+        {
+          "cultureValue": "দুর্গন্ধযুক্ত স্রাব",
+          "displayOrder": 2,
+          "id": 2,
+          "name": "Foul-smelling discharge",
+          "type": "postpartumDangerSigns",
+          "value": "foulSmellingDischarge"
+        },
+        {
+          "cultureValue": "তীব্র তল পেটের/ তল পেটের ব্যথা",
+          "displayOrder": 3,
+          "id": 3,
+          "name": "Severe abdominal pain",
+          "type": "postpartumDangerSigns",
+          "value": "severeAbdominalPain"
+        },
+        {
+          "cultureValue": "তীব্র মাথাব্যথা / দৃষ্টি সমস্যা / খিঁচুনি",
+          "displayOrder": 4,
+          "id": 4,
+          "name": "Severe headache/vision/convulsions",
+          "type": "postpartumDangerSigns",
+          "value": "severeHeadacheVisionConvulsions"
+        },
+        {
+          "cultureValue": "পারিনিয়াল ক্ষতের স্রাব/ পেরিনিয়াম টিয়ার/ ছেঁড়া",
+          "displayOrder": 5,
+          "id": 5,
+          "name": "Perineal wound discharge",
+          "type": "postpartumDangerSigns",
+          "value": "perinealWoundDischarge"
+        },
+        {
+          "cultureValue": "স্তনের ব্যথা বা ফোলা সহ জ্বর",
+          "displayOrder": 6,
+          "id": 6,
+          "name": "Breast pain/swelling with fever",
+          "type": "postpartumDangerSigns",
+          "value": "breastPainSwellingFever"
+        },
+        {
+          "cultureValue": "কোনোটিই নেই",
+          "displayOrder": 7,
+          "id": 7,
+          "name": "None",
+          "type": "postpartumDangerSigns",
+          "value": "none"
+        },
+        {
+          "cultureValue": "কোনোটিই নেই",
+          "displayOrder": 8,
+          "id": 8,
+          "name": "Other",
+          "type": "postpartumDangerSigns",
+          "value": "other"
+        }
+      ],
+      "orderId": 19,
+      "title": "Danger Signs present",
+      "titleCulture": "প্রসবের পর কোনো জটিলতা আছে কি?",
+      "viewType": "DialogCheckbox",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "vitaminAConsumed",
+      "isEnabled": true,
+      "isMandatory": true,
+      "optionsList": [
+        {
+          "cultureValue": "হ্যাঁ",
+          "id": "yes",
+          "name": "Yes"
+        },
+        {
+          "cultureValue": "না",
+          "id": "no",
+          "name": "No"
+        }
+      ],
+      "orderId": 20,
+      "title": "Vitamin A capsule consumed",
+      "titleCulture": "ভিটামিন এ ক্যাপসুল দেয়া হয়েছে কিনা?",
+      "viewType": "RadioGroup",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "ifaTablets",
+      "isEnabled": false,
+      "orderId": 21,
+      "title": "IFA tables",
+      "titleCulture": "কতটি আয়রন বড়ি খেয়েছেন?",
+      "viewType": "TextLabel",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "ifaTabletsConsumed",
+      "inputType": 3,
+      "isEnabled": true,
+      "isMandatory": true,
+      "minValue": 0,
+      "orderId": 22,
+      "title": "Total Consumed till now",
+      "titleCulture": "এ পর্যন্ত মোট সেবন",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "ifaTabletsProvided",
+      "inputType": 3,
+      "isEnabled": true,
+      "isMandatory": true,
+      "minValue": 0,
+      "orderId": 23,
+      "title": "Provided",
+      "titleCulture": "প্রদত্ত ঔষধ / সাপ্লিমেন্ট",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "id": "calciumTablets",
+      "isEnabled": false,
+      "orderId": 24,
+      "title": "Calcium tablets",
+      "titleCulture": "কতটি ক্যালসিয়াম বড়ি খেয়েছেন?",
+      "viewType": "TextLabel",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "calciumTabletsConsumed",
+      "inputType": 3,
+      "isEnabled": true,
+      "isMandatory": true,
+      "minValue": 0,
+      "orderId": 25,
+      "title": "Total Consumed till now",
+      "titleCulture": "এ পর্যন্ত মোট সেবন",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "family": "maternalHealthAssessment",
+      "hint": "[Enter number]",
+      "hintCulture": "[সংখ্যা লিখুন]",
+      "id": "calciumTabletsProvided",
+      "inputType": 3,
+      "isEnabled": true,
+      "isMandatory": true,
+      "minValue": 0,
+      "orderId": 26,
+      "title": "Provided",
+      "titleCulture": "প্রদত্ত ঔষধ / সাপ্লিমেন্ট",
+      "viewType": "EditText",
+      "visibility": "visible"
+    },
+    {
+      "familyOrder": 3,
+      "id": "postpartumContraception",
+      "title": "Postpartum Contraception",
+      "titleCulture": "প্রসব পরবর্তী পরিবার পরিকল্পনা পদ্ধতির ব্যবহার",
+      "viewType": "CardView"
+    },
+    {
+      "family": "postpartumContraception",
+      "id": "familyPlanningMethods",
+      "isEnabled": true,
+      "isMandatory": true,
+      "localDataCache": "familyPlanningMethods",
+      "optionsList": [
+        {
+          "cultureValue": "পিল",
+          "id": "pills",
+          "name": "Pills"
+        },
+        {
+          "cultureValue": "ইঞ্জেকশান",
+          "id": "injectables",
+          "name": "Injectables"
+        },
+        {
+          "cultureValue": "নরপ্লান্ট",
+          "id": "implant",
+          "name": "Implant"
+        },
+        {
+          "cultureValue": "আই ইউ ডি  (গর্ভনিরোধক যন্ত্র)",
+          "id": "iud",
+          "name": "IUD"
+        },
+        {
+          "cultureValue": "কন্ডম",
+          "id": "condoms",
+          "name": "Condoms"
+        },
+        {
+          "cultureValue": "মহিলা বন্ধ্যাকরণ",
+          "id": "sterilizationFemale",
+          "name": "Sterilization (F)"
+        },
+        {
+          "cultureValue": "পুরুষ বন্ধ্যাকরণ",
+          "id": "sterilizationMale",
+          "name": "Sterilization (M)"
+        },
+        {
+          "cultureValue": "কোনোটি নয়",
+          "id": "none",
+          "name": "None"
+        }
+      ],
+      "orderId": 0,
+      "title": "Modern Family planning method being used",
+      "titleCulture": "কোন ধরনের পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করছেন?",
+      "viewType": "Spinner",
+      "visibility": "visible"
+    },
+    {
+      "familyOrder": 4,
+      "id": "counselling",
+      "isSummary": true,
+      "title": "COUNSELING & EDUCATION",
+      "titleCulture": "পরামর্শ",
+      "viewType": "CardView",
+      "visibility": "gone"
+    },
+    {
+      "family": "counselling",
+      "id": "counsellingMotherCare",
+      "isSummary": true,
+      "orderId": 1,
+      "title": "Care of the Mother",
+      "titleCulture": "মায়ের যত্ন",
+      "viewType": "TextLabel",
+      "visibility": "gone"
+    },
+    {
+      "family": "counselling",
+      "id": "motherCare",
+      "instructions": [
+        "Using the health worker job aid, provide counseling to the mother on postnatal care, danger signs, and family planning"
+      ],
+      "instructionsCulture": [
+        "স্বাস্থ্যকর্মী কর্মসহায়িকা ব্যবহার করে প্রসব পরবর্তী  মায়ের যত্ন, বিপদচিহ্ন, ও পরিবার পরিকল্পনা নিয়ে পরামর্শ দিন।"
+      ],
+      "isSummary": true,
+      "orderId": 2,
+      "title": "Postnatal Care of the Mother",
+      "titleCulture": "সব পরবর্তী মায়ের পরিচর্যাঃ",
+      "viewType": "Instruction",
+      "visibility": "gone"
+    },
+    {
+      "family": "counselling",
+      "id": "newbornCare",
+      "instructions": [
+        "Using the health worker job aid, provide counseling on essential newborn care, exclusive breastfeeding for the first 6 months, and how to recognize newborn danger signs."
+      ],
+      "instructionsCulture": [
+        "স্বাস্থ্যকর্মী কর্মসহায়িকা ব্যবহার করে নবজাতকের প্রাথমিক যত্ন, ৬ মাস পর্যন্ত শুধুমাত্র মায়ের বুকের দুধ খাওয়ানো এবং নবজাতকের বিপদসংকেত চিনতে পরামর্শ দিন।"
+      ],
+      "isSummary": true,
+      "orderId": 3,
+      "title": "Newborn Care",
+      "titleCulture": "নবজাতকের যত্ন",
+      "viewType": "Instruction",
+      "visibility": "gone"
+    },
+    {
+      "errorMessage": "Please select a valid option",
+      "family": "summary",
+      "fieldName": "Referral Facility",
+      "id": "referralFacility",
+      "isMandatory": false,
+      "isSummary": true,
+      "optionsList": [
+        {
+          "cultureValue": "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র",
+          "id": "uhfwc",
+          "name": "UHFWC (Union health and family welfare center)"
+        },
+        {
+          "cultureValue": "মাতৃ ও শিশু কল্যাণ কেন্দ্র",
+          "id": "mcwc",
+          "name": "MCWC (Mother and Child Welfare Center)"
+        },
+        {
+          "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স",
+          "id": "uhc",
+          "name": "UHC (Upazila Health complex)"
+        },
+        {
+          "cultureValue": "জেলা সদর হাসপাতাল",
+          "id": "districtHospital",
+          "name": "District Hospital"
+        },
+        {
+          "cultureValue": "মেডিকেল কলেজ হাসপাতাল",
+          "id": "medicalCollegeHospital",
+          "name": "Medical College Hospital"
+        }
+      ],
+      "orderId": 0,
+      "title": "Referral Facility",
+      "titleCulture": "রেফারেল স্বাস্থ্যসেবা কেন্দ্র",
+      "viewType": "Spinner",
+      "visibility": "gone"
+    }
+  ]
+}', '2026-12-24 06:20:21.659398+00'),
+	(25, 'ncd', '{"time": 1678841138701, "formLayout": [{"id": "symptomsLog", "title": "Symptoms", "viewType": "CardView", "familyOrder": 1.0, "titleCulture": "লক্ষণ"}, {"id": "hasSymptoms", "title": "Has the Patient had any symptoms since the last follow up?", "family": "symptomsLog", "orderId": 0.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "ncdSymptoms", "visibility": "visible"}, {"eq": "No", "targetId": "newWorseningSymptoms", "visibility": "gone"}], "fieldName": "Has the Patient had any symptoms since the last follow up?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "শেষ ফলোআপের পর থেকে রোগীর কি কোনও লক্ষণ দেখা দিয়েছে?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "ncdSymptoms", "title": "Select Symptoms", "family": "symptomsLog", "orderId": 1.0, "viewType": "DialogCheckbox", "condition": [], "fieldName": "Select Symptoms", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [], "errorMessage": "Please select the symptoms", "titleCulture": "লক্ষণ নির্বাচন করুন", "isNeededDefault": true}, {"id": "newWorseningSymptoms", "hint": "Type your comments", "title": "Any new or worsening symptoms", "family": "symptomsLog", "orderId": 1.0, "viewType": "EditText", "condition": [], "fieldName": "Any new or worsening symptoms", "inputType": 96.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "আপনার মন্তব্য লিখুন", "isMandatory": true, "errorMessage": "Please enter valid comments", "isNotDefault": false, "titleCulture": "নতুন বা আগের তুলনায় বেড়ে যাওয়া উপসর্গ", "onlyAlphabets": true, "isNeededDefault": true, "নতুন বা খারাপ লক্ষণ": "নতুন বা খারাপ লক্ষণ"}, {"id": "compliance", "title": "Are you taking medication regularly?", "family": "symptomsLog", "orderId": 2.0, "viewType": "Spinner", "fieldName": "Are you taking medication regularly?", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "titleSummary": "Medication Adherence", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন", "titleSummaryCulture": "ঔষধ আনুগত্য"}, {"id": "bpLog", "title": "Blood Pressure & Vitals", "viewType": "CardView", "familyOrder": 2.0, "titleCulture": "রক্তচাপের গুরুত্বপূর্ণ উপাদান", "isDefaultVisible": true}, {"id": "height", "hint": "Enter Height", "title": "Height (in cm)", "family": "bpLog", "maxValue": 300.0, "minValue": 50.0, "viewType": "EditText", "condition": [], "fieldName": "Height", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "উচ্চতা লিখুন", "isMandatory": true, "errorMessage": "Height is required and must be in a range from 50 to 300", "isNotDefault": true, "titleCulture": "উচ্চতা (সেন্টিমিটারে)", "isNeededDefault": true, "cultureErrorMessage": "উচ্চতা প্রয়োজন এবং ৫০ থেকে ১০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "weight", "hint": "Enter Weight", "title": "Weight (in kg)", "family": "bpLog", "maxValue": 400.0, "minValue": 10.0, "viewType": "EditText", "condition": [], "fieldName": "Weight (in kg)", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "ওজন লিখুন", "isMandatory": true, "errorMessage": "Weight is required and must be in a range from 10 to 400", "titleCulture": "ওজন (কিলোগ্রামে)", "isNeededDefault": true, "cultureErrorMessage": "ওজন প্রয়োজন এবং ৫০ থেকে ১০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "bmi", "title": "BMI", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "titleCulture": "বিএমআই"}, {"id": "bpLogDetails", "title": "Blood Pressure", "family": "bpLog", "maxValue": 300.0, "minValue": 30.0, "viewType": "BP", "fieldName": "Blood Pressure", "isEnabled": true, "isSummary": true, "maxLength": 3.0, "totalCount": 3.0, "visibility": "visible", "isMandatory": true, "errorMessage": "Please enter a blood pressure value", "instructions": ["Ensure participant has rested for at least 5 minutes before capturing readings.", "Ensure participant is sitting calmly on a chair/stool with their feet flat on the floor, their back upright and supported.", "Rest the participant''s arm on a flat surface at heart level.", "Place the bottom of the cuff above the bend of the elbow.", "Take at least 2 readings (on separate arms of the participant) with a gap/break of 1 minute between the two readings and record both results."], "titleCulture": "রক্তচাপ", "titleSummary": "Average Blood Pressure", "pulseMaxValue": 300.0, "pulseMinValue": 35.0, "mandatoryCount": 1.0, "isNeededDefault": true, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের ভ্যালু লিখুন", "instructionsCulture": ["নিশ্চিত করুন যে অংশগ্রহণকারী রিডিং ক্যাপচার করার আগে কমপক্ষে 5 মিনিটের জন্য বিশ্রাম নিয়েছে।", "নিশ্চিত করুন যে অংশগ্রহণকারী একটি চেয়ার/স্টুলে তাদের পা মেঝেতে সমতল রেখে শান্তভাবে বসে আছে এবং তাদের পিঠ সোজা এবং সমর্থিত।", "হার্ট লেভেলে সমতল পৃষ্ঠে অংশগ্রহণকারীর বাহু বিশ্রাম করুন।", "কাফের নীচের অংশটি কনুইয়ের বাঁকের উপরে রাখুন।", "দুটি রিডিংয়ের মধ্যে 1 মিনিটের ব্যবধান/ব্রেক সহ কমপক্ষে 2টি রিডিং নিন (অংশগ্রহণকারীর পৃথক বাহুতে) এবং উভয় ফলাফল রেকর্ড করুন।"], "titleSummaryCulture": "গড় রক্তচাপ"}, {"id": "isRegularSmoker", "title": "Are you a regular smoker or have you been a regular smoker in the past 12 months?", "family": "bpLog", "viewType": "SingleSelectionView", "condition": [], "fieldName": "Are you a regular smoker or have you been a regular smoker in the past 12 months?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": true, "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": false, "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা আপনি গত ১২ বছরে নিয়মিত ধূমপায়ী ছিলেন?", "isNeededDefault": true, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "cvdRisk", "title": "CVD Risk", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "visibility": "gone", "titleCulture": "সিভিডি ঝুঁকি"}, {"id": "glucoseLog", "title": "Blood Glucose", "viewType": "CardView", "familyOrder": 3.0, "titleCulture": "ব্লাড গ্লুকোজ", "isDefaultVisible": true}, {"id": "glucoseType", "title": "Name of Investigation", "family": "glucoseLog", "orderId": 1.0, "viewType": "Spinner", "condition": [{"eqList": ["fbs", "rbs"], "targetId": "glucose", "visibility": "visible"}], "fieldName": "Name of Investigation", "isEnabled": true, "isSummary": false, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "fbs", "name": "FBS (Before Meal)", "cultureValue": "এফবিএস (খালি পেটে)"}, {"id": "rbs", "name": "RBS (After Meal)", "cultureValue": "আরবিএস (ভরা পেটে)"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "পরীক্ষার নাম", "isNeededDefault": false, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glucose", "hint": "Enter Glucose Reading", "title": "Blood Glucose", "family": "glucoseLog", "maxValue": 33.0, "minValue": 0.6, "viewType": "EditText", "condition": [], "fieldName": "Blood Glucose", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "গ্লুকোজ রিডিং লিখুন", "isMandatory": true, "errorMessage": "Please select a valid option", "titleCulture": "ব্লাড গ্লুকোজ", "unitMeasurement": "mmol/L", "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "hba1c", "hint": "Enter HbA1c Reading", "title": "HbA1c", "family": "glucoseLog", "maxValue": 50.0, "minValue": 1.0, "viewType": "EditText", "condition": [], "fieldName": "HbA1c", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "visible", "hintCulture": "HbA1c রিডিং লিখুন", "isMandatory": false, "errorMessage": "", "titleCulture": "HbA1c", "unitMeasurement": "%"}]}', '2026-12-24 06:20:21.659398+00'),
+	(26, 'eye_care', '{"time": 1678841138701, "formLayout": [{"id": "eyeCare", "title": "Eye Care", "viewType": "CardView", "familyOrder": 8.0, "titleCulture": "চোখ পরীক্ষা", "isDefaultVisible": true}, {"id": "eyeTestOutcome", "title": "Eye Test Outcome", "family": "eyeCare", "orderId": 1.0, "viewType": "Spinner", "condition": [{"eqList": ["cataracts", "myopia", "otherProblem"], "targetId": "referPlace", "visibility": "visible"}, {"eq": "presbyopia", "targetId": "glassPower", "visibility": "visible"}], "fieldName": "Eye Test Outcome", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "myopia", "name": "Myopia", "cultureValue": "দূরদৃষ্টি সমস্যা"}, {"id": "presbyopia", "name": "Presbyopia", "cultureValue": "প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"}, {"id": "otherProblem", "name": "Other Problem", "cultureValue": "অন্যান্য সমস্যা"}, {"id": "noProblem", "name": "No Problem", "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখ পরীক্ষার ফলাফল", "isNeededDefault": true, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glassPower", "title": "Glass Power", "family": "eyeCare", "orderId": 2.0, "viewType": "Spinner", "condition": [{"eqList": ["+1.00", "+1.50", "+2.00", "+2.50", "+3.00"], "targetId": "haveTheGlassesBeenSold", "visibility": "visible"}], "fieldName": "Glass Power", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "+1.00", "name": "+1.00"}, {"id": "+1.50", "name": "+1.50"}, {"id": "+2.00", "name": "+2.00"}, {"id": "+2.50", "name": "+2.50"}, {"id": "+3.00", "name": "+3.00"}], "errorMessage": "Please select a valid option", "titleCulture": "পাওয়ার", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "haveTheGlassesBeenSold", "title": "Have the glasses been sold?", "family": "eyeCare", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eq": "Yes", "targetId": "typeOfGlass", "visibility": "visible"}], "fieldName": "Have the glasses been sold?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমা দেয়া হয়েছে কি", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfGlass", "title": "Type of Glass", "family": "eyeCare", "orderId": 4.0, "viewType": "Spinner", "condition": [{"eqList": ["biFocal", "singleVision"], "targetId": "typeOfFrame", "visibility": "visible"}], "fieldName": "Type of Glass", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "biFocal", "name": "Bi Focal", "cultureValue": "বাই-ফোকাল"}, {"id": "singleVision", "name": "Single Vision", "cultureValue": "সিঙ্গেল ভিশন"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমার ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfFrame", "title": "Type of Frame", "family": "eyeCare", "orderId": 5.0, "viewType": "Spinner", "condition": [{"eqList": ["Metal", "Plastic"], "targetId": "firstTimeUser", "visibility": "visible"}], "fieldName": "Type of Frame", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Metal", "name": "Metal", "cultureValue": "মেটাল"}, {"id": "Plastic", "name": "Plastic", "cultureValue": "প্লাস্টিক"}], "errorMessage": "Please select a valid option", "titleCulture": "ফ্রেমের ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "firstTimeUser", "title": "First time user?", "family": "eyeCare", "orderId": 6.0, "viewType": "Spinner", "condition": [{"eq": "Other Problem", "targetId": "otherEyeTestOutcome", "visibility": "visible"}], "fieldName": "First time user?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রথম চশমা ব্যবহারকারী কিনা", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referPlace", "title": "Refer Place", "family": "eyeCare", "orderId": 7.0, "viewType": "Spinner", "condition": [], "fieldName": "Refer Place", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Vision Center", "name": "Vision Center", "cultureValue": "ভিশন সেন্টার"}, {"id": "PSP Camp", "name": "PSP Camp", "cultureValue": "পিএসপি ক্যাম্প"}, {"id": "Medical College Hospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "Govt/Private Specialized Hospital", "name": "Govt/Private Specialized Hospital", "cultureValue": "সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"}, {"id": "Others", "name": "Others", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারের স্থান", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}]}', '2026-12-24 06:20:21.659398+00'),
+	(27, 'cataract', '{"time": 1678841138701, "formLayout": [{"id": "cataract", "title": "Eye Problems", "viewType": "CardView", "familyOrder": 1.0, "titleCulture": "চোখের সমস্যা সমূহ"}, {"id": "eyeDisease", "title": "Types of Eye Diseases", "family": "cataract", "orderId": 1.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["cataracts", "lecrimalTearDuctProblem", "pterygium", "glaucoma"], "targetId": "historyOfOtherDiseases", "visibility": "visible"}, {"eqList": ["myopia", "otherProblem"], "targetId": "referPlace", "visibility": "visible"}, {"eq": "presbyopia", "targetId": "glassPower", "visibility": "visible"}, {"eq": "otherProblem", "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Types of Eye Diseases", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "lecrimalTearDuctProblem", "name": "Lecrimal (Tear Duct) Problem", "cultureValue": "নেত্রনালীর সমস্যা"}, {"id": "pterygium", "name": "Pterygium", "cultureValue": "টেরিজিয়াম/মাংসবৃদ্ধি"}, {"id": "glaucoma", "name": "Glaucoma", "cultureValue": "গ্লুকোমা"}, {"id": "myopia", "name": "Myopia", "cultureValue": "দূরদৃষ্টি সমস্যা"}, {"id": "presbyopia", "name": "Presbyopia", "cultureValue": "প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"}, {"id": "otherProblem", "name": "Other Problem", "cultureValue": "অন্যান্য সমস্যা"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখের রোগের ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glassPower", "title": "Glass Power", "family": "cataract", "orderId": 2.0, "viewType": "Spinner", "condition": [{"eqList": ["+1.00", "+1.50", "+2.00", "+2.50", "+3.00"], "targetId": "haveTheGlassesBeenSold", "visibility": "visible"}], "fieldName": "Glass Power", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "+1.00", "name": "+1.00"}, {"id": "+1.50", "name": "+1.50"}, {"id": "+2.00", "name": "+2.00"}, {"id": "+2.50", "name": "+2.50"}, {"id": "+3.00", "name": "+3.00"}], "errorMessage": "Please select a valid option", "titleCulture": "পাওয়ার", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "haveTheGlassesBeenSold", "title": "Have the glasses been sold?", "family": "cataract", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eq": "Yes", "targetId": "typeOfGlass", "visibility": "visible"}, {"eq": "No", "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Have the glasses been sold?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমা দেয়া হয়েছে কি", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfGlass", "title": "Type of Glass", "family": "cataract", "orderId": 4.0, "viewType": "Spinner", "condition": [{"eqList": ["biFocal", "singleVision"], "targetId": "typeOfFrame", "visibility": "visible"}], "fieldName": "Type of Glass", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "biFocal", "name": "Bi Focal", "cultureValue": "বাই-ফোকাল"}, {"id": "singleVision", "name": "Single Vision", "cultureValue": "সিঙ্গেল ভিশন"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমার ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfFrame", "title": "Type of Frame", "family": "cataract", "orderId": 5.0, "viewType": "Spinner", "condition": [{"eqList": ["Metal", "Plastic"], "targetId": "firstTimeUser", "visibility": "visible"}], "fieldName": "Type of Frame", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Metal", "name": "Metal", "cultureValue": "মেটাল"}, {"id": "Plastic", "name": "Plastic", "cultureValue": "প্লাস্টিক"}], "errorMessage": "Please select a valid option", "titleCulture": "ফ্রেমের ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "firstTimeUser", "title": "First time user?", "family": "cataract", "orderId": 6.0, "viewType": "Spinner", "condition": [{"eqList": ["Yes", "No"], "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "First time user?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রথম চশমা ব্যবহারকারী কিনা", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referPlace", "title": "Refer place", "family": "cataract", "orderId": 2.0, "viewType": "Spinner", "condition": [{"eqList": ["upazilaHealthComplex", "districtHospital", "medicalCollegeHospital", "govtPrivateSpecializedHospital", "others"], "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Refer place", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "upazilaHealthComplex", "name": "Upazila Health Complex", "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"}, {"id": "districtHospital", "name": "District Hospital", "cultureValue": "জেলা সদর হাসপাতাল"}, {"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "govtPrivateSpecializedHospital", "name": "Govt/Private Specialized Hospital", "cultureValue": "সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"}, {"id": "others", "name": "Others", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারের স্থান", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "historyOfOtherDiseases", "title": "History of other Diseases", "family": "cataract", "orderId": 1.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["diabetes", "hypertension", "asthma", "heartDisease", "Eye Pressure", "noProblem"], "targetId": "patientReferredForOperation", "visibility": "visible"}], "fieldName": "History of other Diseases", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "diabetes", "name": "Diabetes", "cultureValue": "ডায়াবেটিস"}, {"id": "hypertension", "name": "Hypertension", "cultureValue": "উচ্চ রক্তচাপ"}, {"id": "asthma", "name": "Asthma", "cultureValue": "হাপানি"}, {"id": "heartDisease", "name": "Heart Disease", "cultureValue": "হৃদরোগ"}, {"id": "Eye Pressure", "name": "Eye Pressure", "cultureValue": "চোঁখের প্রেসার"}, {"id": "noProblem", "name": "No Problem", "reset": true, "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "অন্যান্য রোগের ইতিহাস ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "patientReferredForOperation", "title": "Has the patient is referred for operation?", "family": "cataract", "orderId": 2.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "operationName", "visibility": "visible"}, {"eq": "No", "targetId": "reason", "visibility": "visible"}], "fieldName": "Has the patient is referred for operation?", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "রোগী অপারেশনের জন্য রেফার করা হয়েছে কিনা?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "operationName", "title": "Operation Name", "family": "cataract", "orderId": 3.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["cataracts", "DCT", "DCR", "pterygium", "other"], "targetId": "pseudophakiaPostCataractSurgery", "visibility": "visible"}], "fieldName": "Operation Name", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "DCT", "name": "DCT", "cultureValue": "ডিসিটি/নেত্রনালী"}, {"id": "DCR", "name": "DCR", "cultureValue": "ডিসিআর/নেত্রনালী"}, {"id": "pterygium", "name": "Pterygium", "cultureValue": "টেরিজিয়াম/মাংসবৃদ্ধি"}, {"id": "other", "name": "Other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "অপারেশনের নাম", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "reason", "title": "Reason", "family": "cataract", "orderId": 4.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["diabetes", "hypertension", "highIOP", "heartDisease", "lecrimalDuctProblem", "financialIssue", "noProblem"], "targetId": "pseudophakiaPostCataractSurgery", "visibility": "visible"}], "fieldName": "Reason", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "diabetes", "name": "Diabetes", "cultureValue": "ডায়াবেটিস"}, {"id": "hypertension", "name": "Hypertension", "cultureValue": "উচ্চ রক্তচাপ"}, {"id": "highIOP", "name": "High IOP", "cultureValue": "হাই আইওপি"}, {"id": "heartDisease", "name": "Heart Disease", "cultureValue": "হৃদরোগ"}, {"id": "lecrimalDuctProblem", "name": "Lecrimal Duct Problem", "cultureValue": "নেত্রনালীর সমস্যা"}, {"id": "financialIssue", "name": "Financial issue", "cultureValue": "আর্থিক সমস্যা"}, {"id": "noProblem", "name": "No Problem", "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "কারণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "pseudophakiaPostCataractSurgery", "title": "Pseudophakia/ Post-cataract surgery ", "family": "cataract", "orderId": 5.0, "viewType": "SingleSelectionView", "condition": [{"eqList": ["Yes", "No"], "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Pseudophakia/ Post-cataract surgery ", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "সিওডোফাকিয়া বা পূর্বে একচোখ অপারেশন হয়েছে", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "ncdServiceProvided", "title": "Has NCD service been provided?", "family": "cataract", "orderId": 6.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "bpLog", "visibility": "visible"}, {"eq": "Yes", "targetId": "isBeforeHtnDiagnosis", "visibility": "visible"}, {"eq": "Yes", "targetId": "bpLogDetails", "visibility": "visible"}, {"eq": "Yes", "targetId": "isRegularSmoker", "visibility": "visible"}, {"eq": "Yes", "targetId": "glucoseLog", "visibility": "visible"}, {"eq": "Yes", "targetId": "isBeforeDiabetesDiagnosis", "visibility": "visible"}, {"eq": "Yes", "targetId": "glucoseType", "visibility": "visible"}, {"eq": "Yes", "targetId": "glucose", "visibility": "visible"}, {"eq": "Yes", "targetId": "bioMetrics", "visibility": "visible"}, {"eq": "Yes", "targetId": "height", "visibility": "visible"}, {"eq": "Yes", "targetId": "weight", "visibility": "visible"}, {"eq": "Yes", "targetId": "bmi", "visibility": "visible"}, {"eq": "No", "targetId": "referralInformation", "visibility": "visible"}, {"eq": "No", "targetId": "whoReferredThisPerson", "visibility": "visible"}], "fieldName": "Has NCD service been provided?", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "এনসিডি সার্ভিস দেওয়া হয়েছে কি?", "isNeededDefault": true, "multipleParents": {"eyeDisease": ["otherProblem"], "referPlace": ["upazilaHealthComplex", "districtHospital", "medicalCollegeHospital", "govtPrivateSpecializedHospital", "others"], "firstTimeUser": ["Yes", "No"], "haveTheGlassesBeenSold": ["No"], "pseudophakiaPostCataractSurgery": ["Yes", "No"]}, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "bpLog", "title": "Blood Pressure & Vitals", "viewType": "CardView", "visibility": "gone", "familyOrder": 3.0, "titleCulture": "রক্তচাপের গুরুত্বপূর্ণ উপাদান"}, {"id": "height", "hint": "Enter Height", "title": "Height (in cm)", "family": "bpLog", "orderId": 3.0, "maxValue": 300.0, "minValue": 50.0, "viewType": "EditText", "condition": [], "fieldName": "Height", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "উচ্চতা লিখুন", "isMandatory": true, "errorMessage": "Height is required and must be in a range from 50 to 300", "isNotDefault": true, "titleCulture": "উচ্চতা (সেন্টিমিটারে)", "cultureErrorMessage": "উচ্চতা প্রয়োজন এবং ৫০ থেকে ৩০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "weight", "hint": "Enter Weight", "title": "Weight (in kg)", "family": "bpLog", "orderId": 4.0, "maxValue": 400.0, "minValue": 10.0, "viewType": "EditText", "condition": [], "fieldName": "Weight", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "ওজন লিখুন", "isMandatory": true, "errorMessage": "Weight is required and must be in a range from 10 to 400", "isNotDefault": false, "titleCulture": "ওজন (কিলোগ্রামে)", "cultureErrorMessage": "ওজন প্রয়োজন এবং ১০ থেকে ৪০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "bmi", "title": "BMI", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "visibility": "gone", "titleCulture": "বিএমআই"}, {"id": "isBeforeHtnDiagnosis", "title": "Have you been diagnosed with High Blood Pressure or Hypertension before?", "family": "bpLog", "orderId": 1.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "medicationFrequencyBp", "visibility": "visible"}], "fieldName": "Have you been diagnosed with High Blood Pressure or Hypertension before?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আগে আপনার কি কখনও উচ্চ রক্তচাপ বা হাইপারটেনশন রোগ নির্ণয় হয়েছিল?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "medicationFrequencyBp", "title": "Are you taking medication regularly?", "family": "bpLog", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eqList": ["Yes", "Need basis (When feel unwell)"], "targetId": "medicationTakenDaysBp", "visibility": "visible"}], "fieldName": "Are you taking medication regularly?", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "localDataCache": "conditions", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন"}, {"id": "bpLogDetails", "title": "Blood Pressure", "family": "bpLog", "orderId": 2.0, "maxValue": 300.0, "minValue": 30.0, "viewType": "BP", "fieldName": "Blood Pressure", "isEnabled": true, "isSummary": true, "maxLength": 3.0, "totalCount": 2.0, "visibility": "gone", "isMandatory": true, "errorMessage": "Please enter a blood pressure value", "instructions": ["Ensure participant has rested for at least 5 minutes before capturing readings.", "Ensure participant is sitting calmly on a chair/stool with their feet flat on the floor, their back upright and supported.", "Rest the participant''s arm on a flat surface at heart level.", "Place the bottom of the cuff above the bend of the elbow.", "Take at least 2 readings (on separate arms of the participant) with a gap/break of 1 minute between the two readings and record both results."], "titleCulture": "রক্তচাপ", "pulseMaxValue": 300.0, "pulseMinValue": 35.0, "mandatoryCount": 1.0, "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের ভ্যালু লিখুন", "instructionsCulture": ["নিশ্চিত করুন যে অংশগ্রহণকারী রিডিং ক্যাপচার করার আগে কমপক্ষে 5 মিনিটের জন্য বিশ্রাম নিয়েছে।", "নিশ্চিত করুন যে অংশগ্রহণকারী একটি চেয়ার/স্টুলে তাদের পা মেঝেতে সমতল রেখে শান্তভাবে বসে আছে এবং তাদের পিঠ সোজা এবং সমর্থিত।", "হার্ট লেভেলে সমতল পৃষ্ঠে অংশগ্রহণকারীর বাহু বিশ্রাম করুন।", "কাফের নীচের অংশটি কনুইয়ের বাঁকের উপরে রাখুন।", "দুটি রিডিংয়ের মধ্যে 1 মিনিটের ব্যবধান/ব্রেক সহ কমপক্ষে 2টি রিডিং নিন (অংশগ্রহণকারীর পৃথক বাহুতে) এবং উভয় ফলাফল রেকর্ড করুন।"]}, {"id": "isRegularSmoker", "title": "Are you smoking or consuming tobacco in the past 12 months?", "family": "bpLog", "orderId": 5.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "smokerTypes", "visibility": "visible"}], "fieldName": "Are you smoking or consuming tobacco in the past 12 months?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": true, "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": false, "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "cvdRisk", "title": "CVD Risk", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "visibility": "gone", "titleCulture": "সিভিডি ঝুঁকি"}, {"id": "glucoseLog", "title": "Blood Glucose", "viewType": "CardView", "visibility": "gone", "familyOrder": 4.0, "titleCulture": "ব্লাড গ্লুকোজ"}, {"id": "isBeforeDiabetesDiagnosis", "title": "Have you been diagnosed with High Blood Sugar or Diabetes before?", "family": "glucoseLog", "orderId": 1.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "medicationFrequencyBg", "visibility": "visible"}, {"eqList": ["Yes", "No"], "targetId": "referralInformation", "visibility": "visible"}, {"eqList": ["Yes", "No"], "targetId": "whoReferredThisPerson", "visibility": "visible"}], "fieldName": "Have you been diagnosed with High Blood Sugar or Diabetes before?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আগে আপনার কি কখনও উচ্চ ব্লাড সুগার বা ডায়াবেটিস রোগ নির্ণয় হয়েছিল?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "medicationFrequencyBg", "title": "Are you taking medication regularly?", "family": "glucoseLog", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eqList": ["Yes", "Need basis (When feel unwell)"], "targetId": "medicationTakenDaysBg", "visibility": "visible"}], "fieldName": "Are you taking medication regularly?", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন"}, {"id": "glucoseType", "title": "Name of Investigation", "family": "glucoseLog", "orderId": 1.0, "viewType": "Spinner", "condition": [{"eqList": ["fbs", "rbs"], "targetId": "glucose", "visibility": "visible"}], "fieldName": "Name of Investigation", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "fbs", "name": "FBS (Before Meal)", "cultureValue": "এফবিএস (খালি পেটে)"}, {"id": "rbs", "name": "RBS (After Meal)", "cultureValue": "আরবিএস (ভরা পেটে)"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "পরীক্ষার নাম", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glucose", "hint": "Enter Glucose Reading", "title": "Blood Glucose", "family": "glucoseLog", "orderId": 2.0, "maxValue": 33.0, "minValue": 0.6, "viewType": "EditText", "condition": [], "fieldName": "Blood Glucose", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "গ্লুকোজ রিডিং লিখুন", "isMandatory": true, "errorMessage": "", "isNotDefault": false, "titleCulture": "ব্লাড গ্লুকোজ", "unitMeasurement": "mmol/L", "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referralInformation", "title": "Referral Information", "viewType": "CardView", "visibility": "gone", "familyOrder": 5.0, "titleCulture": "রেফারেল তথ্য", "multipleParents": {"ncdServiceProvided": ["No"], "isBeforeDiabetesDiagnosis": ["Yes", "No"]}}, {"id": "whoReferredThisPerson", "title": "Who referred this person", "family": "referralInformation", "orderId": 3.0, "viewType": "SingleSelectionView", "condition": [], "fieldName": "Who referred this person", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "SK", "name": "SK", "cultureValue": "স্বাস্থ্যকর্মী"}, {"id": "SS", "name": "SS", "cultureValue": "স্বাস্থ্য সেবিকা"}, {"id": "Patient to Patient", "name": "Patient to Patient", "cultureValue": "পেশেন্ট টু পেশেন্ট"}, {"id": "Volunteer", "name": "Volunteer", "cultureValue": "ভলান্টিয়ার"}, {"id": "Other", "name": "Other", "cultureValue": "অন্যান্য"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "এই ব্যক্তিকে কে রেফার করেছে", "isNeededDefault": true, "multipleParents": {"ncdServiceProvided": ["No"], "isBeforeDiabetesDiagnosis": ["Yes", "No"]}, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}]}', '2026-12-24 06:20:21.659398+00'),
+	(101, 'family_planning', '{
+  "formLayout": [
+    {
+      "familyOrder": 0,
+      "id": "clientProfileAssessment",
+      "title": "Client Profile & Assessment",
+      "titleCulture": "ক্লায়েন্ট প্রোফাইল এবং মূল্যায়ন",
+      "viewType": "CardView"
+    },
+    {
+      "family": "clientProfileAssessment",
+      "fieldName": "Number of Living Children",
+      "hint": "Enter Number of Living Children",
+      "hintCulture": "জীবিত সন্তানের সংখ্যা লিখুন",
+      "id": "numberOfLivingChildren",
+      "inputType": 3,
+      "isEnabled": true,
+      "isMandatory": false,
+      "isNeededDefault": true,
+      "isNotDefault": false,
+      "isSummary": true,
+      "orderId": 1,
+      "maxLength": 2,
+      "minValue": 0,
+      "title": "Number of Living Children",
+      "titleCulture": "জীবিত বাচ্চার সংখ্যা",
+      "viewType": "EditText",
+      "visibility": "visible",
+      "condition": [
+        {
+          "greaterThanOrEqual": 1,
+          "targetId": "ageOfLastChild",
+          "visibility": "visible"
+        }
+        ]
+    },
+    {
+      "disableFutureDate": true,
+      "family": "clientProfileAssessment",
+      "fieldName": "Age of last child",
+      "id": "ageOfLastChild",
+      "isEnabled": true,
+      "maxAge": 18,
+      "isMandatory": false,
+      "isNeededDefault": true,
+      "isSummary": false,
+      "title": "Age of last child",
+      "hideDob": true,
+      "titleCulture": "সবচেয়ে ছোট সন্তানের বয়স কত?",
+      "viewType": "AgeYMD",
+      "orderId": 2,
+      "visibility": "gone"
+    },
+    {
+      "defaultValue": null,
+      "errorMessage": "Please select Desire for children in future",
+      "cultureErrorMessage": "অনুগ্রহ করে ভবিষ্যতে সন্তান নেওয়ার ইচ্ছা নির্বাচন করুন",
+      "family": "clientProfileAssessment",
+      "fieldName": "Desire for children in future",
+      "id": "desireForChildrenInFuture",
+      "isEditable": true,
+      "isEnabled": true,
+      "isMandatory": false,
+      "isNeededDefault": true,
+      "isSummary": true,
+      "optionsList": [
+        {
+          "id": "yesWithin2Yrs",
+          "name": "Yes  within 2 yrs",
+          "cultureValue": "হ্যাঁ, ২ বছরের মধ্যে"
+        },
+        {
+          "id": "yesAfter2Yrs",
+          "name": "Yes after 2 yrs",
+          "cultureValue": "হ্যাঁ, ২ বছরের পরে"
+        },
+        {
+          "id": "noMoreChildren",
+          "name": "No",
+          "cultureValue": "না"
+        },
+        {
+          "id": "unsure",
+          "name": "Unsure",
+          "cultureValue": "সিদ্ধান্ত নেয়নি"
+        }
+      ],
+      "condition": [
+      ],
+      "title": "Desire for children in future",
+      "titleCulture": "আপনার কি ভবিষ্যতে সন্তান নেওয়ার ইচ্ছা আছে?",
+      "orderId": 3,
+      "viewType": "Spinner",
+      "visibility": "visible"
+    },
+    {
+      "condition": [
+      ],
+      "defaultValue": null,
+      "errorMessage": "Please select Current use of modern methods of Family Planning",
+      "cultureErrorMessage": "অনুগ্রহ করে পরিবার পরিকল্পনার আধুনিক পদ্ধতির বর্তমান ব্যবহার নির্বাচন করুন",
+      "family": "clientProfileAssessment",
+      "fieldName": "Current use of modern methods of Family Planning",
+      "id": "familyPlanningMethods",
+      "isEditable": true,
+      "isEnabled": true,
+      "isMandatory": false,
+      "isNeededDefault": true,
+      "isSummary": true,
+      "optionsList": [
+        {
+          "id": "pills",
+          "name": "Pills",
+          "cultureValue": "পিল"
+        },
+        {
+          "id": "injectables",
+          "name": "Injectables",
+          "cultureValue": "ইঞ্জেকশান"
+        },
+        {
+          "id": "implant",
+          "name": "Implant",
+          "cultureValue": "নরপ্লান্ট"
+        },
+        {
+          "id": "iud",
+          "name": "IUD",
+          "cultureValue": "আই ইউ ডি  (গর্ভনিরোধক যন্ত্র)"
+        },
+        {
+          "id": "condoms",
+          "name": "Condoms",
+          "cultureValue": "কন্ডম"
+        },
+        {
+          "id": "sterilizationFemale",
+          "name": "Sterilization (F)",
+          "cultureValue": "মহিলা বন্ধ্যাকরণ"
+        },
+        {
+          "id": "sterilizationMale",
+          "name": "Sterilization (M)",
+          "cultureValue": "পুরুষ বন্ধ্যাকরণ"
+        },
+        {
+          "id": "none",
+          "name": "None",
+          "cultureValue": "কোনোটি নয়"
+        }
+      ],
+      "title": "Current use of modern methods of Family Planning",
+      "titleCulture": "বর্তমানে কি আধুনিক পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করছেন?",
+      "orderId": 4,
+      "viewType": "Spinner",
+      "visibility": "visible"
+    }
+  ]
+}
+', '2026-12-24 06:20:21.659398+00'),
+	(102, 'pwProfile', '{
+    "formLayout": [
+        {
+            "familyOrder": 0,
+            "id": "pregnancyDetailsAndHistory",
+            "title": "Pregnancy Details & History",
+            "titleCulture": "গর্ভাবস্থার বিবরণ এবং ইতিহাস",
+            "viewType": "CardView"
+        },
+        {
+            "disableFutureDate": true,
+            "errorMessage": "This field is required",
+            "family": "pregnancyDetailsAndHistory",
+            "hint": "DD-MM-YYYY",
+            "hintCulture": "দিন-মাস-বছর",
+            "id": "lmp",
+            "isEnabled": true,
+            "isMandatory": true,
+            "orderId": 1,
+            "title": "LMP (Last Menstrual Period)",
+            "titleCulture": "শেষ মাসিক শুরুর তারিখ",
+            "viewType": "DatePicker",
+            "visibility": "visible"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "TooEarlyTitle",
+            "orderId": 2,
+            "textLabelColor": "#991b1b",
+            "textLabelStyle": "bold",
+            "title": "⚠️ Pregnancy Too Early to Assess",
+            "titleCulture": "⚠️ গর্ভাবস্থা মূল্যায়নের জন্য খুব প্রাথমিক পর্যায়",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "TooEarlyDesc1",
+            "orderId": 3,
+            "textLabelColor": "#7f1d1d",
+            "title": "Pregnancy assessment can only be conducted after 6 weeks from LMP.",
+            "titleCulture": "এলএমপি থেকে ৬ সপ্তাহ পরেই কেবল গর্ভাবস্থা মূল্যায়ন করা সম্ভব।",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "TooEarlyDesc2",
+            "orderId": 4,
+            "textLabelColor": "#7f1d1d",
+            "textLabelStyle": "bold",
+            "title": "Please revisit after 6 weeks for complete pregnancy profile assessment.",
+            "titleCulture": "সম্পূর্ণ গর্ভাবস্থা প্রোফাইল মূল্যায়নের জন্য দয়া করে ৬ সপ্তাহ পরে আবার আসুন।",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "EDDTitle",
+            "isEnabled": false,
+            "orderId": 5,
+            "title": "👶 EDD (Expected Date of Delivery)",
+            "titleCulture": "সম্ভাব্য প্রসবের তারিখ",
+            "hint": "[Auto-calculate]\nDD-MM-YYYY",
+            "hintCulture": "দিন-মাস-বছর",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "EDD",
+            "isEnabled": false,
+            "orderId": 5,
+            "textLabelStyle": "bold",
+            "title": "",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "gestationalWeekTitle",
+            "isEnabled": false,
+            "orderId": 6,
+            "title": "📅 Gestational Week",
+            "titleCulture": "গর্ভ সপ্তাহ",
+            "hint": "[Auto-calculate]\n_______ weeks",
+            "hintCulture": "[স্বয়ংক্রিয়ভাবে গণনা]\n_______ সপ্তাহ",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "gestationalWeek",
+            "isEnabled": false,
+            "orderId": 6,
+            "textLabelColor": "#4f46e5",
+            "textLabelStyle": "bold",
+            "title": "",
+            "viewType": "TextLabel",
+            "visibility": "gone"
+        },
+        {
+            "family": "pregnancyDetailsAndHistory",
+            "id": "pregnancyTest",
+            "isEnabled": true,
+            "isMandatory": true,
+            "optionsList": [
+                {
+                    "cultureValue": "১. হ্যাঁ – গর্ভবতী",
+                    "id": "Positive",
+                    "name": "Done- Positive"
+                },
+                {
+                    "cultureValue": "২. না",
+                    "id": "NotDoneYet",
+                    "name": "Not done yet"
+                }
+            ],
+            "orderId": 7,
+            "title": "Pregnancy Test",
+            "titleCulture": "গর্ভবতী পরীক্ষা কি করেছেন?",
+            "viewType": "Spinner",
+            "visibility": "gone"
+        },
+        {
+            "condition": [
+                {
+                    "greaterThanOrEqual": "2",
+                    "targetId": "parity",
+                    "visibility": "visible"
+                },
+                {
+                    "lessThanOrEqual": "1",
+                    "targetId": "livingChildren",
+                    "visibility": "gone"
+                },
+                {
+                    "lessThanOrEqual": "1",
+                    "targetId": "ageOfLastChild",
+                    "visibility": "gone"
+                }
+            ],
+            "family": "pregnancyDetailsAndHistory",
+            "hint": "[Enter number]",
+            "hintCulture": "[সংখ্যা লিখুন]",
+            "id": "gravida",
+            "inputType": 2,
+            "isEnabled": true,
+            "isMandatory": true,
+            "orderId": 8,
+            "title": "Gravida (Number of total pregnancies)",
+            "titleCulture": "সর্বমোট গর্ভসংখ্যা (এই গর্ভ সহ)",
+            "viewType": "EditText",
+            "visibility": "gone"
+        },
+        {
+            "condition": [
+                {
+                    "greaterThanOrEqual": "1",
+                    "targetId": "livingChildren",
+                    "visibility": "visible"
+                },
+                {
+                    "lessThanOrEqual": "0",
+                    "targetId": "ageOfLastChild",
+                    "visibility": "gone"
+                }
+            ],
+            "family": "pregnancyDetailsAndHistory",
+            "hint": "[Enter number]",
+            "hintCulture": "[সংখ্যা লিখুন]",
+            "id": "parity",
+            "infoTitle": "Add prompt for Health workers to probe and include both live and still births",
+            "infoTitleCulture": "স্বাস্থ্যকর্মীদের জন্য প্রম্পট যোগ করুন যাতে তারা তদন্ত করে জীবিত এবং মৃত উভয় জন্ম অন্তর্ভুক্ত করে",
+            "inputType": 2,
+            "isEnabled": true,
+            "isInfo": "visible",
+            "isMandatory": true,
+            "orderId": 9,
+            "title": "Parity (Number of total births)",
+            "titleCulture": "জন্ম সংখ্যা (মোট সন্তান জন্মদানের সংখ্যা)",
+            "viewType": "EditText",
+            "visibility": "gone"
+        },
+        {
+            "condition": [
+                {
+                    "greaterThanOrEqual": "1",
+                    "targetId": "ageOfLastChild",
+                    "visibility": "visible"
+                }
+            ],
+            "family": "pregnancyDetailsAndHistory",
+            "hint": "[Enter number]",
+            "hintCulture": "[সংখ্যা লিখুন]",
+            "id": "livingChildren",
+            "inputType": 2,
+            "isEnabled": true,
+            "isMandatory": true,
+            "orderId": 10,
+            "title": "Number of Living Children",
+            "titleCulture": "জীবিত বাচ্চার সংখ্যা",
+            "viewType": "EditText",
+            "visibility": "gone"
+        },
+        {
+            "disableFutureDate": true,
+            "family": "pregnancyDetailsAndHistory",
+            "id": "ageOfLastChild",
+            "isEnabled": true,
+            "isMandatory": false,
+            "orderId": 11,
+            "hideDob": true,
+            "title": "Age of last child",
+            "titleCulture": "সবচেয়ে ছোট সন্তানের বয়স কত?",
+            "hint": "[Enter number]\n______ Yrs______Months\nIf child is < 1year old then show in months only (enter as 0 yrs and no.of months)",
+            "hintCulture": "[সংখ্যা লিখুন]\n______ বছর ______ মাস\nশিশুর বয়স ১ বছরের কম হলে শুধুমাত্র মাসে দেখানো হবে (০ বছর এবং মোট মাস লিখুন)।",
+            "viewType": "AgeYMD",
+            "visibility": "gone"
+        }
+    ],
+    "time": 1771328934559
+}', '2026-12-24 06:20:21.659398+00'),
+	(103, 'pregnancyOutcome', '{
     "formLayout":
     [
         {
             "familyOrder": 0,
-            "id": "pncChild",
-            "orderId": 1,
-            "title": "Child Details",
-            "titleCulture": "",
+            "id": "maternalDeath",
+            "title": "Maternal Death",
+            "titleCulture": "মাতৃমৃত্যু",
             "viewType": "CardView"
         },
         {
-            "family": "pncChild",
-            "id": "congenitalDefect",
-            "fieldName": "Congenital defect",
-            "condition":
-            [],
-            "orderId": 2,
+            "family": "maternalDeath",
+            "fieldName": "Time of death",
+            "id": "timeOfDeath",
+            "orderId": 1,
+            "isSummary": false,
+            "viewType": "Spinner",
             "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
+            "title": "Time of death",
+            "titleCulture": "মৃত্যুর সময়",
+            "errorMessage": "Please select time of death",
+            "errorMessageCulture": "অনুগ্রহ করে মৃত্যুর সময় নির্বাচন করুন",
+            "visibility": "visible",
             "optionsList":
             [
                 {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
+                    "id": "beforeDelivery",
+                    "name": "Before delivery",
+                    "cultureValue": "প্রসবের পূর্বে"
                 },
                 {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
+                    "id": "duringChildbirth",
+                    "name": "During childbirth",
+                    "cultureValue": "প্রসবের সময়"
+                },
+                {
+                    "id": "within42DaysAfterDelivery",
+                    "name": "Within 42 days after Delivery",
+                    "cultureValue": "প্রসবের ৪২ দিনের মধ্যে"
                 }
             ],
-            "optionType": "boolean",
-            "readOnly": true,
-            "title": "Does the child have any congenital defect?",
-            "titleCulture": "শিশুর কি কোনো জন্মগত ত্রুটি আছে কিনা?",
-            "visibility": "visible"
-        },
-        {
-            "family": "pncChild",
-            "id": "weight",
-            "fieldName": "Weight",
-            "orderId": 3,
-            "hint": "",
-            "hintCulture": "",
-            "inputType": 8192,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "errorMessage": "Please select a valid option",
-            "title": "Weight",
-            "titleCulture": "ওজন (কেজি)",
-            "viewType": "EditText",
-            "visibility": "visible"
-        },
-        {
-            "family": "pncChild",
-            "id": "childFeedLast24Hrs",
-            "fieldName": "What was fed in the last 24 hours",
-            "orderId": 4,
-            "viewType": "DialogCheckbox",
-            "localDataCache": "childFeedLast24Hrs",
-            "isEnabled": true,
-            "isMandatory": true,
-            "hint": "Food",
-            "isNeededDefault": true,
-            "errorMessage": "Please select a valid option",
-            "title": "What was the child fed in the last 24 hours?",
-            "titleCulture": "গত ২৪ ঘন্টায় শিশুকে কি কি খাওয়ানো হয়েছে?",
-            "visibility": "visible",
-            "isSummary": true,
             "condition":
             [
                 {
-                    "eq": "other",
-                    "targetId": "otherChildFeed",
+                    "eq": "beforeDelivery",
+                    "targetId": "gestationMonthAtDeath",
+                    "visibility": "visible"
+                },
+                {
+                    "eqList":
+                    [
+                        "beforeDelivery",
+                        "within42DaysAfterDelivery",
+                        "duringChildbirth"
+                    ],
+                    "targetId": "abortion",
+                    "visibility": "gone"
+                },
+                {
+                    "eqList":
+                    [
+                        "beforeDelivery",
+                        "within42DaysAfterDelivery",
+                        "duringChildbirth"
+                    ],
+                    "targetId": "gestationMonthAtAbortion",
+                    "visibility": "gone"
+                },
+                {
+                    "eqList":
+                    [
+                        "beforeDelivery",
+                        "within42DaysAfterDelivery",
+                        "duringChildbirth"
+                    ],
+                    "targetId": "typeOfAbortion",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "deliveryOutcomes",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "deliveryOutcome",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "liveBirthNumbers",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "stillbirthNumbers",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "placeOfDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "dateOfDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "modeOfDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "birthAttendant",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "anyComplicationsDuringDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "complicationsDuringDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "counsellingAdverseEvent",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "counsellingAbortion",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "counsellingStillBirth",
+                    "visibility": "gone"
+                },
+                {
+                    "eq": "beforeDelivery",
+                    "targetId": "counsellingNeonatalDeath",
+                    "visibility": "gone"
+                },
+                {
+                    "eqList":
+                    [
+                        "beforeDelivery",
+                        "within42DaysAfterDelivery",
+                        "duringChildbirth"
+                    ],
+                    "targetId": "causeOfDeath",
                     "visibility": "visible"
                 }
             ]
         },
         {
-            "family": "pncChild",
-            "id": "otherChildFeed",
-            "fieldName": "Other Feed",
-            "errorMessage": "Please enter a valid value",
-            "hint": "Enter Other Feed",
-            "hintCulture": "",
-            "inputType": 96,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "isNotDefault": false,
-            "orderId": 5,
-            "isSummary": true,
-            "title": "Other Feed",
-            "titleCulture": "Other Feed",
+            "family": "maternalDeath",
+            "fieldName": "Gestation month at the time of death",
+            "id": "gestationMonthAtDeath",
+            "orderId": 2,
+            "isSummary": false,
             "viewType": "EditText",
-            "isInfo": "gone",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "hrsBreastFed",
-            "fieldName": "Breast feed after birth in hrs",
-            "orderId": 6,
-            "hint": "",
-            "hintCulture": "",
             "inputType": 2,
-            "isEnabled": true,
             "isMandatory": true,
-            "isNeededDefault": true,
-            "isSummary": true,
-            "errorMessage": "Please select a valid option",
-            "title": "Within how many hours after birth was breastfed?",
-            "titleCulture": "প্রসবের কত ঘণ্টার মধ্যে মায়ের বুকের দুধ খাওয়ানো হয়েছে?",
-            "viewType": "EditText",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "monthAdditionalFeedGiven",
-            "fieldName": "Additional food started month",
-            "orderId": 7,
-            "hint": "",
-            "hintCulture": "",
-            "inputType": 2,
             "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "isSummary": true,
-            "optionsList":
-            [
-                {
-                    "id": "7",
-                    "name": "7 Months",
-                    "cultureValue": "৭ মাসে"
-                },
-                {
-                    "id": "8",
-                    "name": "8 Months",
-                    "cultureValue": "৮ মাসে"
-                },
-                {
-                    "id": "9",
-                    "name": "9 Months",
-                    "cultureValue": "৯ মাসে"
-                }
-            ],
-            "readOnly": true,
-            "errorMessage": "Please select a valid option",
-            "title": "At what month was additional food started?",
-            "titleCulture": "শিশুকে  বাড়তি খাবার কত মাসে শুরু করা হয়েছে?",
-            "viewType": "Spinner",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "childBreastFeeding",
-            "fieldName": "Breast feeding",
-            "orderId": 8,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
-            "optionsList":
-            [
-                {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
-                },
-                {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
-                }
-            ],
-            "optionType": "boolean",
-            "readOnly": true,
-            "title": "Is the child breastfeeding?",
-            "titleCulture": " শিশু মায়ের বুকের দুধ খাচ্ছে কি না?",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "additionalFood24Hrs",
-            "fieldName": "Additional Food in 24 Hrs",
-            "orderId": 9,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
-            "optionsList":
-            [
-                {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
-                },
-                {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
-                }
-            ],
-            "optionType": "boolean",
-            "readOnly": true,
-            "title": "In the past 24 hours, was the child given additional food?",
-            "titleCulture": "গত ২৪ ঘন্টায় শিশুকে কোনো বাড়তি খাবার দেওয়া হয়েছে কি?",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "receivedVaccine",
-            "fieldName": "Received vaccines",
-            "orderId": 10,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
-            "optionsList":
-            [
-                {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
-                },
-                {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
-                }
-            ],
-            "optionType": "boolean",
-            "readOnly": true,
-            "title": "Has the child received vaccines?",
-            "titleCulture": "শিশু টিকা নিয়েছে কি না?",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "dewormingMedicine",
-            "fieldName": "Deworming medication",
-            "orderId": 11,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
-            "optionsList":
-            [
-                {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
-                },
-                {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
-                }
-            ],
-            "optionType": "boolean",
-            "readOnly": true,
-            "title": "Has the child taken deworming medicine?",
-            "titleCulture": "শিশু  কৃমিনাশক ওষুধ খেয়েছি কি?",
-            "visibility": "gone"
-        },
-        {
-            "family": "pncChild",
-            "id": "anyIllness",
-            "fieldName": "Illness/Complications",
-            "condition":
-            [
-                {
-                    "eq": "yes",
-                    "targetId": "childIllnessType",
-                    "visibility": "visible"
-                },
-                {
-                    "eq": "yes",
-                    "targetId": "childReferral",
-                    "visibility": "visible"
-                },
-                {
-                    "eq": "no",
-                    "targetId": "childReferralFacilityType",
-                    "visibility": "gone"
-                }
-            ],
-            "orderId": 12,
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
-            "optionsList":
-            [
-                {
-                    "id": "yes",
-                    "name": "Yes",
-                    "cultureValue": "হ্যাঁ"
-                },
-                {
-                    "id": "no",
-                    "name": "No",
-                    "cultureValue": "না"
-                }
-            ],
-            "optionType": "boolean",
-            "readOnly": true,
-            "title": "Any Illness/Complications",
-            "titleCulture": "কোনো রোগ বা জটিলতা আছে কি?",
-            "visibility": "visible"
-        },
-        {
-            "family": "pncChild",
-            "id": "childIllnessType",
-            "fieldName": "Specify Complications",
-            "orderId": 13,
-            "viewType": "DialogCheckbox",
-            "localDataCache": "childIllnessType",
-            "isEnabled": true,
-            "isMandatory": true,
-            "isNeededDefault": true,
-            "errorMessage": "Please select a valid option",
-            "title": "If any complication, specify",
-            "titleCulture": "কোনো জটিলতা থাকলে লিখুন",
-            "isInfo": "gone",
+            "title": "Gestation month at the time of death",
+            "titleCulture": "মৃত্যুর সময় গর্ভকাল (মাস)",
+            "errorMessage": "Please enter gestation month",
+            "errorMessageCulture": "অনুগ্রহ করে গর্ভকাল (মাস) লিখুন",
             "visibility": "gone",
-            "isSummary": true,
+            "hint": "Enter gestation month",
+            "hintCulture": "গর্ভকাল (মাস) লিখুন",
+            "maxLength": 2,
+            "minValue": 1,
+            "maxValue": 10
+        },
+        {
+            "family": "maternalDeath",
+            "fieldName": "Cause of death",
+            "id": "causeOfDeath",
+            "orderId": 3,
+            "isSummary": false,
+            "isMandatory": true,
+            "viewType": "DialogCheckbox",
+            "isEnabled": true,
+            "title": "Cause of death",
+            "titleCulture": "মাতৃমৃত্যুর কারণ",
+            "errorMessage": "Please select cause of death",
+            "errorMessageCulture": "অনুগ্রহ করে মাতৃমৃত্যুর কারণ নির্বাচন করুন",
+            "visibility": "gone",
+            "hint": "Cause of death",
+            "hintCulture": "মাতৃমৃত্যুর কারণ নির্বাচন করুন",
+            "optionsList":
+            [
+                {
+                    "id": "excessiveBleeding",
+                    "name": "Excessive bleeding",
+                    "cultureValue": "অতিরিক্ত রক্তক্ষরণ"
+                },
+                {
+                    "id": "infection",
+                    "name": "Infection",
+                    "cultureValue": "সংক্রমণ"
+                },
+                {
+                    "id": "hypertensiveDisorder",
+                    "name": "Hypertensive disorder (Eclampsia)",
+                    "cultureValue": "উচ্চ রক্তচাপজনিত জটিলতা (ইক্ল্যাম্পসিয়া)"
+                },
+                {
+                    "id": "obstructedLabor",
+                    "name": "Obstructed labor",
+                    "cultureValue": "বাধাগ্রস্থ প্রসব"
+                },
+                {
+                    "id": "uterineRupture",
+                    "name": "Uterine rupture",
+                    "cultureValue": "জরায়ু ফেটে যাওয়া"
+                },
+                {
+                    "id": "unsafeAbortion",
+                    "name": "Unsafe abortion",
+                    "cultureValue": "অনিরাপদ গর্ভপাত"
+                },
+                {
+                    "id": "severeAnemia",
+                    "name": "Severe Anemia",
+                    "cultureValue": "মারাত্মক রক্তস্বল্পতা"
+                },
+                {
+                    "id": "otherMedicalComplications",
+                    "name": "Other medical complications",
+                    "cultureValue": "অন্যান্য চিকিৎসাজনিত জটিলতা"
+                }
+            ],
             "condition":
             []
         },
         {
-            "family": "pncChild",
-            "id": "childReferral",
-            "fieldName": "Referred",
+            "familyOrder": 1,
+            "id": "abortion",
+            "title": "Abortion",
+            "titleCulture": "গর্ভপাত",
+            "viewType": "CardView"
+        },
+        {
+            "family": "abortion",
+            "fieldName": "Gestation month at the time of abortion",
+            "id": "gestationMonthAtAbortion",
+            "orderId": 1,
+            "isSummary": false,
+            "viewType": "EditText",
+            "inputType": 2,
+            "isEnabled": true,
+            "title": "Gestation month at the time of abortion",
+            "titleCulture": "গর্ভপাতের সময় গর্ভকাল (মাস)",
+            "errorMessage": "Please enter gestation month (must be less than 6 months)",
+            "errorMessageCulture": "অনুগ্রহ করে গর্ভকাল (মাস) লিখুন (৬ মাসের কম হতে হবে)",
+            "visibility": "visible",
+            "hint": "Enter gestation month",
+            "hintCulture": "গর্ভকাল (মাস) লিখুন",
+            "maxLength": 1,
+            "minValue": 1,
+            "maxValue": 5,
             "condition":
             [
                 {
-                    "eq": "yes",
-                    "targetId": "childReferralFacilityType",
+                    "greaterThanOrEqual": 1,
+                    "targetId": "typeOfAbortion",
                     "visibility": "visible"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "deliveryOutcomes",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "deliveryOutcome",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "liveBirthNumbers",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "stillbirthNumbers",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "placeOfDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "dateOfDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "modeOfDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "birthAttendant",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "anyComplicationsDuringDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "complicationsDuringDelivery",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "counsellingAdverseEvent",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "counsellingAbortion",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "counsellingStillBirth",
+                    "visibility": "gone"
+                },
+                {
+                    "greaterThanOrEqual": 1,
+                    "targetId": "counsellingNeonatalDeath",
+                    "visibility": "gone"
+                }
+            ]
+        },
+        {
+            "family": "abortion",
+            "fieldName": "Type of Abortion",
+            "id": "typeOfAbortion",
+            "orderId": 2,
+            "isSummary": false,
+            "isMandatory": true,
+            "viewType": "SingleSelectionView",
+            "isEnabled": true,
+            "title": "Type of Abortion",
+            "titleCulture": "গর্ভপাতের ধরন",
+            "errorMessage": "Please select type of abortion",
+            "errorMessageCulture": "অনুগ্রহ করে গর্ভপাতের ধরন নির্বাচন করুন",
+            "visibility": "gone",
+            "optionsList":
+            [
+                {
+                    "id": "spontaneous",
+                    "name": "Spontaneous",
+                    "cultureValue": "অনাকাঙ্খিত গর্ভপাত"
+                },
+                {
+                    "id": "induced",
+                    "name": "Induced",
+                    "cultureValue": "ইচ্ছাকৃতভাবে/চিকিৎসার মাধ্যমে গর্ভপাত"
                 }
             ],
-            "orderId": 14,
+            "condition":
+            []
+        },
+        {
+            "familyOrder": 2,
+            "id": "deliveryOutcomes",
+            "title": "Delivery outcomes",
+            "titleCulture": "প্রসবের ফলাফল",
+            "viewType": "CardView"
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Delivery outcome",
+            "id": "deliveryOutcome",
+            "orderId": 1,
+            "isSummary": false,
+            "viewType": "TextLabel",
+            "isMandatory": false,
             "isEnabled": true,
+            "title": "Delivery outcome",
+            "titleCulture": "প্রসবের ফলাফল",
+            "visibility": "visible"
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Live Birth Numbers",
+            "id": "liveBirthNumbers",
+            "orderId": 2,
+            "isSummary": false,
+            "viewType": "EditText",
+            "inputType": 2,
             "isMandatory": true,
-            "isNeededDefault": true,
+            "isEnabled": true,
+            "title": "Live Birth",
+            "titleCulture": "জীবিত জন্ম",
+            "errorMessage": "Please enter number of live births",
+            "errorMessageCulture": "অনুগ্রহ করে জীবিত জন্মের সংখ্যা লিখুন",
+            "visibility": "visible",
+            "hint": "Enter number",
+            "hintCulture": "সংখ্যা লিখুন",
+            "maxLength": 1,
+            "minValue": 0,
+            "maxValue": 5,
+            "condition":
+            []
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Stillbirth Numbers",
+            "id": "stillbirthNumbers",
+            "orderId": 3,
+            "isSummary": false,
+            "viewType": "EditText",
+            "inputType": 2,
+            "isMandatory": true,
+            "isEnabled": true,
+            "title": "Stillbirth",
+            "titleCulture": "মৃত জন্ম",
+            "errorMessage": "Please enter number of stillbirths",
+            "errorMessageCulture": "অনুগ্রহ করে মৃত জন্মের সংখ্যা লিখুন",
+            "visibility": "visible",
+            "hint": "Enter number",
+            "hintCulture": "সংখ্যা লিখুন",
+            "maxLength": 2,
+            "minValue": 0
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Place of delivery",
+            "id": "placeOfDelivery",
+            "orderId": 4,
+            "isSummary": false,
+            "isMandatory": true,
             "viewType": "SingleSelectionView",
-            "errorMessage": "Please select a valid option",
-            "isSummary": true,
+            "isEnabled": true,
+            "title": "Place of delivery",
+            "titleCulture": "প্রসবের স্থান",
+            "errorMessage": "Please select place of delivery",
+            "errorMessageCulture": "অনুগ্রহ করে প্রসবের স্থান নির্বাচন করুন",
+            "visibility": "visible",
+            "optionsList":
+            [
+                {
+                    "id": "home",
+                    "name": "Home",
+                    "cultureValue": "বাড়িতে"
+                },
+                {
+                    "id": "govtHealthFacility",
+                    "name": "Government Health Facility",
+                    "cultureValue": "সরকারি স্বাস্থ্যকেন্দ্রে"
+                },
+                {
+                    "id": "privateFacility",
+                    "name": "Private facility",
+                    "cultureValue": "বেসরকারি স্বাস্থ্যকেন্দ্রে"
+                }
+            ],
+            "condition":
+            [
+                {
+                    "eq": "home",
+                    "targetId": "birthAttendant",
+                    "visibility": "visible"
+                }
+            ]
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Date of delivery",
+            "id": "dateOfDelivery",
+            "orderId": 5,
+            "isSummary": false,
+            "isMandatory": true,
+            "viewType": "DatePicker",
+            "isEnabled": true,
+            "title": "Date of delivery",
+            "titleCulture": "প্রসবের তারিখ",
+            "errorMessage": "Please select date of delivery",
+            "errorMessageCulture": "অনুগ্রহ করে প্রসবের তারিখ নির্বাচন করুন",
+            "visibility": "visible",
+            "hint": "Select date",
+            "hintCulture": "তারিখ নির্বাচন করুন",
+            "disableFutureDate": true
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Mode of Delivery",
+            "id": "modeOfDelivery",
+            "orderId": 6,
+            "isSummary": false,
+            "isMandatory": true,
+            "viewType": "SingleSelectionView",
+            "isEnabled": true,
+            "title": "Mode of Delivery",
+            "titleCulture": "প্রসবের পদ্ধতি",
+            "errorMessage": "Please select mode of delivery",
+            "errorMessageCulture": "অনুগ্রহ করে প্রসবের পদ্ধতি নির্বাচন করুন",
+            "visibility": "visible",
+            "optionsList":
+            [
+                {
+                    "id": "normalDelivery",
+                    "name": "Normal Delivery",
+                    "cultureValue": "স্বাভাবিক"
+                },
+                {
+                    "id": "assistedDelivery",
+                    "name": "Assisted Delivery",
+                    "cultureValue": "প্রসবে সহায়তা নিয়ে প্রসব করাতে হয়েছে (ভ্যাকুয়াম কাপ বা ফোরসেপ ব্যবহার করে প্রসব)"
+                },
+                {
+                    "id": "cesareanSection",
+                    "name": "Cesarean Section",
+                    "cultureValue": "সিজারিয়ান"
+                }
+            ]
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Birth Attendant",
+            "id": "birthAttendant",
+            "orderId": 7,
+            "isSummary": false,
+            "isMandatory": true,
+            "viewType": "Spinner",
+            "isEnabled": true,
+            "title": "Birth Attendant",
+            "titleCulture": "প্রসবের সহায়তাকারী",
+            "errorMessage": "Please select birth attendant",
+            "errorMessageCulture": "অনুগ্রহ করে প্রসবের সহায়তাকারী নির্বাচন করুন",
+            "visibility": "gone",
+            "optionsList":
+            [
+                {
+                    "id": "fwv",
+                    "name": "FWV (Family welfare visitor)",
+                    "cultureValue": "এফ ডাব্লিউ ভি"
+                },
+                {
+                    "id": "csbaBrac",
+                    "name": "CSBA-BRAC (Community based Skilled birth attendant)",
+                    "cultureValue": "সি এস বি এ (ব্র্যাক)"
+                },
+                {
+                    "id": "csbaOther",
+                    "name": "CSBA-Other (Community based Skilled birth attendant)",
+                    "cultureValue": "সি এস বি এ (অন্যান্য)"
+                },
+                {
+                    "id": "healthWorker",
+                    "name": "Health worker",
+                    "cultureValue": "স্বাস্থ্যকর্মী"
+                },
+                {
+                    "id": "nurse",
+                    "name": "Nurse",
+                    "cultureValue": "নার্স"
+                },
+                {
+                    "id": "midwife",
+                    "name": "Midwife",
+                    "cultureValue": "মিডওয়াইফ"
+                },
+                {
+                    "id": "doctor",
+                    "name": "Doctor",
+                    "cultureValue": "ডাক্তার"
+                },
+                {
+                    "id": "untrainedBirthAttendant",
+                    "name": "Untrained Birth attendant",
+                    "cultureValue": "অপ্রশিক্ষিত ধাত্রী"
+                },
+                {
+                    "id": "other",
+                    "name": "Other",
+                    "cultureValue": "অন্যান্য"
+                }
+            ]
+        },
+        {
+            "family": "deliveryOutcomes",
+            "fieldName": "Any complications during delivery?",
+            "id": "anyComplicationsDuringDelivery",
+            "orderId": 8,
+            "isSummary": false,
+            "isMandatory": true,
+            "viewType": "SingleSelectionView",
+            "isEnabled": true,
+            "title": "Any complications during delivery?",
+            "titleCulture": "প্রসব কালীন কোন জটিলতা হয়েছিল কিনা",
+            "errorMessage": "Please select if there were any complications",
+            "errorMessageCulture": "অনুগ্রহ করে নির্বাচন করুন যে কোন জটিলতা ছিল কিনা",
+            "visibility": "visible",
             "optionsList":
             [
                 {
@@ -6492,838 +7245,143 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
                 }
             ],
             "optionType": "boolean",
-            "readOnly": true,
-            "title": "Has referral been made?",
-            "titleCulture": "রেফারেল করা হয়েছে কিনা?",
-            "visibility": "gone"
+            "condition":
+            [
+                {
+                    "eq": "yes",
+                    "targetId": "complicationsDuringDelivery",
+                    "visibility": "visible"
+                }
+            ]
         },
         {
-            "condition":
-            [],
-            "defaultValue": null,
-            "errorMessage": "Please select Referral Facility",
-            "cultureErrorMessage": "অনুগ্রহ করে রেফারেল সুবিধার ধরন নির্বাচন করুন",
-            "family": "pncChild",
-            "fieldName": "Referral place",
-            "id": "childReferralFacilityType",
-            "isEditable": true,
+            "family": "deliveryOutcomes",
+            "fieldName": "Complications during delivery",
+            "id": "complicationsDuringDelivery",
+            "orderId": 9,
+            "isSummary": false,
+            "viewType": "DialogCheckbox",
+            "isMandatory": true,
             "isEnabled": true,
-            "isMandatory": false,
-            "isNeededDefault": true,
-            "isSummary": true,
-            "orderId": 15,
+            "title": "Complications during delivery",
+            "titleCulture": "প্রসবকালীন জটিলতা",
+            "errorMessage": "Please select complications",
+            "errorMessageCulture": "অনুগ্রহ করে জটিলতা নির্বাচন করুন",
+            "visibility": "gone",
+            "hint": "complications",
+            "hintCulture": "জটিলতা নির্বাচন করুন",
             "optionsList":
             [
                 {
-                    "id": "medicalCollegeHospital",
-                    "name": "Medical College Hospital",
-                    "cultureValue": "মেডিকেল কলেজ হাসপাতাল"
+                    "id": "excessiveBleeding",
+                    "name": "Excessive bleeding",
+                    "cultureValue": "অতিরিক্ত রক্তক্ষরণ"
                 },
                 {
-                    "id": "governmentHospital",
-                    "name": "Government Hospital",
-                    "cultureValue": "সরকারি হাসপাতাল"
+                    "id": "convulsions",
+                    "name": "Convulsions",
+                    "cultureValue": "খিঁচুনি"
                 },
                 {
-                    "id": "upazilaHealthComplex",
-                    "name": "Upazila Health Complex",
-                    "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"
+                    "id": "prolongedLabor",
+                    "name": "Prolonged labor",
+                    "cultureValue": "বিলম্বিত প্রসব"
                 },
                 {
-                    "id": "privateHospital",
-                    "name": "Private Hospital/Clinic",
-                    "cultureValue": "বেসরকারি হাসপাতাল/ক্লিনিক"
+                    "id": "obstructedLabor",
+                    "name": "Obstructed labor",
+                    "cultureValue": "বাধাগ্রস্ত প্রসব"
                 },
                 {
-                    "id": "hwc",
-                    "name": "Health & Family Welfare Center",
-                    "cultureValue": "স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"
+                    "id": "multipleBirths",
+                    "name": "Multiple births",
+                    "cultureValue": "জমজ প্রসব"
                 },
                 {
-                    "id": "communityClinic",
-                    "name": "Community Clinic",
-                    "cultureValue": "কমিউনিটি ক্লিনিক"
+                    "id": "retainedPlacenta",
+                    "name": "Retained Placenta",
+                    "cultureValue": "গর্ভফুল আটকে গিয়েছিল"
+                },
+                {
+                    "id": "other",
+                    "name": "Other",
+                    "cultureValue": "অন্যান্য"
+                },
+                {
+                    "id": "dontKnow",
+                    "name": "Don''t know",
+                    "cultureValue": "জানা নেই"
                 }
+            ]
+        },
+        {
+            "familyOrder": 4,
+            "id": "counsellingAdverseEvent",
+            "isSummary": true,
+            "title": "Counselling in case of adverse event",
+            "titleCulture": "প্রতিকূল ঘটনার ক্ষেত্রে কাউন্সেলিং",
+            "viewType": "CardView"
+        },
+        {
+            "family": "counsellingAdverseEvent",
+            "fieldName": "Emotional Support",
+            "id": "counsellingEmotionalSupport",
+            "orderId": 1,
+            "isSummary": true,
+            "viewType": "Instruction",
+            "isMandatory": false,
+            "isEnabled": true,
+            "title": "Emotional Support",
+            "titleCulture": "মানসিক সহায়তা",
+            "visibility": "visible",
+            "instructions":
+            [
+                "I am very sorry for your loss. I know this is an incredibly difficult time for you and your family. What you are feeling right now - whether it''s sadness, anger, confusion, or numbness - all of these feelings are completely normal. There is no right or wrong way to grieve.",
+                "It''s important that you allow yourself to feel these emotions. Don''t hold them inside. Talk to your partner, your family, or someone you trust about how you''re feeling. Some days will be harder than others, and that''s okay. Healing takes time, and everyone heals at their own pace.",
+                "If you feel comfortable, you can also connect with other mothers who have experienced similar losses. There are support groups available that can help. And if you ever feel overwhelmed or need professional support, please don''t hesitate to reach out. We are here to help you.",
+                "Remember, seeking help is a sign of strength, not weakness. Your feelings matter, and you deserve support during this difficult time."
             ],
-            "title": "Referral place",
-            "titleCulture": "রেফারেলের স্থান",
-            "viewType": "Spinner",
-            "visibility": "gone"
+            "instructionsCulture":
+            [
+                "আমি আপনার ক্ষতির জন্য খুব দুঃখিত। আমি জানি এটি আপনার এবং আপনার পরিবারের জন্য একটি অবিশ্বাস্যভাবে কঠিন সময়। আপনি এখন যা অনুভব করছেন - তা দুঃখ, রাগ, বিভ্রান্তি বা অসাড়তা হোক - এই সমস্ত অনুভূতি সম্পূর্ণ স্বাভাবিক। শোক করার কোন সঠিক বা ভুল উপায় নেই।",
+                "আপনার নিজের জন্য এই আবেগগুলো অনুভব করা গুরুত্বপূর্ণ। এগুলো ভিতরে রাখবেন না। আপনার সঙ্গী, পরিবার বা কাউকে বিশ্বাস করেন এমন কারো সাথে আপনার অনুভূতি সম্পর্কে কথা বলুন। কিছু দিন অন্যদের চেয়ে কঠিন হবে, এবং সেটা ঠিক আছে। নিরাময়ের জন্য সময় লাগে, এবং প্রত্যেকে নিজের গতিতে নিরাময় করে।",
+                "আপনি যদি স্বাচ্ছন্দ্য বোধ করেন, আপনি অন্যান্য মায়েদের সাথেও সংযুক্ত হতে পারেন যারা অনুরূপ ক্ষতি অনুভব করেছেন। সহায়তা গোষ্ঠী উপলব্ধ যা সাহায্য করতে পারে। এবং যদি আপনি কখনও অভিভূত বোধ করেন বা পেশাদার সহায়তার প্রয়োজন হয়, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করতে দ্বিধা করবেন না। আমরা এখানে আপনাকে সাহায্য করার জন্য আছি।",
+                "মনে রাখবেন, সাহায্য চাওয়া শক্তির লক্ষণ, দুর্বলতা নয়। আপনার অনুভূতি গুরুত্বপূর্ণ, এবং এই কঠিন সময়ে আপনি সহায়তার যোগ্য।"
+            ]
+        },
+        {
+            "family": "counsellingAdverseEvent",
+            "fieldName": "Future Pregnancy Planning",
+            "id": "counsellingFuturePregnancyPlanning",
+            "orderId": 2,
+            "isSummary": true,
+            "viewType": "Instruction",
+            "isMandatory": false,
+            "isEnabled": true,
+            "title": "Future Pregnancy Planning",
+            "titleCulture": "ভবিষ্যত গর্ভাবস্থার পরিকল্পনা",
+            "visibility": "visible",
+            "instructions":
+            [
+                "I know this may be difficult to think about right now, but I want to talk to you about family planning for your future health and wellbeing",
+                "It''s very important to wait at least 6 months before becoming pregnant again. Your body needs this time to heal completely, both physically and emotionally. Becoming pregnant too soon can increase risks for you and your future baby.",
+                "To prevent pregnancy during this time, I recommend using a family planning method. We have several options available: IUD, contraceptive pills, injections, condoms, and other methods. We can discuss which method would work best for you based on your health and preferences. All of these methods are safe and effective.",
+                "Remember, you can become pregnant again even before your periods return, so it''s important to start family planning right away if you don''t want to conceive immediately.",
+                "When you and your family decide you''re ready to try for another pregnancy, please come see us first. We''ll make sure you''re taking folic acid tablets, eating well, and managing any health conditions. We''ll also help you register for antenatal care as early as possible in your next pregnancy - ideally within the first 3 months - so we can monitor you closely and ensure a healthy pregnancy."
+            ],
+            "instructionsCulture":
+            [
+                "আমি জানি এটি এখন ভাবতে কঠিন হতে পারে, কিন্তু আমি আপনার ভবিষ্যত স্বাস্থ্য এবং সুস্থতার জন্য পরিবার পরিকল্পনা সম্পর্কে কথা বলতে চাই",
+                "আবার গর্ভবতী হওয়ার আগে কমপক্ষে 6 মাস অপেক্ষা করা খুবই গুরুত্বপূর্ণ। আপনার শরীরের এই সময় প্রয়োজন সম্পূর্ণভাবে নিরাময়ের জন্য, শারীরিক এবং মানসিক উভয়ভাবেই। খুব শীঘ্রই গর্ভবতী হওয়া আপনার এবং আপনার ভবিষ্যত শিশুর জন্য ঝুঁকি বাড়াতে পারে।",
+                "এই সময়ে গর্ভাবস্থা প্রতিরোধ করতে, আমি একটি পরিবার পরিকল্পনা পদ্ধতি ব্যবহার করার পরামর্শ দিই। আমাদের কাছে বেশ কয়েকটি বিকল্প উপলব্ধ: IUD, গর্ভনিরোধক বড়ি, ইনজেকশন, কনডম এবং অন্যান্য পদ্ধতি। আমরা আপনার স্বাস্থ্য এবং পছন্দের উপর ভিত্তি করে কোন পদ্ধতিটি আপনার জন্য সবচেয়ে ভাল কাজ করবে তা নিয়ে আলোচনা করতে পারি। এই সমস্ত পদ্ধতি নিরাপদ এবং কার্যকর।",
+                "মনে রাখবেন, আপনার মাসিক ফিরে আসার আগেও আপনি আবার গর্ভবতী হতে পারেন, তাই যদি আপনি অবিলম্বে গর্ভধারণ করতে না চান তবে পরিবার পরিকল্পনা শুরু করা গুরুত্বপূর্ণ।",
+                "যখন আপনি এবং আপনার পরিবার সিদ্ধান্ত নেন যে আপনি আরেকটি গর্ভাবস্থার জন্য প্রস্তুত, অনুগ্রহ করে প্রথমে আমাদের দেখুন। আমরা নিশ্চিত করব যে আপনি ফলিক অ্যাসিড ট্যাবলেট গ্রহণ করছেন, ভাল খাচ্ছেন এবং কোন স্বাস্থ্য সমস্যা পরিচালনা করছেন। আমরা আপনার পরবর্তী গর্ভাবস্থায় যত তাড়াতাড়ি সম্ভব - আদর্শভাবে প্রথম 3 মাসের মধ্যে - প্রসবপূর্ব যত্নের জন্য নিবন্ধন করতে সাহায্য করব যাতে আমরা আপনাকে ঘনিষ্ঠভাবে পর্যবেক্ষণ করতে পারি এবং একটি সুস্থ গর্ভাবস্থা নিশ্চিত করতে পারি।"
+            ]
         }
-    ],
-    "time": 1772173111827
+    ]
 }
-', 'pncChild', 4, true, false, NULL, NULL, '2024-06-11 09:43:51.247947+00', '2024-06-11 09:43:51.247947+00', '{COMMUNITY}'),
-	(26, '{"time": 1678841138701, "formLayout": [{"id": "eyeCare", "title": "Eye Care", "viewType": "CardView", "familyOrder": 8.0, "titleCulture": "চোখ পরীক্ষা", "isDefaultVisible": true}, {"id": "eyeTestOutcome", "title": "Eye Test Outcome", "family": "eyeCare", "orderId": 1.0, "viewType": "Spinner", "condition": [{"eqList": ["cataracts", "myopia", "otherProblem"], "targetId": "referPlace", "visibility": "visible"}, {"eq": "presbyopia", "targetId": "glassPower", "visibility": "visible"}], "fieldName": "Eye Test Outcome", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "myopia", "name": "Myopia", "cultureValue": "দূরদৃষ্টি সমস্যা"}, {"id": "presbyopia", "name": "Presbyopia", "cultureValue": "প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"}, {"id": "otherProblem", "name": "Other Problem", "cultureValue": "অন্যান্য সমস্যা"}, {"id": "noProblem", "name": "No Problem", "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখ পরীক্ষার ফলাফল", "isNeededDefault": true, "isDefaultVisible": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glassPower", "title": "Glass Power", "family": "eyeCare", "orderId": 2.0, "viewType": "Spinner", "condition": [{"eqList": ["+1.00", "+1.50", "+2.00", "+2.50", "+3.00"], "targetId": "haveTheGlassesBeenSold", "visibility": "visible"}], "fieldName": "Glass Power", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "+1.00", "name": "+1.00"}, {"id": "+1.50", "name": "+1.50"}, {"id": "+2.00", "name": "+2.00"}, {"id": "+2.50", "name": "+2.50"}, {"id": "+3.00", "name": "+3.00"}], "errorMessage": "Please select a valid option", "titleCulture": "পাওয়ার", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "haveTheGlassesBeenSold", "title": "Have the glasses been sold?", "family": "eyeCare", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eq": "Yes", "targetId": "typeOfGlass", "visibility": "visible"}], "fieldName": "Have the glasses been sold?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমা দেয়া হয়েছে কি", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfGlass", "title": "Type of Glass", "family": "eyeCare", "orderId": 4.0, "viewType": "Spinner", "condition": [{"eqList": ["biFocal", "singleVision"], "targetId": "typeOfFrame", "visibility": "visible"}], "fieldName": "Type of Glass", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "biFocal", "name": "Bi Focal", "cultureValue": "বাই-ফোকাল"}, {"id": "singleVision", "name": "Single Vision", "cultureValue": "সিঙ্গেল ভিশন"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমার ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfFrame", "title": "Type of Frame", "family": "eyeCare", "orderId": 5.0, "viewType": "Spinner", "condition": [{"eqList": ["Metal", "Plastic"], "targetId": "firstTimeUser", "visibility": "visible"}], "fieldName": "Type of Frame", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Metal", "name": "Metal", "cultureValue": "মেটাল"}, {"id": "Plastic", "name": "Plastic", "cultureValue": "প্লাস্টিক"}], "errorMessage": "Please select a valid option", "titleCulture": "ফ্রেমের ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "firstTimeUser", "title": "First time user?", "family": "eyeCare", "orderId": 6.0, "viewType": "Spinner", "condition": [{"eq": "Other Problem", "targetId": "otherEyeTestOutcome", "visibility": "visible"}], "fieldName": "First time user?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রথম চশমা ব্যবহারকারী কিনা", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referPlace", "title": "Refer Place", "family": "eyeCare", "orderId": 7.0, "viewType": "Spinner", "condition": [], "fieldName": "Refer Place", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Vision Center", "name": "Vision Center", "cultureValue": "ভিশন সেন্টার"}, {"id": "PSP Camp", "name": "PSP Camp", "cultureValue": "পিএসপি ক্যাম্প"}, {"id": "Medical College Hospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "Govt/Private Specialized Hospital", "name": "Govt/Private Specialized Hospital", "cultureValue": "সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"}, {"id": "Others", "name": "Others", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারের স্থান", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}]}', 'eye_care', 22, true, false, NULL, NULL, '2026-03-02 07:50:53.780667+00', '2026-03-02 07:50:53.780667+00', '{COMMUNITY}'),
-	(27, '{"time": 1678841138701, "formLayout": [{"id": "cataract", "title": "Eye Problems", "viewType": "CardView", "familyOrder": 1.0, "titleCulture": "চোখের সমস্যা সমূহ"}, {"id": "eyeDisease", "title": "Types of Eye Diseases", "family": "cataract", "orderId": 1.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["cataracts", "lecrimalTearDuctProblem", "pterygium", "glaucoma"], "targetId": "historyOfOtherDiseases", "visibility": "visible"}, {"eqList": ["myopia", "otherProblem"], "targetId": "referPlace", "visibility": "visible"}, {"eq": "presbyopia", "targetId": "glassPower", "visibility": "visible"}, {"eq": "otherProblem", "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Types of Eye Diseases", "isEnabled": true, "isSummary": true, "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "lecrimalTearDuctProblem", "name": "Lecrimal (Tear Duct) Problem", "cultureValue": "নেত্রনালীর সমস্যা"}, {"id": "pterygium", "name": "Pterygium", "cultureValue": "টেরিজিয়াম/মাংসবৃদ্ধি"}, {"id": "glaucoma", "name": "Glaucoma", "cultureValue": "গ্লুকোমা"}, {"id": "myopia", "name": "Myopia", "cultureValue": "দূরদৃষ্টি সমস্যা"}, {"id": "presbyopia", "name": "Presbyopia", "cultureValue": "প্রেসবায়োপিয়া বা নিকট দৃষ্টি সমস্যা"}, {"id": "otherProblem", "name": "Other Problem", "cultureValue": "অন্যান্য সমস্যা"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখের রোগের ধরন", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glassPower", "title": "Glass Power", "family": "cataract", "orderId": 2.0, "viewType": "Spinner", "condition": [{"eqList": ["+1.00", "+1.50", "+2.00", "+2.50", "+3.00"], "targetId": "haveTheGlassesBeenSold", "visibility": "visible"}], "fieldName": "Glass Power", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "+1.00", "name": "+1.00"}, {"id": "+1.50", "name": "+1.50"}, {"id": "+2.00", "name": "+2.00"}, {"id": "+2.50", "name": "+2.50"}, {"id": "+3.00", "name": "+3.00"}], "errorMessage": "Please select a valid option", "titleCulture": "পাওয়ার", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "haveTheGlassesBeenSold", "title": "Have the glasses been sold?", "family": "cataract", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eq": "Yes", "targetId": "typeOfGlass", "visibility": "visible"}, {"eq": "No", "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Have the glasses been sold?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমা দেয়া হয়েছে কি", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfGlass", "title": "Type of Glass", "family": "cataract", "orderId": 4.0, "viewType": "Spinner", "condition": [{"eqList": ["biFocal", "singleVision"], "targetId": "typeOfFrame", "visibility": "visible"}], "fieldName": "Type of Glass", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "biFocal", "name": "Bi Focal", "cultureValue": "বাই-ফোকাল"}, {"id": "singleVision", "name": "Single Vision", "cultureValue": "সিঙ্গেল ভিশন"}], "errorMessage": "Please select a valid option", "titleCulture": "চশমার ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "typeOfFrame", "title": "Type of Frame", "family": "cataract", "orderId": 5.0, "viewType": "Spinner", "condition": [{"eqList": ["Metal", "Plastic"], "targetId": "firstTimeUser", "visibility": "visible"}], "fieldName": "Type of Frame", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Metal", "name": "Metal", "cultureValue": "মেটাল"}, {"id": "Plastic", "name": "Plastic", "cultureValue": "প্লাস্টিক"}], "errorMessage": "Please select a valid option", "titleCulture": "ফ্রেমের ধরণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "firstTimeUser", "title": "First time user?", "family": "cataract", "orderId": 6.0, "viewType": "Spinner", "condition": [{"eqList": ["Yes", "No"], "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "First time user?", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "প্রথম চশমা ব্যবহারকারী কিনা", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referPlace", "title": "Refer place", "family": "cataract", "orderId": 2.0, "viewType": "Spinner", "condition": [{"eqList": ["upazilaHealthComplex", "districtHospital", "medicalCollegeHospital", "govtPrivateSpecializedHospital", "others"], "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Refer place", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "upazilaHealthComplex", "name": "Upazila Health Complex", "cultureValue": "উপজেলা স্বাস্থ্য কমপ্লেক্স"}, {"id": "districtHospital", "name": "District Hospital", "cultureValue": "জেলা সদর হাসপাতাল"}, {"id": "medicalCollegeHospital", "name": "Medical College Hospital", "cultureValue": "মেডিকেল কলেজ হাসপাতাল"}, {"id": "govtPrivateSpecializedHospital", "name": "Govt/Private Specialized Hospital", "cultureValue": "সরকারি/বেসরকারি বিশেষায়িত হাসপাতাল"}, {"id": "others", "name": "Others", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "রেফারের স্থান", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "historyOfOtherDiseases", "title": "History of other Diseases", "family": "cataract", "orderId": 1.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["diabetes", "hypertension", "asthma", "heartDisease", "Eye Pressure", "noProblem"], "targetId": "patientReferredForOperation", "visibility": "visible"}], "fieldName": "History of other Diseases", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "diabetes", "name": "Diabetes", "cultureValue": "ডায়াবেটিস"}, {"id": "hypertension", "name": "Hypertension", "cultureValue": "উচ্চ রক্তচাপ"}, {"id": "asthma", "name": "Asthma", "cultureValue": "হাপানি"}, {"id": "heartDisease", "name": "Heart Disease", "cultureValue": "হৃদরোগ"}, {"id": "Eye Pressure", "name": "Eye Pressure", "cultureValue": "চোঁখের প্রেসার"}, {"id": "noProblem", "name": "No Problem", "reset": true, "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "অন্যান্য রোগের ইতিহাস ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "patientReferredForOperation", "title": "Has the patient is referred for operation?", "family": "cataract", "orderId": 2.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "operationName", "visibility": "visible"}, {"eq": "No", "targetId": "reason", "visibility": "visible"}], "fieldName": "Has the patient is referred for operation?", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "রোগী অপারেশনের জন্য রেফার করা হয়েছে কিনা?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "operationName", "title": "Operation Name", "family": "cataract", "orderId": 3.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["cataracts", "DCT", "DCR", "pterygium", "other"], "targetId": "pseudophakiaPostCataractSurgery", "visibility": "visible"}], "fieldName": "Operation Name", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "cataracts", "name": "Cataracts", "cultureValue": "ছানি"}, {"id": "DCT", "name": "DCT", "cultureValue": "ডিসিটি/নেত্রনালী"}, {"id": "DCR", "name": "DCR", "cultureValue": "ডিসিআর/নেত্রনালী"}, {"id": "pterygium", "name": "Pterygium", "cultureValue": "টেরিজিয়াম/মাংসবৃদ্ধি"}, {"id": "other", "name": "Other", "cultureValue": "অন্যান্য"}], "errorMessage": "Please select a valid option", "titleCulture": "অপারেশনের নাম", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "reason", "title": "Reason", "family": "cataract", "orderId": 4.0, "viewType": "MultiSelectSpinner", "condition": [{"eqList": ["diabetes", "hypertension", "highIOP", "heartDisease", "lecrimalDuctProblem", "financialIssue", "noProblem"], "targetId": "pseudophakiaPostCataractSurgery", "visibility": "visible"}], "fieldName": "Reason", "isEnabled": true, "isSummary": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "diabetes", "name": "Diabetes", "cultureValue": "ডায়াবেটিস"}, {"id": "hypertension", "name": "Hypertension", "cultureValue": "উচ্চ রক্তচাপ"}, {"id": "highIOP", "name": "High IOP", "cultureValue": "হাই আইওপি"}, {"id": "heartDisease", "name": "Heart Disease", "cultureValue": "হৃদরোগ"}, {"id": "lecrimalDuctProblem", "name": "Lecrimal Duct Problem", "cultureValue": "নেত্রনালীর সমস্যা"}, {"id": "financialIssue", "name": "Financial issue", "cultureValue": "আর্থিক সমস্যা"}, {"id": "noProblem", "name": "No Problem", "cultureValue": "সমস্যা নেই"}], "errorMessage": "Please select a valid option", "titleCulture": "কারণ", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "pseudophakiaPostCataractSurgery", "title": "Pseudophakia/ Post-cataract surgery ", "family": "cataract", "orderId": 5.0, "viewType": "SingleSelectionView", "condition": [{"eqList": ["Yes", "No"], "targetId": "ncdServiceProvided", "visibility": "visible"}], "fieldName": "Pseudophakia/ Post-cataract surgery ", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "সিওডোফাকিয়া বা পূর্বে একচোখ অপারেশন হয়েছে", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "ncdServiceProvided", "title": "Has NCD service been provided?", "family": "cataract", "orderId": 6.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "bpLog", "visibility": "visible"}, {"eq": "Yes", "targetId": "isBeforeHtnDiagnosis", "visibility": "visible"}, {"eq": "Yes", "targetId": "bpLogDetails", "visibility": "visible"}, {"eq": "Yes", "targetId": "isRegularSmoker", "visibility": "visible"}, {"eq": "Yes", "targetId": "glucoseLog", "visibility": "visible"}, {"eq": "Yes", "targetId": "isBeforeDiabetesDiagnosis", "visibility": "visible"}, {"eq": "Yes", "targetId": "glucoseType", "visibility": "visible"}, {"eq": "Yes", "targetId": "glucose", "visibility": "visible"}, {"eq": "Yes", "targetId": "bioMetrics", "visibility": "visible"}, {"eq": "Yes", "targetId": "height", "visibility": "visible"}, {"eq": "Yes", "targetId": "weight", "visibility": "visible"}, {"eq": "Yes", "targetId": "bmi", "visibility": "visible"}, {"eq": "No", "targetId": "referralInformation", "visibility": "visible"}, {"eq": "No", "targetId": "whoReferredThisPerson", "visibility": "visible"}], "fieldName": "Has NCD service been provided?", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "এনসিডি সার্ভিস দেওয়া হয়েছে কি?", "isNeededDefault": true, "multipleParents": {"eyeDisease": ["otherProblem"], "referPlace": ["upazilaHealthComplex", "districtHospital", "medicalCollegeHospital", "govtPrivateSpecializedHospital", "others"], "firstTimeUser": ["Yes", "No"], "haveTheGlassesBeenSold": ["No"], "pseudophakiaPostCataractSurgery": ["Yes", "No"]}, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "bpLog", "title": "Blood Pressure & Vitals", "viewType": "CardView", "visibility": "gone", "familyOrder": 3.0, "titleCulture": "রক্তচাপের গুরুত্বপূর্ণ উপাদান"}, {"id": "height", "hint": "Enter Height", "title": "Height (in cm)", "family": "bpLog", "orderId": 3.0, "maxValue": 300.0, "minValue": 50.0, "viewType": "EditText", "condition": [], "fieldName": "Height", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "উচ্চতা লিখুন", "isMandatory": true, "errorMessage": "Height is required and must be in a range from 50 to 300", "isNotDefault": true, "titleCulture": "উচ্চতা (সেন্টিমিটারে)", "cultureErrorMessage": "উচ্চতা প্রয়োজন এবং ৫০ থেকে ৩০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "weight", "hint": "Enter Weight", "title": "Weight (in kg)", "family": "bpLog", "orderId": 4.0, "maxValue": 400.0, "minValue": 10.0, "viewType": "EditText", "condition": [], "fieldName": "Weight", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "ওজন লিখুন", "isMandatory": true, "errorMessage": "Weight is required and must be in a range from 10 to 400", "isNotDefault": false, "titleCulture": "ওজন (কিলোগ্রামে)", "cultureErrorMessage": "ওজন প্রয়োজন এবং ১০ থেকে ৪০০ রেঞ্জের মধ্যে হতে হবে"}, {"id": "bmi", "title": "BMI", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "visibility": "gone", "titleCulture": "বিএমআই"}, {"id": "isBeforeHtnDiagnosis", "title": "Have you been diagnosed with High Blood Pressure or Hypertension before?", "family": "bpLog", "orderId": 1.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "medicationFrequencyBp", "visibility": "visible"}], "fieldName": "Have you been diagnosed with High Blood Pressure or Hypertension before?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আগে আপনার কি কখনও উচ্চ রক্তচাপ বা হাইপারটেনশন রোগ নির্ণয় হয়েছিল?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "medicationFrequencyBp", "title": "Are you taking medication regularly?", "family": "bpLog", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eqList": ["Yes", "Need basis (When feel unwell)"], "targetId": "medicationTakenDaysBp", "visibility": "visible"}], "fieldName": "Are you taking medication regularly?", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "localDataCache": "conditions", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন"}, {"id": "bpLogDetails", "title": "Blood Pressure", "family": "bpLog", "orderId": 2.0, "maxValue": 300.0, "minValue": 30.0, "viewType": "BP", "fieldName": "Blood Pressure", "isEnabled": true, "isSummary": true, "maxLength": 3.0, "totalCount": 2.0, "visibility": "gone", "isMandatory": true, "errorMessage": "Please enter a blood pressure value", "instructions": ["Ensure participant has rested for at least 5 minutes before capturing readings.", "Ensure participant is sitting calmly on a chair/stool with their feet flat on the floor, their back upright and supported.", "Rest the participant''s arm on a flat surface at heart level.", "Place the bottom of the cuff above the bend of the elbow.", "Take at least 2 readings (on separate arms of the participant) with a gap/break of 1 minute between the two readings and record both results."], "titleCulture": "রক্তচাপ", "pulseMaxValue": 300.0, "pulseMinValue": 35.0, "mandatoryCount": 1.0, "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে রক্তচাপের ভ্যালু লিখুন", "instructionsCulture": ["নিশ্চিত করুন যে অংশগ্রহণকারী রিডিং ক্যাপচার করার আগে কমপক্ষে 5 মিনিটের জন্য বিশ্রাম নিয়েছে।", "নিশ্চিত করুন যে অংশগ্রহণকারী একটি চেয়ার/স্টুলে তাদের পা মেঝেতে সমতল রেখে শান্তভাবে বসে আছে এবং তাদের পিঠ সোজা এবং সমর্থিত।", "হার্ট লেভেলে সমতল পৃষ্ঠে অংশগ্রহণকারীর বাহু বিশ্রাম করুন।", "কাফের নীচের অংশটি কনুইয়ের বাঁকের উপরে রাখুন।", "দুটি রিডিংয়ের মধ্যে 1 মিনিটের ব্যবধান/ব্রেক সহ কমপক্ষে 2টি রিডিং নিন (অংশগ্রহণকারীর পৃথক বাহুতে) এবং উভয় ফলাফল রেকর্ড করুন।"]}, {"id": "isRegularSmoker", "title": "Are you smoking or consuming tobacco in the past 12 months?", "family": "bpLog", "orderId": 5.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "smokerTypes", "visibility": "visible"}], "fieldName": "Are you smoking or consuming tobacco in the past 12 months?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": true, "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": false, "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "cvdRisk", "title": "CVD Risk", "family": "bpLog", "viewType": "InformationLabel", "isSummary": true, "visibility": "gone", "titleCulture": "সিভিডি ঝুঁকি"}, {"id": "glucoseLog", "title": "Blood Glucose", "viewType": "CardView", "visibility": "gone", "familyOrder": 4.0, "titleCulture": "ব্লাড গ্লুকোজ"}, {"id": "isBeforeDiabetesDiagnosis", "title": "Have you been diagnosed with High Blood Sugar or Diabetes before?", "family": "glucoseLog", "orderId": 1.0, "viewType": "SingleSelectionView", "condition": [{"eq": "Yes", "targetId": "medicationFrequencyBg", "visibility": "visible"}, {"eqList": ["Yes", "No"], "targetId": "referralInformation", "visibility": "visible"}, {"eqList": ["Yes", "No"], "targetId": "whoReferredThisPerson", "visibility": "visible"}], "fieldName": "Have you been diagnosed with High Blood Sugar or Diabetes before?", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "আগে আপনার কি কখনও উচ্চ ব্লাড সুগার বা ডায়াবেটিস রোগ নির্ণয় হয়েছিল?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "medicationFrequencyBg", "title": "Are you taking medication regularly?", "family": "glucoseLog", "orderId": 3.0, "viewType": "Spinner", "condition": [{"eqList": ["Yes", "Need basis (When feel unwell)"], "targetId": "medicationTakenDaysBg", "visibility": "visible"}], "fieldName": "Are you taking medication regularly?", "isEnabled": true, "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "Yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "No", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select the medication", "titleCulture": "আপনি কি নিয়মিত ঔষধ খাচ্ছেন?", "isNeededDefault": true, "cultureErrorMessage": "অনুগ্রহ করে ঔষধ নির্বাচন করুন"}, {"id": "glucoseType", "title": "Name of Investigation", "family": "glucoseLog", "orderId": 1.0, "viewType": "Spinner", "condition": [{"eqList": ["fbs", "rbs"], "targetId": "glucose", "visibility": "visible"}], "fieldName": "Name of Investigation", "isEnabled": true, "isSummary": false, "optionType": "boolean", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "fbs", "name": "FBS (Before Meal)", "cultureValue": "এফবিএস (খালি পেটে)"}, {"id": "rbs", "name": "RBS (After Meal)", "cultureValue": "আরবিএস (ভরা পেটে)"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "পরীক্ষার নাম", "isNeededDefault": false, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "glucose", "hint": "Enter Glucose Reading", "title": "Blood Glucose", "family": "glucoseLog", "orderId": 2.0, "maxValue": 33.0, "minValue": 0.6, "viewType": "EditText", "condition": [], "fieldName": "Blood Glucose", "inputType": 8192.0, "isEnabled": true, "isSummary": true, "visibility": "gone", "hintCulture": "গ্লুকোজ রিডিং লিখুন", "isMandatory": true, "errorMessage": "", "isNotDefault": false, "titleCulture": "ব্লাড গ্লুকোজ", "unitMeasurement": "mmol/L", "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}, {"id": "referralInformation", "title": "Referral Information", "viewType": "CardView", "visibility": "gone", "familyOrder": 5.0, "titleCulture": "রেফারেল তথ্য", "multipleParents": {"ncdServiceProvided": ["No"], "isBeforeDiabetesDiagnosis": ["Yes", "No"]}}, {"id": "whoReferredThisPerson", "title": "Who referred this person", "family": "referralInformation", "orderId": 3.0, "viewType": "SingleSelectionView", "condition": [], "fieldName": "Who referred this person", "isEnabled": true, "isSummary": true, "isEditable": true, "optionType": "string", "visibility": "gone", "isMandatory": true, "optionsList": [{"id": "SK", "name": "SK", "cultureValue": "স্বাস্থ্যকর্মী"}, {"id": "SS", "name": "SS", "cultureValue": "স্বাস্থ্য সেবিকা"}, {"id": "Patient to Patient", "name": "Patient to Patient", "cultureValue": "পেশেন্ট টু পেশেন্ট"}, {"id": "Volunteer", "name": "Volunteer", "cultureValue": "ভলান্টিয়ার"}, {"id": "Other", "name": "Other", "cultureValue": "অন্যান্য"}], "orientation": 0.0, "errorMessage": "Please select a valid option", "titleCulture": "এই ব্যক্তিকে কে রেফার করেছে", "isNeededDefault": true, "multipleParents": {"ncdServiceProvided": ["No"], "isBeforeDiabetesDiagnosis": ["Yes", "No"]}, "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"}]}', 'cataract', 23, true, false, NULL, NULL, '2026-03-02 07:56:11.305661+00', '2026-03-02 07:56:11.305661+00', '{COMMUNITY}'),
-	(106, '{
-  "formLayout": [
-    {
-      "familyOrder": 0.0,
-      "viewType": "CardView",
-      "id": "bioData",
-      "title": "Bio Data",
-      "titleCulture": "বায়োডাটা"
-    },
-    {
-      "condition": [
-        {
-          "eqList": [
-            "nid",
-            "brn"
-          ],
-          "targetId": "identityValue",
-          "visibility": "visible"
-        }
-      ],
-      "defaultValue": null,
-      "errorMessage": "Please select ID Type",
-      "cultureErrorMessage": "অনুগ্রহ করে আইডির ধরন নির্বাচন করুন",
-      "family": "bioData",
-      "fieldName": "idType",
-      "id": "identityType",
-      "isEditable": true,
-      "isEnabled": true,
-      "isMandatory": true,
-      "isNeededDefault": true,
-      "optionsList": [
-        {
-          "id": "nid",
-          "name": "National ID",
-          "cultureValue": "জাতীয় পরিচয় পত্র (NID)"
-        },
-        {
-          "id": "brn",
-          "name": "BRN",
-          "cultureValue": "জন্ম নিবন্ধন নম্বর (BRN)"
-        },
-        {
-          "id": "na",
-          "name": "Not Available",
-          "cultureValue": "সাথে নেই"
-        }
-      ],
-      "title": "ID Type",
-      "titleCulture": "আইডির ধরন",
-      "orderId": 0,
-      "viewType": "Spinner",
-      "visibility": "visible"
-    },
-    {
-      "family": "bioData",
-      "fieldName": "National ID",
-      "hint": "Enter National ID",
-      "hintCulture": "জাতীয় পরিচয়পত্র নম্বর লিখুন",
-      "id": "identityValue",
-      "inputType": 96,
-      "isEnabled": true,
-      "isMandatory": true,
-      "isNeededDefault": true,
-      "orderId": 1,
-      "title": "National ID",
-      "titleCulture": "জাতীয় পরিচয়পত্র (NID) (≥১৮ বছর)",
-      "viewType": "EditText",
-      "visibility": "gone"
-    },
-    {
-      "fieldName": "Full Name",
-      "visibility": "visible",
-      "minLength": 2.0,
-      "errorMessage": "Full name is required and must be length of 2 to 100",
-      "isSummary": true,
-      "isNeededDefault": true,
-      "title": "Full Name",
-      "hintCulture": "নাম লিখুন",
-      "titleCulture": "নাম",
-      "condition": [],
-      "isEditable": true,
-      "hint": "Enter Full Name",
-      "isEnabled": true,
-      "onlyAlphabets": true,
-      "viewType": "EditText",
-      "inputType": 96.0,
-      "id": "fullName",
-      "family": "bioData",
-      "isMandatory": true,
-      "maxLength": 100.0,
-      "cultureErrorMessage": "পুরো নাম আবশ্যক এবং এর দৈর্ঘ্য ২ থেকে ১০০ এর মধ্যে হতে হবে।"
-    },
-    {
-      "condition": [
-        {
-          "eq": "0",
-          "targetId": "phoneNumberCategory",
-          "visibility": "gone"
-        }
-      ],
-      "family": "bioData",
-      "fieldName": "Mobile Number",
-      "hint": "Enter Mobile Number",
-      "hintCulture": "মোবাইল নম্বর লিখুন",
-      "id": "phoneNumber",
-      "inputType": 3,
-      "isEnabled": true,
-      "maxLength": 11,
-      "minLength": 1,
-      "naValue": 0,
-      "isMandatory": true,
-      "isNeededDefault": true,
-      "orderId": 3,
-      "title": "Mobile Number",
-      "titleCulture": "মোবাইল নম্বর",
-      "viewType": "EditText",
-      "visibility": "visible",
-      "optionType": "phoneNumberWithoutCountryCode",
-      "startsWith": [
-        "01"
-      ]
-    },
-    {
-      "errorMessage": "Please select mobile number category",
-      "cultureErrorMessage": "অনুগ্রহ করে মোবাইল নম্বরের ধরন নির্বাচন করুন",
-      "family": "bioData",
-      "fieldName": "phoneNumberCategory",
-      "id": "phoneNumberCategory",
-      "isEditable": true,
-      "isEnabled": true,
-      "isMandatory": true,
-      "isNeededDefault": true,
-      "optionsList": [
-        {
-          "id": "Personal",
-          "name": "Personal (Self)",
-          "cultureValue": "ব্যাক্তিগত (নিজস্ব)"
-        },
-        {
-          "id": "Family Member",
-          "name": "Family Member",
-          "cultureValue": "পরিবারের সদস্য"
-        },
-        {
-          "id": "Friend",
-          "name": "Friend",
-          "cultureValue": "প্রতিবেশী/বন্ধু"
-        }
-      ],
-      "title": "Mobile number category",
-      "titleCulture": "মোবাইল নম্বরের ধরন",
-      "orderId": 4,
-      "viewType": "Spinner",
-      "visibility": "visible"
-    },
-    {
-      "localDataCache": "chiefdom",
-      "fieldName": "Upazila",
-      "visibility": "visible",
-      "errorMessage": "",
-      "isSummary": true,
-      "title": "Upazila",
-      "titleCulture": "উপজেলা",
-      "condition": [],
-      "isEnabled": true,
-      "viewType": "Spinner",
-      "id": "chiefdom",
-      "family": "bioData",
-      "dependentID": "village",
-      "isMandatory": true,
-      "cultureErrorMessage": ""
-    },
-    {
-      "fieldName": "Union",
-      "visibility": "visible",
-      "orderId": 6.0,
-      "errorMessage": "Please select the union",
-      "isNeededDefault": true,
-      "title": "Union",
-      "titleCulture": "ইউনিয়ন/ওয়ার্ড",
-      "dependentID": "subVillage",
-      "condition": [],
-      "isEnabled": true,
-      "viewType": "Spinner",
-      "id": "village",
-      "family": "bioData",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি ইউনিয়ন/ওয়ার্ড নির্বাচন করুন"
-    },
-    {
-      "fieldName": "Village/Area",
-      "visibility": "visible",
-      "orderId": 7.0,
-      "errorMessage": "Please select the village/area",
-      "isNeededDefault": true,
-      "title": "Village/Area",
-      "titleCulture": "গ্রাম/এলাকা",
-      "condition": [
-        {
-          "targetId": "otherVillage",
-          "visibility": "visible",
-          "eq": "Other"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "Spinner",
-      "id": "subVillage",
-      "family": "bioData",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি গ্রাম/এলাকা নির্বাচন করুন"
-    },
-    {
-      "isNotDefault": false,
-      "fieldName": "Village Name",
-      "visibility": "gone",
-      "errorMessage": "Please enter a valid village name",
-      "isSummary": true,
-      "title": "Village Name",
-      "hintCulture": "গ্রামের নাম লিখুন",
-      "titleCulture": "গ্রামের নাম",
-      "condition": [],
-      "hint": "Enter Village Name",
-      "isEnabled": true,
-      "viewType": "EditText",
-      "inputType": -1.0,
-      "id": "otherVillage",
-      "family": "bioData",
-      "isMandatory": true,
-      "maxLength": 100.0,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি সঠিক গ্রামের নাম লিখুন"
-    },
-    {
-      "fieldName": "House and Road Number",
-      "visibility": "visible",
-      "minLength": 1.0,
-      "errorMessage": "",
-      "isSummary": true,
-      "title": "House and Road Number",
-      "hintCulture": "বাড়ি এবং রাস্তার নম্বর লিখুন",
-      "titleCulture": "বাড়ি এবং রাস্তা নম্বর",
-      "condition": [],
-      "isEditable": true,
-      "hint": "Enter house and road number",
-      "isEnabled": true,
-      "viewType": "EditText",
-      "inputType": -1.0,
-      "id": "houseNumber",
-      "family": "bioData",
-      "isMandatory": false,
-      "maxLength": 100.0,
-      "cultureErrorMessage": ""
-    },
-    {
-      "familyOrder": 3.0,
-      "viewType": "CardView",
-      "id": "bioMetrics",
-      "title": "Bio metrics",
-      "titleCulture": "বায়োমেট্রিক্স"
-    },
-    {
-      "orientation": 0.0,
-      "fieldName": "Gender",
-      "visibility": "visible",
-      "errorMessage": "Please select a gender",
-      "isSummary": true,
-      "isNeededDefault": true,
-      "title": "Gender",
-      "titleCulture": "লিঙ্গ",
-      "optionType": "string",
-      "condition": [
-        {
-          "targetId": "isPregnant",
-          "visibility": "visible",
-          "eq": "Female"
-        },
-        {
-          "targetId": "diabetesDiagnosis",
-          "visibility": "visible",
-          "targetOption": "Gestational Diabetes(GDM)",
-          "eq": "Female"
-        }
-      ],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Male",
-          "cultureValue": "পুরুষ",
-          "id": "Male"
-        },
-        {
-          "name": "Female",
-          "cultureValue": "মহিলা",
-          "id": "Female"
-        },
-        {
-          "name": "Other",
-          "cultureValue": "অন্যান্য",
-          "id": "Other"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "gender",
-      "family": "bioMetrics",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে লিঙ্গ নির্বাচন করুন"
-    },
-    {
-      "orientation": 0.0,
-      "fieldName": "Is patient pregnant?",
-      "visibility": "gone",
-      "errorMessage": "Please select a valid option",
-      "isNeededDefault": true,
-      "title": "Is patient pregnant?",
-      "titleCulture": "রোগী কি গর্ভবতী?",
-      "optionType": "boolean",
-      "condition": [],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "true"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "false"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "isPregnant",
-      "family": "bioMetrics",
-      "isMandatory": true,
-      "cultureErrorMessage": "একটি বৈধ অপসন নির্বাচন করুন"
-    },
-    {
-      "disableFutureDate": true,
-      "family": "bioMetrics",
-      "fieldName": "Age",
-      "id": "dateOfBirth",
-      "isEnabled": true,
-      "maxAge": 130,
-      "isMandatory": true,
-      "isNeededDefault": true,
-      "isSummary": true,
-      "title": "Date of Birth",
-      "titleCulture": "জন্ম তারিখ",
-      "hint": "DD/MM/YYYY",
-      "hintCulture": "দিন/মাস/বছর",
-      "viewType": "AgeOrDob",
-      "orderId": 5,
-      "visibility": "visible"
-    },
-    {
-      "isNotDefault": true,
-      "fieldName": "Height",
-      "visibility": "visible",
-      "orderId": 3.0,
-      "maxValue": 300.0,
-      "errorMessage": "Height is required and must be in a range from 50 to 300",
-      "isSummary": false,
-      "title": "Height (in cm)",
-      "hintCulture": "উচ্চতা লিখুন",
-      "titleCulture": "উচ্চতা (সেন্টিমিটারে)",
-      "condition": [],
-      "minValue": 50.0,
-      "isEditable": true,
-      "hint": "Enter Height",
-      "isEnabled": true,
-      "viewType": "EditText",
-      "inputType": 8192.0,
-      "id": "height",
-      "family": "bioMetrics",
-      "isMandatory": false
-    },
-    {
-      "isNotDefault": false,
-      "fieldName": "Weight",
-      "visibility": "visible",
-      "orderId": 4.0,
-      "maxValue": 400.0,
-      "errorMessage": "Weight is required and must be in a range from 10 to 400",
-      "isSummary": false,
-      "title": "Weight (in kg)",
-      "hintCulture": "ওজন লিখুন",
-      "titleCulture": "ওজন (কিলোগ্রামে)",
-      "condition": [],
-      "minValue": 10.0,
-      "isEditable": true,
-      "hint": "Enter Weight",
-      "isEnabled": true,
-      "viewType": "EditText",
-      "inputType": 8192.0,
-      "id": "weight",
-      "family": "bioMetrics",
-      "isMandatory": false
-    },
-    {
-      "isEditable": true,
-      "viewType": "InformationLabel",
-      "id": "bmi",
-      "family": "bioMetrics",
-      "title": "BMI",
-      "titleCulture": "বিএমআই"
-    },
-    {
-      "orientation": 0.0,
-      "fieldName": "Are you smoking or consuming tobacco in the past 12 months?",
-      "visibility": "visible",
-      "orderId": 6.0,
-      "errorMessage": "Please select a valid option",
-      "isDefaultVisible": true,
-      "isSummary": false,
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Are you smoking or consuming tobacco in the past 12 months?",
-      "titleCulture": "আপনি কি নিয়মিত ধূমপায়ী অথবা গত ১২ মাসে ধূমপান বা তামাক জাতীয় দ্রব্য সেবন করেছেন?",
-      "optionType": "boolean",
-      "condition": [
-        {
-          "targetId": "smokerTypes",
-          "visibility": "visible",
-          "eq": "Yes"
-        }
-      ],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "isRegularSmoker",
-      "family": "bioMetrics",
-      "isMandatory": true,
-      "cultureErrorMessage": "একটি বৈধ অপসন নির্বাচন করুন"
-    },
-    {
-      "familyOrder": 4.0,
-      "viewType": "CardView",
-      "id": "patientDiagnosisStatus",
-      "parentFamily": "bpLog",
-      "title": "Patient Status",
-      "titleCulture": "রোগীর অবস্থা"
-    },
-    {
-      "orientation": 1.0,
-      "fieldName": "Hypertension Diagnosis",
-      "visibility": "visible",
-      "errorMessage": "Please select a valid option",
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Hypertension Diagnosis",
-      "disableOnPrefill": true,
-      "titleCulture": "উচ্চ রক্তচাপ নির্ণয়",
-      "optionType": "string",
-      "condition": [
-        {
-          "targetId": "hypertensionStatus",
-          "visibility": "visible",
-          "eq": "Yes"
-        }
-      ],
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "isHtnDiagnosis",
-      "family": "patientDiagnosisStatus",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
-    },
-    {
-      "orientation": 1.0,
-      "fieldName": "Patient Type",
-      "visibility": "gone",
-      "errorMessage": "Please select a valid option",
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Patient Type",
-      "disableOnPrefill": true,
-      "titleCulture": "রোগীর ধরণ",
-      "condition": [],
-      "optionsList": [
-        {
-          "name": "Newly Diagnosed",
-          "cultureValue": "নতুনভাবে ডায়াগনোসড",
-          "id": "newlyDiagnosedHypertension"
-        },
-        {
-          "name": "Known Patient",
-          "cultureValue": "পুরাতন রোগী",
-          "id": "knownPatientHypertension"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "hypertensionStatus",
-      "family": "patientDiagnosisStatus",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
-    },
-    {
-      "orientation": 1.0,
-      "fieldName": "Diabetes Diagnosis",
-      "visibility": "visible",
-      "errorMessage": "Please select a valid option",
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Diabetes Diagnosis",
-      "disableOnPrefill": true,
-      "titleCulture": "ডায়াবেটিস নির্ণয়",
-      "optionType": "string",
-      "condition": [
-        {
-          "targetId": "diabetesStatus",
-          "visibility": "visible",
-          "eq": "Yes"
-        },
-        {
-          "targetId": "diabetesDiagnosis",
-          "visibility": "visible",
-          "eq": "Yes"
-        }
-      ],
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "isDiabetesDiagnosis",
-      "family": "patientDiagnosisStatus",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
-    },
-    {
-      "orientation": 1.0,
-      "fieldName": "Patient Type",
-      "visibility": "gone",
-      "errorMessage": "Please select a valid option",
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Patient Type",
-      "disableOnPrefill": true,
-      "titleCulture": "রোগীর ধরণ",
-      "condition": [],
-      "optionsList": [
-        {
-          "name": "Newly Diagnosed",
-          "cultureValue": "নতুনভাবে ডায়াগনোসড",
-          "id": "newlyDiagnosedDiabetes"
-        },
-        {
-          "name": "Known Patient",
-          "cultureValue": "পুরাতন রোগী",
-          "id": "knownPatientDiabetes"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "diabetesStatus",
-      "family": "patientDiagnosisStatus",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
-    },
-    {
-      "orientation": 1.0,
-      "fieldName": "Diagnosis",
-      "visibility": "gone",
-      "errorMessage": "Please select a valid option",
-      "isNeededDefault": true,
-      "title": "Diagnosis",
-      "titleCulture": "রোগ নির্ণয়",
-      "condition": [],
-      "optionsList": [
-        {
-          "name": "Diabetes Mellitus Type 2",
-          "cultureValue": "ডায়াবেটিস টাইপ ২",
-          "id": "dmType2"
-        },
-        {
-          "name": "Diabetes Mellitus Type 1",
-          "cultureValue": "ডায়াবেটিস টাইপ ১",
-          "id": "dmType1"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "Spinner",
-      "id": "diabetesDiagnosis",
-      "family": "patientDiagnosisStatus",
-      "isMandatory": true,
-      "cultureErrorMessage": "অনুগ্রহ করে একটি বৈধ অপশন নির্বাচন করুন"
-    },
-    {
-      "familyOrder": 5.0,
-      "viewType": "CardView",
-      "id": "patientHealthHistory",
-      "parentFamily": "bpLog",
-      "title": "Health History",
-      "titleCulture": "স্বাস্থ্য তথ্য"
-    },
-    {
-      "fieldName": "Heart Attack",
-      "visibility": "visible",
-      "errorMessage": "",
-      "isSummary": false,
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Heart Attack",
-      "titleCulture": "হার্ট অ্যাটাক",
-      "condition": [],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "heartAttack",
-      "family": "patientHealthHistory",
-      "isMandatory": true
-    },
-    {
-      "fieldName": "Stroke",
-      "visibility": "visible",
-      "errorMessage": "",
-      "isSummary": false,
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Stroke",
-      "titleCulture": "স্ট্রোক",
-      "condition": [],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "stroke",
-      "family": "patientHealthHistory",
-      "isMandatory": true
-    },
-    {
-      "fieldName": "Kidney Disease",
-      "visibility": "visible",
-      "errorMessage": "",
-      "isSummary": false,
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "Kidney Disease",
-      "titleCulture": "কিডনি রোগ",
-      "condition": [],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "kidneyDisease",
-      "family": "patientHealthHistory",
-      "isMandatory": true
-    },
-    {
-      "fieldName": "COPD",
-      "visibility": "visible",
-      "errorMessage": "",
-      "isSummary": false,
-      "parentFamily": "bpLog",
-      "isNeededDefault": true,
-      "title": "COPD",
-      "titleCulture": "সিওপিডি",
-      "condition": [],
-      "isEditable": true,
-      "optionsList": [
-        {
-          "name": "Yes",
-          "cultureValue": "হ্যাঁ",
-          "id": "Yes"
-        },
-        {
-          "name": "No",
-          "cultureValue": "না",
-          "id": "No"
-        }
-      ],
-      "isEnabled": true,
-      "viewType": "SingleSelectionView",
-      "id": "copd",
-      "family": "patientHealthHistory",
-      "isMandatory": true
-    },
-    {
-      "familyOrder": 5.0,
-      "viewType": "CardView",
-      "id": "qrCard",
-      "parentFamily": "bpLog",
-      "title": "Scan QR Code",
-      "titleCulture": "QR কোড স্ক্যান করুন"
-    },
-    {
-      "isEditable": true,
-      "viewType": "QRView",
-      "id": "qrCode",
-      "parentFamily": "bpLog",
-      "family": "qrCard",
-      "title": "Scan QR Code",
-      "isMandatory": true,
-      "titleCulture": "QR কোড স্ক্যান করুন"
-    }
-  ],
-  "time": 1.678841138701E12
-}', 'enrollment', 103, true, false, NULL, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}'),
-	(107, '{"time": 1678841138701, "formLayout": [{"id": "screeningQuestions", "title": "Screening Questions", "viewType": "CardView", "familyOrder": 0, "titleCulture": "স্ক্রিনিং প্রশ্নাবলী"}, {"id": "osQ1Fever", "title": "Is the fever or body temperature higher than 100°F?", "family": "screeningQuestions", "orderId": 1, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বর বা তাপমাত্রা ১০০ ডিগ্রি ফারেনহাইটের বেশি কি?", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ2Diarrhea", "title": "Is there diarrhea or vomiting?", "family": "screeningQuestions", "orderId": 2, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "পাতলা পায়খানা বা বমি আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ3HeadacheFever", "title": "Is there a severe headache along with the fever?", "family": "screeningQuestions", "orderId": 3, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বরের সাথে অতিরিক্ত মাথা ব্যাথা আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ4BlistersRashes", "title": "Are there any fluid-filled blisters or red rashes on the body?", "family": "screeningQuestions", "orderId": 4, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "শরীরের উপরে মেঘতা ফোসকাড়ি বা লাল লাল দাগ/গাঁটা আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ5Cough", "title": "Is there excessive cough or sputum?", "family": "screeningQuestions", "orderId": 5, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অতিরিক্ত কাশি বা কফ আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ6ChestWall", "title": "Does the lower chest wall cave in during breathing?", "family": "screeningQuestions", "orderId": 6, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "বুকের নিচের অংশ ভিতরে ঢেবে যায় কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ7RapidBreathing", "title": "Is the person breathing very rapidly?", "family": "screeningQuestions", "orderId": 7, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অতি দ্রুত শ্বাস-শ্বাস নিচ্ছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ8Convulsions", "title": "Are there convulsions/seizures with the fever?", "family": "screeningQuestions", "orderId": 8, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বরের সাথে খিঁচুনি আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ9Itching", "title": "Is there itching? If yes, is it worse at night or do other family members also have itching?", "family": "screeningQuestions", "orderId": 9, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চুলকানি আছে কিনা, থাকলে রাতে বাড়ে কিনা বা পরিবারের অন্যান্য সদস্যের আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ10CoughTwoWeeks", "title": "Has the cough lasted for more than 2 weeks?", "family": "screeningQuestions", "orderId": 10, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "২ সপ্তাহের বেশি কাশি আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ11WeightLoss", "title": "Is the person losing weight rapidly?", "family": "screeningQuestions", "orderId": 11, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "দ্রুত ওজন কমে যাচ্ছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ12AfternoonFever", "title": "Is there fever in the afternoon/evening, and does it subside after sweating?", "family": "screeningQuestions", "orderId": 12, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "সন্ধ্যার পর অনিয়মিতভাবে জ্বর আছে কিনা এবং ঘাম দিয়ে ছেড় যায় কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ13EyeProblem", "title": "Is there any eye problem?", "family": "screeningQuestions", "orderId": 13, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখের সমস্যা আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ14Others", "title": "Others", "family": "screeningQuestions", "orderId": 14, "viewType": "SingleSelectionView", "condition": [{"eq": "yes", "targetId": "osQ14OthersDescription", "visibility": "visible"}], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অন্যান্য", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ14OthersDescription", "hint": "Describe the observation (max 250 characters)", "title": "Others - description", "family": "screeningQuestions", "orderId": 15, "viewType": "EditText", "condition": [], "fieldName": "Others description", "inputType": 1, "isEnabled": true, "isSummary": true, "maxLength": 250, "visibility": "gone", "hintCulture": "পর্যবেক্ষণ বর্ণনা করুন (সর্বোচ্চ ২৫০ অক্ষর)", "isMandatory": true, "titleCulture": "অন্যান্য - বর্ণনা"}]}', 'other_services', 104, true, false, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', '{COMMUNITY}') ON CONFLICT DO NOTHING;
+', '2026-12-24 06:20:21.659398+00'),
+	(107, 'other_services', '{"time": 1678841138701, "formLayout": [{"id": "screeningQuestions", "title": "Screening Questions", "viewType": "CardView", "familyOrder": 0, "titleCulture": "স্ক্রিনিং প্রশ্নাবলী"}, {"id": "osQ1Fever", "title": "Is the fever or body temperature higher than 100°F?", "family": "screeningQuestions", "orderId": 1, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বর বা তাপমাত্রা ১০০ ডিগ্রি ফারেনহাইটের বেশি কি?", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ2Diarrhea", "title": "Is there diarrhea or vomiting?", "family": "screeningQuestions", "orderId": 2, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "পাতলা পায়খানা বা বমি আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ3HeadacheFever", "title": "Is there a severe headache along with the fever?", "family": "screeningQuestions", "orderId": 3, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বরের সাথে অতিরিক্ত মাথা ব্যাথা আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ4BlistersRashes", "title": "Are there any fluid-filled blisters or red rashes on the body?", "family": "screeningQuestions", "orderId": 4, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "শরীরের উপরে মেঘতা ফোসকাড়ি বা লাল লাল দাগ/গাঁটা আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ5Cough", "title": "Is there excessive cough or sputum?", "family": "screeningQuestions", "orderId": 5, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অতিরিক্ত কাশি বা কফ আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ6ChestWall", "title": "Does the lower chest wall cave in during breathing?", "family": "screeningQuestions", "orderId": 6, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "বুকের নিচের অংশ ভিতরে ঢেবে যায় কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ7RapidBreathing", "title": "Is the person breathing very rapidly?", "family": "screeningQuestions", "orderId": 7, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অতি দ্রুত শ্বাস-শ্বাস নিচ্ছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ8Convulsions", "title": "Are there convulsions/seizures with the fever?", "family": "screeningQuestions", "orderId": 8, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "জ্বরের সাথে খিঁচুনি আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ9Itching", "title": "Is there itching? If yes, is it worse at night or do other family members also have itching?", "family": "screeningQuestions", "orderId": 9, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চুলকানি আছে কিনা, থাকলে রাতে বাড়ে কিনা বা পরিবারের অন্যান্য সদস্যের আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ10CoughTwoWeeks", "title": "Has the cough lasted for more than 2 weeks?", "family": "screeningQuestions", "orderId": 10, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "২ সপ্তাহের বেশি কাশি আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ11WeightLoss", "title": "Is the person losing weight rapidly?", "family": "screeningQuestions", "orderId": 11, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "দ্রুত ওজন কমে যাচ্ছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ12AfternoonFever", "title": "Is there fever in the afternoon/evening, and does it subside after sweating?", "family": "screeningQuestions", "orderId": 12, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "সন্ধ্যার পর অনিয়মিতভাবে জ্বর আছে কিনা এবং ঘাম দিয়ে ছেড় যায় কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ13EyeProblem", "title": "Is there any eye problem?", "family": "screeningQuestions", "orderId": 13, "viewType": "SingleSelectionView", "condition": [], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "চোখের সমস্যা আছে কিনা।", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ14Others", "title": "Others", "family": "screeningQuestions", "orderId": 14, "viewType": "SingleSelectionView", "condition": [{"eq": "yes", "targetId": "osQ14OthersDescription", "visibility": "visible"}], "isEnabled": true, "isSummary": true, "optionType": "boolean", "visibility": "visible", "isMandatory": true, "optionsList": [{"id": "yes", "name": "Yes", "cultureValue": "হ্যাঁ"}, {"id": "no", "name": "No", "cultureValue": "না"}], "errorMessage": "Please select a valid option", "titleCulture": "অন্যান্য", "cultureErrorMessage": "অনুগ্রহ করে বৈধ নির্বাচন করুন"}, {"id": "osQ14OthersDescription", "hint": "Describe the observation (max 250 characters)", "title": "Others - description", "family": "screeningQuestions", "orderId": 15, "viewType": "EditText", "condition": [], "fieldName": "Others description", "inputType": 1, "isEnabled": true, "isSummary": true, "maxLength": 250, "visibility": "gone", "hintCulture": "পর্যবেক্ষণ বর্ণনা করুন (সর্বোচ্চ ২৫০ অক্ষর)", "isMandatory": true, "titleCulture": "অন্যান্য - বর্ণনা"}]}', '2026-12-24 06:20:21.659398+00') ON CONFLICT DO NOTHING;
 
 
 --
@@ -7382,6 +7440,12 @@ INSERT INTO public.form_meta (id, form_input, form_type, clinical_workflow_id, i
 
 --
 -- Data for Name: health_facility_village; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+
+
+--
+-- Data for Name: health_facility_workflow_item; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 
@@ -7477,11 +7541,12 @@ INSERT INTO public.immunisation_meta (id, name, display_order, type, value, dose
 INSERT INTO public.menu (id, role_name, menu, meta, meta_forms, json_display_values, created_by, updated_by, created_at, updated_at, is_active, is_deleted, country_id, app_types) VALUES
 	(11, 'HEALTH_FACILITY_ADMIN', '[{"BY_HEALTH_FACILITY": [{"name": "HEALTH_FACILITY_SUMMARY", "order": 1, "route": "/health-facility/:healthFacilityId/:tenantId", "displayName": "Health Facility"}, {"name": "USERS_BY_HEALTH_FACILITY", "order": 2, "route": "/health-facility/:healthFacilityId/:tenantId/user", "displayName": "Users"}]}]', NULL, NULL, NULL, 1, 1, '2024-08-22 04:14:38.03+00', '2024-08-22 04:14:38.03+00', true, false, NULL, '{COMMUNITY}'),
 	(12, 'CHW', '[{"name": "HOUSEHOLDS", "type": "main", "order": 1, "displayValue": "গৃহস্থালিসমূহ"}, {"name": "MY PATIENTS", "type": "main", "order": 2, "displayValue": "আমার রোগীরা"}, {"name": "SERVICE RECIPIENT", "type": "main", "order": 3, "displayValue": "সেবা গ্রহণকারীা"}]', '{Symptoms}', NULL, NULL, 1, 1, '2024-02-06 19:32:16.837+00', '2024-02-06 19:32:16.837+00', true, false, NULL, '{COMMUNITY}'),
+	(15, 'SUPER_USER', '[{"BY_BRANCH": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "WORKFLOWS", "order": 5, "route": "/workflows", "displayName": "Workflows"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 7, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 8, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 9, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}], "BY_REGION": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "WORKFLOWS", "order": 5, "route": "/workflows", "displayName": "Workflows"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 7, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 8, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 9, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}], "BY_HEALTH_FACILITY": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "WORKFLOWS", "order": 5, "route": "/workflows", "displayName": "Workflows"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 7, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 8, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 9, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}]}]', NULL, NULL, NULL, 1, 1, '2024-08-22 04:14:38.03+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
 	(14, 'SUPER_ADMIN', '[{"BY_BRANCH": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 7, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 8, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}], "BY_REGION": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 7, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 8, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}], "BY_HEALTH_FACILITY": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 7, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 8, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}]}]', NULL, NULL, NULL, 1, 1, '2024-08-22 04:14:38.03+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
-	(15, 'SUPER_USER', '[{"BY_BRANCH": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 7, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 8, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}], "BY_REGION": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 7, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 8, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}], "BY_HEALTH_FACILITY": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}, {"name": "FAILED_SYNC", "order": 7, "route": "/region/:regionId/:tenantId/failed-sync", "displayName": "Failed Sync"}, {"name": "WHITELIST_DEVICE", "order": 8, "route": "/region/:regionId/:tenantId/whitelist-device", "displayName": "Device Whitelist"}]}]', NULL, NULL, NULL, 1, 1, '2024-08-22 04:14:38.03+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
+	(29, 'PROGRAM_ADMIN', '[{"BY_REGION": [{"name": "WORKFLOWS", "order": 1, "route": "/workflows", "displayName": "Workflows"}]}, {"BY_BRANCH": [{"name": "WORKFLOWS", "order": 1, "route": "/workflows", "displayName": "Workflows"}]}, {"BY_HEALTH_FACILITY": [{"name": "WORKFLOWS", "order": 1, "route": "/workflows", "displayName": "Workflows"}]}]', NULL, NULL, NULL, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
 	(28, 'MULTI_DISTRICT_ADMIN', '[{"BY_REGION": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}]}]', NULL, NULL, NULL, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
-	(29, 'NURSE', '[{"name": "REGISTRATION", "type": "main", "order": 2, "displayValue": "রেজিস্ট্রেশন"}, {"name": "MY PATIENTS", "type": "main", "order": 3, "displayValue": "রোগীর তালিকা"}, {"name": "DISPENSE", "type": "main", "order": 4, "displayValue": "বিতরণ"}, {"name": "TELE SUPPORT", "type": "main", "order": 5, "displayValue": "টেলি সাপোর্ট"}, {"name": "DASHBOARD", "type": "main", "order": 6, "displayValue": "ড্যাশবোর্ড"}]', '{Symptoms,MedicalCompliance,Reasons,MetaData,DosageFrequency,DosageForm,Unit,Diagnosis}', NULL, NULL, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
-	(30, 'REGION_ADMIN', '[{"BY_BRANCH": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}], "BY_REGION": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}], "BY_HEALTH_FACILITY": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}]}]', NULL, NULL, NULL, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}') ON CONFLICT DO NOTHING;
+	(30, 'NURSE', '[{"name": "REGISTRATION", "type": "main", "order": 2, "displayValue": "রেজিস্ট্রেশন"}, {"name": "MY PATIENTS", "type": "main", "order": 3, "displayValue": "রোগীর তালিকা"}, {"name": "DISPENSE", "type": "main", "order": 4, "displayValue": "বিতরণ"}, {"name": "TELE SUPPORT", "type": "main", "order": 5, "displayValue": "টেলি সাপোর্ট"}, {"name": "DASHBOARD", "type": "main", "order": 6, "displayValue": "ড্যাশবোর্ড"}]', '{Symptoms,MedicalCompliance,Reasons,MetaData,DosageFrequency,DosageForm,Unit,Diagnosis}', NULL, NULL, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}'),
+	(31, 'REGION_ADMIN', '[{"BY_BRANCH": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}], "BY_REGION": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}], "BY_HEALTH_FACILITY": [{"name": "REGION", "order": 1, "route": "/region/:regionId/:tenantId", "displayName": "Region"}, {"name": "BRANCH", "order": 2, "route": "/region/:regionId/:tenantId/branch", "displayName": "Branch"}, {"name": "LAB_TEST_DATABASE_BY_REGION", "order": 3, "route": "/region/:regionId/:tenantId/lab-test", "displayName": "Lab/Imaging Database"}, {"name": "MEDICATION_DATABASE_BY_REGION", "order": 4, "route": "/region/:regionId/:tenantId/medication/list", "displayName": "Medication Database"}, {"name": "HEALTH_FACILITY_BY_REGION", "order": 5, "route": "/region/:regionId/:tenantId/health-facility", "displayName": "Health Facility"}, {"name": "USERS_BY_REGION", "order": 6, "route": "/region/:regionId/:tenantId/user", "displayName": "Users"}]}]', NULL, NULL, NULL, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false, NULL, '{COMMUNITY}') ON CONFLICT DO NOTHING;
 
 
 --
@@ -16836,6 +16901,33 @@ INSERT INTO public.risk_algorithm (id, risk_algorithm, country_id, tenant_id, cr
 
 
 --
+-- Data for Name: risk_band_set; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.risk_band_set (id, domain, thresholds, version, created_by, updated_by, created_at, updated_at, is_active, is_deleted) VALUES
+	(1, 'bloodPressure', '{"highSystolic": 160, "highDiastolic": 100, "crisisSystolic": 180, "raisedSystolic": 140, "crisisDiastolic": 110, "raisedDiastolic": 90, "hypotensionSystolic": 90, "hypotensionDiastolic": 60}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(2, 'glucose', '{"highAbove": 27.8, "appLowBandTo": 4.5, "hypoglycemia": 3.9, "moderateFrom": 13.9, "serverLowFrom": 4.4, "serverFbsLowTo": 7.2, "serverRbsLowTo": 9.9, "appFbsRaisedFrom": 7.0, "appRbsRaisedAbove": 9.9, "higherModerateFrom": 16.7, "serverFbsRaisedFrom": 7.3, "serverRbsRaisedFrom": 10.0}', 1, 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false) ON CONFLICT DO NOTHING;
+
+
+--
+-- Data for Name: role_ui_permission; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.role_ui_permission (id, role_name, permission_key, created_by, updated_by, created_at, updated_at, is_active, is_deleted) VALUES
+	(1, 'MULTI_DISTRICT_ADMIN', 'REGION_VIEW', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(2, 'MULTI_DISTRICT_ADMIN', 'REGION_DOWNLOAD', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(3, 'MULTI_DISTRICT_ADMIN', 'REGION_UPLOAD', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(4, 'MULTI_DISTRICT_ADMIN', 'BRANCH_VIEW', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(5, 'MULTI_DISTRICT_ADMIN', 'BRANCH_EDIT', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(6, 'MULTI_DISTRICT_ADMIN', 'HEALTH_FACILITY_VIEW', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(7, 'MULTI_DISTRICT_ADMIN', 'HEALTH_FACILITY_EDIT', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(8, 'MULTI_DISTRICT_ADMIN', 'USER_VIEW', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(9, 'MULTI_DISTRICT_ADMIN', 'USER_EDIT', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(10, 'MULTI_DISTRICT_ADMIN', 'MEDICATION_VIEW', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(11, 'MULTI_DISTRICT_ADMIN', 'LAB_TEST_VIEW', NULL, NULL, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false) ON CONFLICT DO NOTHING;
+
+
+--
 -- Data for Name: rx_buddy; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -16915,6 +17007,12 @@ INSERT INTO public.risk_algorithm (id, risk_algorithm, country_id, tenant_id, cr
 
 --
 -- Data for Name: ss_sub_village; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+
+
+--
+-- Data for Name: support_request; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 
@@ -17304,6 +17402,25 @@ INSERT INTO public.unit (id, name, type, description, display_values, display_or
 
 
 --
+-- Data for Name: workflow_catalog; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+INSERT INTO public.workflow_catalog (id, workflow_key, name, display_order, form_types, view_only_forms, view_only_sections, shown_as, tile_manifest, tile_label, visit_tabs, age_clinical_workflow, age_sub_module, app_rules, app_inputs, created_by, updated_by, created_at, updated_at, is_active, is_deleted) VALUES
+	(1, 'member-registration', 'Member registration', 1, '{household_member_registration,external_member_registration,registration}', '{}', '{}', NULL, NULL, NULL, NULL, NULL, NULL, '{}', '{}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(2, 'pnc', 'Postnatal care', 5, '{pncMother,rmnch_pnc_summary}', '{rmnch_pnc_summary}', '{}', 'PNC', 'rmnch', 'pncMother', '[{"key": "FIRST", "name": "PNC 1st visit"}, {"key": "FOLLOW_UP", "name": "PNC follow-up"}]', 'rmnch', NULL, '{"Shown only within {postnatalWindowDays} after delivery.","Hidden for the rest of the day after a PNC visit."}', '{"Delivery recorded; days since delivery","Done today; days since the last visit of this workflow; last visit high-risk"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(3, 'household-registration', 'Household registration', 2, '{household_registration}', '{}', '{}', NULL, NULL, NULL, NULL, NULL, NULL, '{}', '{}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(4, 'communicable', 'Communicable diseases', 12, '{other_services}', '{}', '{}', 'Communicable Diseases', 'other_services', NULL, NULL, 'other_services', NULL, '{"Hidden for the rest of the day after a visit."}', '{}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(5, 'anc', 'Antenatal care', 4, '{anc,rmnch_anc_summary}', '{rmnch_anc_summary}', '{}', 'ANC', 'rmnch', 'anc', '[{"key": "FIRST", "name": "ANC 1st visit"}, {"key": "FOLLOW_UP", "name": "ANC follow-up"}]', 'rmnch', NULL, '{"Shown only during an active pregnancy: a last period date is recorded, no delivery or abortion is recorded, and the due date is not more than {overdueGraceDays} ago.","Shown only once at least {lmpThresholdDays} have passed since the last period.","Hidden for {ancRevisitDays.normal} after an ANC visit, or {ancRevisitDays.highRisk} if that visit was high-risk."}', '{"Days since last period","Days since due date (EDD)","Abortion recorded","Done today; days since the last visit of this workflow; last visit high-risk"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(6, 'eye-care', 'Eye Care', 10, '{eye_care}', '{}', '{}', 'Eye Care', 'eye_care', NULL, NULL, 'eye_care', NULL, '{"At most 2 a day."}', '{"Visits today; hours since the last visit"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(7, 'pw-registration', 'Pregnant woman registration', 3, '{pwProfile}', '{}', '{}', 'Pregnant Women Registration', 'pwProfile', NULL, NULL, 'pwProfile', NULL, '{"Hidden if already done today.","Hidden once {postnatalWindowDays} have passed since the last period of an active pregnancy.","Hidden within {postnatalWindowDays} after delivery."}', '{"Days since last period","Delivery recorded; days since delivery","Done today; days since the last visit of this workflow; last visit high-risk"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(8, 'pregnancy-outcome', 'Pregnancy outcome', 7, '{pregnancyOutcome}', '{}', '{}', 'Pregnancy Outcome', 'pregnancyOutcome', NULL, NULL, 'pregnancyOutcome', NULL, '{"Hidden if already done today.","Hidden within {postnatalWindowDays} after delivery."}', '{"Delivery recorded; days since delivery","Done today; days since the last visit of this workflow; last visit high-risk"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(9, 'cataract', 'Cataract', 11, '{cataract}', '{}', '{referralInformation}', 'Cataract', 'cataract', NULL, NULL, 'cataract', NULL, '{"At most 2 a day."}', '{"Visits today; hours since the last visit"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(10, 'child', 'Child health visit', 6, '{pncChild}', '{}', '{}', 'Child Health', 'rmnch', 'pncChild', NULL, NULL, NULL, '{"Under 42 days old: hidden for the rest of the day after a visit.","From 42 days old: after a visit, the next one cannot be opened for 15 days.","{childVisitSchedule}"}', '{}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(11, 'ncd', 'NCD', 9, '{ncd,ncd_summary,enrollment}', '{ncd_summary}', '{}', 'NCD', 'ncd', NULL, '[{"key": "FIRST", "name": "NCD screening"}, {"key": "FOLLOW_UP", "name": "NCD follow-up assessment"}]', 'ncd', NULL, '{"At most 2 a day, at least 2 hours apart."}', '{"Visits today; hours since the last visit"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false),
+	(12, 'family-planning', 'Family planning', 8, '{family_planning}', '{}', '{}', 'Family Planning', 'family_planning', NULL, NULL, 'family_planning', NULL, '{"Shown only for married members.","Hidden for 15 days after a family planning service.","Hidden while pregnant: {postnatalWindowDays} or more since the last period, with no delivery recorded."}', '{"Days since last period","Delivery recorded; days since delivery","Done today; days since the last visit of this workflow; last visit high-risk","Marital status"}', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', true, false) ON CONFLICT DO NOTHING;
+
+
+--
 -- Data for Name: workflow_customization; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -17380,6 +17497,13 @@ SELECT pg_catalog.setval('public.clinical_workflow_id_seq', 105, true);
 
 
 --
+-- Name: clinical_workflow_manifest_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.clinical_workflow_manifest_id_seq', 8, true);
+
+
+--
 -- Name: community_profile_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -17432,7 +17556,7 @@ SELECT pg_catalog.setval('public.country_id_seq', 1, true);
 -- Name: country_role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.country_role_id_seq', 19, true);
+SELECT pg_catalog.setval('public.country_role_id_seq', 20, true);
 
 
 --
@@ -17576,10 +17700,17 @@ SELECT pg_catalog.setval('public.examination_id_seq', 1, false);
 
 
 --
+-- Name: form_definition_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.form_definition_id_seq', 1, false);
+
+
+--
 -- Name: form_meta_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.form_meta_id_seq', 107, true);
+SELECT pg_catalog.setval('public.form_meta_id_seq', 112, true);
 
 
 --
@@ -17615,6 +17746,13 @@ SELECT pg_catalog.setval('public.health_facility_id_seq', 1, false);
 --
 
 SELECT pg_catalog.setval('public.health_facility_type_id_seq', 4, true);
+
+
+--
+-- Name: health_facility_workflow_item_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.health_facility_workflow_item_id_seq', 1, false);
 
 
 --
@@ -17677,7 +17815,7 @@ SELECT pg_catalog.setval('public.medication_id_seq', 1, false);
 -- Name: menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.menu_id_seq', 30, true);
+SELECT pg_catalog.setval('public.menu_id_seq', 31, true);
 
 
 --
@@ -17842,10 +17980,24 @@ SELECT pg_catalog.setval('public.risk_algorithm_id_seq', 1, true);
 
 
 --
+-- Name: risk_band_set_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.risk_band_set_id_seq', 2, true);
+
+
+--
 -- Name: role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.role_id_seq', 46, true);
+SELECT pg_catalog.setval('public.role_id_seq', 47, true);
+
+
+--
+-- Name: role_ui_permission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.role_ui_permission_id_seq', 11, true);
 
 
 --
@@ -17930,6 +18082,13 @@ SELECT pg_catalog.setval('public.ss_sub_village_id_seq', 1, false);
 --
 
 SELECT pg_catalog.setval('public.sub_village_id_seq', 1, false);
+
+
+--
+-- Name: support_request_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.support_request_id_seq', 1, false);
 
 
 --
@@ -18045,6 +18204,13 @@ SELECT pg_catalog.setval('public.village_id_seq', 1, false);
 
 
 --
+-- Name: workflow_catalog_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.workflow_catalog_id_seq', 12, true);
+
+
+--
 -- Name: workflow_customization_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -18065,45 +18231,45 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/api-role-permissions/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('DELETE', '/branch/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/branch/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/create', '{REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/list', '{REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/list-by-region-filters', '{SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/create', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/list-by-region-filters', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/list-by-unions', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/branch/list-by-user', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/branch/list-by-user', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/branch/list-by-user', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/branch/update', '{REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/branch/{id}', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/branch/update', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/branch/{id}', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/by-shasthya-kormi-id', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/by-shasthya-kormi-id/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/category/list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom/all', '{SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/category/list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom/all', '{DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom/create', '{DISTRICT_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom/details', '{SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom/details', '{DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/chiefdom/list', '{DISTRICT_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/chiefdom/update', '{SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/clinical-workflow/create', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/clinical-workflow/get-all-workflows', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/clinical-workflow/get-workflows', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/clinical-workflow/list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/clinical-workflow/list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/clinical-workflow/remove', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/clinical-workflow/update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/community-units', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country-codes', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/community-units', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country-codes', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country-customization/create', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country-customization/details', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country-customization/static-data/get-list/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/country-customization/update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/country-customization/update-display-values', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country/create', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country/details', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country/list', '{FACILITY_REPORT_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country/details', '{MULTI_DISTRICT_ADMIN,PROGRAM_ADMIN,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country/list', '{FACILITY_REPORT_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,PROGRAM_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/country/update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/country/user-add', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('DELETE', '/country/user-remove', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/country/user-update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/create', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/cultures', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/cultures', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/data/chiefdoms-by-district-ids/*', '{NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/data/chiefdoms-by-ids/*', '{NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/data/chiefdoms/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18115,14 +18281,14 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/data/villages-by-chiefdom-ids/*', '{NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/data/villages/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/deactivate', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/designation/list/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district-list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/designation/list/*', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district-list', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/district/activate', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/create', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/deactivate', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/deactivate-list', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/details', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/district-list', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/deactivate-list', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/details', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/district-list', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/list', '{DISTRICT_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/sub-villages-list', '{NURSE,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/district/update', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18130,43 +18296,44 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/division/division-list', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/health-facility/all/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/health-facility/cfr-list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility-by-id/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility-by-id/*', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility-types', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/healthfacility-types-by-country/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/healthfacility-types-by-country/*', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/activate', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/check-postal-code-unique', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/activate', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/check-postal-code-unique', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/chiefdom-list/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/country-list/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/create', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/deactivate', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/create', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/deactivate', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/delete', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/details', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/details', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/details-by-fhir-id', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/filter-list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/list', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/list-cities', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/list', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/list-cities', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/list-full', '{SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/list/ids', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/tenants-list', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/unlinked-villages-list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/healthfacility/update', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-activate', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-add', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-deactivate', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-remove', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/healthfacility/user-update', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/validate', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/verify', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/villages-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/healthfacility/update', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-activate', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-add', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-deactivate', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/user-remove', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/healthfacility/user-update', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/validate', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/verify', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/villages-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/villages/id', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/healthfacility/workflow-items', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/healthfacility/{tenantId:[0-9]+}', '{NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/kormi-with-shebikas', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/kormi-with-shebikas', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/create', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/delete', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/get-by-unique-name', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/list', '{SUPER_ADMIN,REGION_ADMIN,CHW}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/get-by-unique-name', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN,CHW}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/recommendation', '{NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/search', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/lab-test-customization/update', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18176,21 +18343,21 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/labtest/list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/labtest/remove', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/labtest/update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/classification-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/classification-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/create', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/details', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/details', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/details-by-ids', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/dosageform-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/dosageform-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/getByName', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/group-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/group-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/recommendation', '{NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/remove', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/search', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/search-by-ids', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/medication/update', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medication/validate', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/program-organizers/by-village-ids', '{HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/program-organizers/by-village-ids', '{MULTI_DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/program/create', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/program/details', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/program/get-by-healthfacility-ids', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18198,14 +18365,14 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('DELETE', '/program/remove', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PATCH', '/program/update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-customization/static-data/get-list/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-details', '{SUPER_ADMIN,REGION_ADMIN,INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-details/download-file', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-details/upload-file', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-details', '{SUPER_ADMIN,REGION_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-details/download-file', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region-details/upload-file', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region/download-file', '{SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region/upload-file', '{SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/remove', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/shasthya-kormi/link-status', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/shasthya-shebika/by-shasthya-kormi-id', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/shasthya-kormi/link-status', '{MULTI_DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/shasthya-shebika/by-shasthya-kormi-id', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/shasthya-shebika/create', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/shasthya-shebika/kormi-with-shebikas', '{SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/shasthya-shebika/remove', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18233,9 +18400,9 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/sub-village/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/sub-villages-by-ids', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/sub-villages-by-village-ids', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/sub-villages-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/terms-and-conditions/details', '{SUPER_ADMIN,REGION_ADMIN,CHW}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/unit/list/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/sub-villages-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/terms-and-conditions/details', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN,CHW}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/unit/list/*', '{REGION_ADMIN,MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/unlinked-sub-villages-list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/unlinked-villages-list', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/update/*', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18244,18 +18411,19 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/village/household-sequence', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/village/member-sequence', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/villages-by-ids', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/villages-list', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/villages-list', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/workflow-customization/create', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/workflow-customization/details', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/workflow-customization/remove', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/workflow-customization/static-data/get-list', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/workflow-customization/update', '{REGION_ADMIN}', 'API_PERMISSION', 'ADMIN_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'AUTH_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/logout', '{SUPER_ADMIN}', 'API_PERMISSION', 'AUTH_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/logout', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'AUTH_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/session', '{CHW}', 'API_PERMISSION', 'AUTH_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/', '{FACILITY_REPORT_ADMIN,HF4_REPORT_USER,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/', '{FACILITY_REPORT_ADMIN,HF4_REPORT_USER,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/health-facility/list', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/patient/followup-list', '{NURSE}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/region/list', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/report/hf-report', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/report/list', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18279,6 +18447,7 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/reports/sk-report/view', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/reports/ss-report/export', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/reports/ss-report/view', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/tele-support/dashboard-count', '{NURSE}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/phu-chw-list', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/supervisors-chw-list', '{REPORT_ADMIN,FACILITY_REPORT_ADMIN,REGION_ADMIN,REPORT_SUPER_ADMIN,HF4_REPORT_USER}', 'API_PERMISSION', 'CFR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'CQL_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18315,8 +18484,8 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medical-review/pnc-history', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medical-review/weight', '{CHW,REGION_ADMIN,NURSE}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/activate-deactivate', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create', '{SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/update', '{SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/update', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/patient-treatment-plan/update', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/patient/diagnosis-details', '{NURSE}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/patient/followup-list', '{NURSE}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18359,25 +18528,32 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/screening/get-by-person-id', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/spice-link/live-organizations', '{SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/spice-link/patients-by-base-entity-id', '{SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/create', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/create', '{HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/delete', '{MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/users/activate-deactivate', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/users/delete', '{SUPER_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/users/delete', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'FHIR_MAPPER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/activate-deactivate', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN}', 'API_PERMISSION', 'FHIR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/users/activate-deactivate', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN}', 'API_PERMISSION', 'FHIR_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/email/create', '{SUPER_ADMIN,NURSE}', 'API_PERMISSION', 'NOTIFICATION_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/email/email-type/*/*', '{SUPER_ADMIN,NURSE}', 'API_PERMISSION', 'NOTIFICATION_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/email/create', '{MULTI_DISTRICT_ADMIN,NURSE,SUPER_ADMIN}', 'API_PERMISSION', 'NOTIFICATION_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/email/email-type/*/*', '{MULTI_DISTRICT_ADMIN,NURSE,SUPER_ADMIN}', 'API_PERMISSION', 'NOTIFICATION_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/count', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/create', '{CHW,NURSE}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/failed', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/failed/recovered', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/failed/retry', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/fetch-synced-data', '{CHW}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/get-hh-data-by-referenceIds', '{CHW}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/health/users/*', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/latest-status', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/member-assessment-history', '{CHW,NURSE}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/next-status/*', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/pre-sync/invalidate', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/status', '{CHW}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/offline-sync/summary', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/offline-sync/user-log', '{SUPER_ADMIN}', 'API_PERMISSION', 'OFFLINE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18397,11 +18573,17 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/call-register', '{NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/call-register', '{NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/call-register', '{NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/clinical-forms', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/clinical-forms/workflows', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/clinical-forms/{formType}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/clinical-forms/{formType}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/community-profile/list', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/confirm-diagnosis', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/confirm-diagnosis/update', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/count', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/cvd-chart', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/cvd-chart/{id}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/delete', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/devicedetails', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/devicedetails/get-by-refid/*', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18474,7 +18656,13 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/medical-review/pnc-history', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/medical-review/update-prescribed-facility', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/member-assessment-history', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/meta/get-ss-prefix', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/menu', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/menu/{role}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/meta-values', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/meta-values', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/meta-values/categories', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/meta-values/{id}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/meta/get-ss-prefix', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/ncd/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/ncd/date/update', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/ncd/details', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18530,6 +18718,8 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/referral-tickets', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/referral-tickets/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/referred-site-update', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/risk-bands', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/risk-bands/{domain}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/rx-buddy/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/rx-buddy/list', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/rx-buddy/update-followup', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18537,20 +18727,24 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/screening/dashboard-count', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/search', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/app-version', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/static-data/config-version', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/form-data', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/frequencies', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/static-data/get-meta-form', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/menu', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/menu', '{MULTI_DISTRICT_ADMIN,PROGRAM_ADMIN,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/meta-data', '{NURSE,SUPER_ADMIN,REGION_ADMIN,CHW}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/meta-data/tb', '{CHW,REGION_ADMIN,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/meta-data/users-and-facilities', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/set-meta-data-cache', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/static-data/user-data', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/summary-create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/symptom-values', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/symptom-values/types', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/symptom-values/{id}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/tb/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/tb/details', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/tele-support/patient-record', '{NURSE}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/timezone', '{HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/timezone', '{MULTI_DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/treatment-details', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/update', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/update-deceased', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18562,35 +18756,53 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/weight', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/weight/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/who-clinical-stage/create', '{REGION_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-builder/permissions', '{MULTI_DISTRICT_ADMIN,PROGRAM_ADMIN,REGION_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-builder/workflows', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/workflow-builder/workflows/{key}/details/draft', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('DELETE', '/workflow-builder/workflows/{key}/draft', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-builder/workflows/{key}/draft', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/workflow-builder/workflows/{key}/forms/{formType}/draft', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/workflow-builder/workflows/{key}/publish', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-builder/workflows/{key}/translations', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/workflow-builder/workflows/{key}/translations', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-builder/workflows/{key}/translations/export', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/workflow-builder/workflows/{key}/translations/import', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-builder/workflows/{key}/versions', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/workflow-builder/workflows/{key}/versions/{version}/restore', '{PROGRAM_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/workflow-rules', '{PROGRAM_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/workflow-rules/{workflow}', '{SUPER_ADMIN}', 'API_PERMISSION', 'SPICE_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REPORT_ADMIN,FACILITY_REPORT_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/', '{CHW,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,REPORT_ADMIN,FACILITY_REPORT_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/locked-users', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/activate-deactivate', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/add-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/add-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/organization/check-facility-name-unique', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/organization/check-postal-code-unique', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create-chiefdom', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create-country', '{SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create-district', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create-healthfacility', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/deactivate-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/organization/details', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/organization/details/*', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/create-healthfacility', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/deactivate-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/organization/details', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/organization/details/*', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/organizations-by-form-name/*', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/remove-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/organization/update', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/remove-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/organization/update', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/organization/update-country-display-values', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/update-healthfacility', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/update-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/update-healthfacility', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/organization/update-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/*', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/*/branches', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/*/districts', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/*/upazilas', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/activate-healthfacility-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/admin-users', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/activate-healthfacility-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/activate-user', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/admin-users', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/by-fhir-ids', '{NURSE}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/change-password', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/change-user-password', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/deactivate-healthfacility-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/details/*', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/change-password', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/change-user-password', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/deactivate-healthfacility-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/details/*', '{SUPER_ADMIN,REGION_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('DELETE', '/user/device-mapping/*', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/device-mapping/*', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/device-whitelist', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18598,11 +18810,15 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/user/device-whitelist/*', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/forgot-password/sms/{username}/{appType}', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/forgot-password/{username}/{appType}', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/get-by-tenants', '{INSIGHTS_SUPER_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/get-by-tenants', '{INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,MULTI_DISTRICT_ADMIN,INSIGHTS_USER,HEALTH_FACILITY_ADMIN,SUPER_ADMIN,DISTRICT_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/locked-users', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/offline-sync-details', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/peer-supervisor/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/peer-supervisors', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/profile', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/program-organizers-by-village-ids', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/peer-supervisors', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/peer-supervisors/chw-list', '{MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/profile', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,MULTI_DISTRICT_ADMIN,PROGRAM_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/program-organizers-by-village-ids', '{MULTI_DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/reassign-chw', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/reset-password/*', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/reset-password/sms/*', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/reset-password/sms/{url}', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18610,17 +18826,19 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/resync', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/user/resync', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/resync/list', '{SUPER_ADMIN,SUPER_USER}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/roles-list', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/shasthya-kormi/link-status', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/roles-list', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,INSIGHTS_DEVELOPER,INSIGHTS_SUPER_ADMIN,INSIGHTS_USER,MULTI_DISTRICT_ADMIN,PROGRAM_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/shasthya-kormi/link-status', '{MULTI_DISTRICT_ADMIN,HEALTH_FACILITY_ADMIN,DISTRICT_ADMIN,SUPER_ADMIN,REGION_ADMIN,CHIEFDOM_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/user/super-admin/remove/*', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/support', '{REGION_ADMIN,CHW,NURSE}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/tagged-branches', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/tagged-chiefdoms', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('GET', '/user/tagged-districts', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/tagged-users', '{CHIEFDOM_ADMIN,DISTRICT_ADMIN,FACILITY_REPORT_ADMIN,HEALTH_FACILITY_ADMIN,HF4_REPORT_USER,MULTI_DISTRICT_ADMIN,REGION_ADMIN,REPORT_ADMIN,REPORT_SUPER_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/tenant-peer-supervisors', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/terms-and-conditions/update', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/tenant-peer-supervisors', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/terms-and-conditions/update', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('PUT', '/user/terms-and-conditions/update', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/unlock', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update', '{MULTI_DISTRICT_ADMIN,SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update-active-status', '{SUPER_ADMIN,REGION_ADMIN,DISTRICT_ADMIN,CHIEFDOM_ADMIN,HEALTH_FACILITY_ADMIN,INSIGHTS_DEVELOPER,INSIGHTS_USER,INSIGHTS_SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update-branches', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update-culture', '{NURSE}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
@@ -18630,8 +18848,8 @@ INSERT INTO public.api_role_permission (method, api, roles, type, service_name, 
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update-password/{token}', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/update-upazilas', '{SUPER_ADMIN,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/user-villages/*', '{REGION_ADMIN,NURSE}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/validate-peer-supervisors', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/validate-phonenumber', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
-INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/validate-user', '{SUPER_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/validate-peer-supervisors', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/validate-phonenumber', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
+INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/validate-user', '{SUPER_ADMIN,MULTI_DISTRICT_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/verify-token/*', '{REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);
 INSERT INTO public.api_role_permission (method, api, roles, type, service_name, created_by, updated_by) VALUES ('POST', '/user/verify-token/{token}', '{CHW,REGION_ADMIN}', 'API_PERMISSION', 'USER_SERVICE', 1, 1) ON CONFLICT (api, service_name, method) DO UPDATE SET roles = ARRAY(SELECT DISTINCT r FROM unnest(public.api_role_permission.roles || EXCLUDED.roles) r ORDER BY r);

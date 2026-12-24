@@ -35,14 +35,14 @@ INSERT INTO public.menu (id, role_name, menu, meta, meta_forms, json_display_val
 -- Name: menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.menu_id_seq', 30, true);
+SELECT pg_catalog.setval('public.menu_id_seq', 31, true);
 
 
 --
 -- Name: role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.role_id_seq', 46, true);
+SELECT pg_catalog.setval('public.role_id_seq', 47, true);
 
 
 --

@@ -38,33 +38,33 @@ SET row_security = off;
 -- Data for Name: role; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.role (id, name, level, display_name, suite_access_name, group_name, created_by, updated_by, created_at, updated_at, is_active, is_deleted, app_types, geo_scope_level, is_chiefdom_scoped, is_non_community, is_telecounselor, is_hierarchy_visibility_scoped) VALUES
-	(7, 'COMMUNITY_HEALTH_PROMOTER', 40, 'Community Health Promoter', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(12, 'COMMUNITY_HEALTH_ASSISTANT', 40, 'Community Health Assistant', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(20, 'HEALTH_COACH', 40, 'Health Coach', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(21, 'HEALTH_SCREENER', 40, 'Health Screener', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(22, 'COUNSELOR', 40, 'Counselor', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(23, 'PROVIDER', 40, 'Provider', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(24, 'HRIO', 40, 'HRIO', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(25, 'LAB_TECHNICIAN', 40, 'Lab Technician', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(27, 'NUTRITIONIST', 40, 'Nutritionist', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(28, 'PHARMACIST', 40, 'Pharmacist', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(29, 'PHYSICIAN_PRESCRIBER', 40, 'Physician Prescriber', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false),
-	(30, 'RED_RISK_USER', 40, NULL, 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.role (id, name, level, display_name, suite_access_name, group_name, created_by, updated_by, created_at, updated_at, is_active, is_deleted, app_types, geo_scope_level, is_chiefdom_scoped, is_non_community, is_telecounselor, is_hierarchy_visibility_scoped, is_tele_support) VALUES
+	(7, 'COMMUNITY_HEALTH_PROMOTER', 40, 'Community Health Promoter', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(12, 'COMMUNITY_HEALTH_ASSISTANT', 40, 'Community Health Assistant', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(20, 'HEALTH_COACH', 40, 'Health Coach', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(21, 'HEALTH_SCREENER', 40, 'Health Screener', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(22, 'COUNSELOR', 40, 'Counselor', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(23, 'PROVIDER', 40, 'Provider', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(24, 'HRIO', 40, 'HRIO', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(25, 'LAB_TECHNICIAN', 40, 'Lab Technician', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(27, 'NUTRITIONIST', 40, 'Nutritionist', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(28, 'PHARMACIST', 40, 'Pharmacist', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(29, 'PHYSICIAN_PRESCRIBER', 40, 'Physician Prescriber', 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false),
+	(30, 'RED_RISK_USER', 40, NULL, 'mob', 'SPICE', 1, 1, '2026-11-05 00:00:00+00', '2026-11-05 00:00:00+00', false, true, '{COMMUNITY}', 'NONE', false, false, false, false, false) ON CONFLICT DO NOTHING;
 
 
 --
 -- Name: menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.menu_id_seq', 30, true);
+SELECT pg_catalog.setval('public.menu_id_seq', 31, true);
 
 
 --
 -- Name: role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.role_id_seq', 46, true);
+SELECT pg_catalog.setval('public.role_id_seq', 47, true);
 
 
 --
