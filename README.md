@@ -56,6 +56,14 @@ reporting depends on the ETL, which is not part of this set yet. A `reports` pro
 
 Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
 
+### FHIR identifier base URL
+
+Identifiers in the FHIR data are namespaced by `http://medtroniclabs.org/`. To use your own, set `IDENTIFIER_BASE_URL` (ending in `/`)
+in `.env` before the first start. Do not change it afterwards: stored identifiers keep the old value and searches stop matching them.
+
+The FHIR server's built-in `patient-id-search` and `pregnancy-extension-search` parameters still use `http://mdtlabs.com/`. The SPICE
+services do not call them; if you query them directly, they will not match your data.
+
 ### Seed sets (opt-in)
 
 A new database starts with the two system roles and the open URIs only. Load the reference set for the roles, API permissions, default

@@ -250,7 +250,7 @@ services:
     environment:
       <<: *service-env
       HAPI_SERVER_URL: http://fhirserver:8091/fhir/
-      HAPI_IDENTIFIER_URL: http://mdtlabs.com/
+      HAPI_IDENTIFIER_URL: ${IDENTIFIER_BASE_URL:-http://medtroniclabs.org/}
       CQL_SERVICE: http://cqlservice:8094
       SPICE_SERVICE: http://spiceservice:8087
       NOTIFICATION_SERVICE: http://notificationservice:8084
