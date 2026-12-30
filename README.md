@@ -86,6 +86,13 @@ Each file is one transaction. Load a set on a database that has not had it yet: 
 `seed/*.sql` are generated from the user-service migrations by `scripts/seed.sh generate` (needs Docker); run it again when a migration
 that adds reference data arrives from UHIS.
 
+### Terminology codes
+
+SNOMED CT codes are not included. The application records diagnoses, lab tests and medications by name without them.
+To add them you need a SNOMED CT licence (from your national release centre in a SNOMED International member country,
+otherwise from SNOMED International). Then put your codes in the `codes` column of the `meta_code_details` table, as
+`[{"code": "...", "system": "http://snomed.info/sct", "display": "..."}]`, matching rows by `name`.
+
 ## Versions
 
 | Component | Version | Set in |
