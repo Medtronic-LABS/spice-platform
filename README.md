@@ -3,7 +3,12 @@
 Build, deploy, seed-data and documentation for the SPICE backend. This repository is the home for everything that spans
 more than one service repository.
 
-**Status: work in progress.** Nothing here is ready to use yet.
+**Status: work in progress.** The stack runs from a fresh clone, and a nightly smoke test checks this. There is no
+release yet.
+
+- [Architecture](#architecture)
+- [Quickstart](#quickstart)
+- [Configuration](#password-hash-key)
 
 ## Repositories
 
@@ -20,41 +25,99 @@ more than one service repository.
 | [`spice-web`](https://github.com/Medtronic-LABS/spice-web) | Web application |
 | [`spice-mobile`](https://github.com/Medtronic-LABS/spice-mobile) | Android application |
 
-## Build everything
+## Architecture
 
-Needs JDK 25 and Maven 3.9 or newer.
-
-```bash
-git clone https://github.com/Medtronic-LABS/spice-platform.git
-cd spice-platform
-scripts/clone-all.sh          # clones the other repositories next to this one (--ssh for SSH)
-scripts/build-all.sh          # builds and installs the Java services, common-service first
+```mermaid
+flowchart LR
+  web[Web app] --> gw[Gateway, nginx]
+  mobile[Android app] --> gw
+  gw --> core[auth, user, admin and SPICE services]
+  gw --> sync[offline and notification services]
+  core --> pg[(PostgreSQL)]
+  core --> redis[(Redis)]
+  core --> mapper[FHIR mapper and CQL service]
+  sync --> mq[(RabbitMQ)]
+  mapper --> fhir[FHIR server, HAPI]
+  fhir --> fhirdb[(PostgreSQL, fhir_db)]
+  fhirdb -. reports profile .-> reports[Flatten engine and Metabase]
 ```
 
-`build-all.sh` skips tests by default. Options: `--with-tests`, and `--with-fhir-server` to also build the
-FHIR server (a HAPI fork with its own parent, so it is off by default; the `fhir` compose profile needs it). `spice-web` (Node) and
-`spice-mobile` (Android) are built in their own repositories.
+The gateway serves the web app and passes each API path (`/user-service/`, `/spice-service/` and so on) to its
+service. Only the gateway publishes a port (and Metabase, in the `reports` profile). The stack is split into Compose profiles:
 
-The root `pom.xml` is a plain aggregator over the sibling checkouts; the services keep their own poms.
+| Profile | Adds | Needed for |
+|---|---|---|
+| (core) | gateway with the web app, auth, user, admin and SPICE services, PostgreSQL, Redis | the web app |
+| `fhir` | FHIR server, FHIR mapper, CQL service | creating facilities and users, clinical data |
+| `sync` (needs `fhir`) | RabbitMQ, offline and notification services | the mobile app |
+| `reports` (needs `fhir`) | flatten engine and Metabase ([docs/reports.md](docs/reports.md)) | charts over the FHIR data |
 
-## Run the stack
+The user service's database migrations create the schema on first start. `spice-common-service` is a library the
+Java services share. `spice-cfr-service` is not part of the Compose stack.
 
-Needs Docker with Compose. Build the services first (the service Dockerfiles copy the built jars):
+## Quickstart
 
-```bash
-scripts/clone-all.sh
-scripts/build-all.sh --with-fhir-server      # leave the flag out if you only need the core profile
-scripts/init-env.sh                          # creates .env: asks for the super user's name and password, generates the keys (including the auth key pair in keys/auth)
-docker compose up --build                                  # core: web app, auth, user, admin and spice services
-docker compose --profile fhir up --build                   # adds the FHIR server, mapper and CQL service
-docker compose --profile fhir --profile sync up --build    # adds RabbitMQ, offline and notification services (mobile app)
-```
+You need Git, JDK 25, Maven 3.9 or newer, Docker with Compose, OpenSSL and Python 3. The first build takes a while:
+the whole run below takes 10 to 15 minutes on CI. While the repositories are private you also need access to them.
 
-The web app is then at http://localhost:8080; log in as the super user you gave `init-env.sh`. A new database has no accounts,
-menus or countries until you create or load them (see [seed/sample](seed/sample/README.md)). The `sync` profile needs `fhir`. There is no reporting profile:
-reporting depends on the ETL, which is not part of this set yet. A `reports` profile (the FHIR data flattened into Postgres tables, with Metabase) is described in [docs/reports.md](docs/reports.md) (#77).
+1. Clone and build. The service images copy the built jars.
 
-Sample data (locations, facilities and users) is in [seed/sample](seed/sample/README.md).
+   ```bash
+   git clone https://github.com/Medtronic-LABS/spice-platform.git
+   cd spice-platform
+   scripts/clone-all.sh                        # clones the other repositories next to this one (--ssh for SSH)
+   scripts/build-all.sh --with-fhir-server
+   ```
+
+2. Create `.env` and the keys. It asks for the super user's name and password.
+
+   ```bash
+   scripts/init-env.sh
+   ```
+
+3. Start the stack.
+
+   ```bash
+   docker compose --profile fhir --profile sync up --build -d --wait --wait-timeout 900
+   ```
+
+4. Load the roles, menus and country data (a new database has none), then clear the role cache so the new roles
+   are seen.
+
+   ```bash
+   scripts/seed.sh load reference africa bangladesh
+   docker compose exec -T redis redis-cli eval "for _,k in ipairs(redis.call('keys','*')) do if not string.find(k,'spice:login',1,true) then redis.call('del',k) end end return 1" 0
+   ```
+
+5. Optional: add sample locations, facilities and users ([details](seed/sample/README.md)).
+
+   ```bash
+   pip install requests
+   export SPICE_USERNAME='<super user name>' SPICE_PASSWORD='<its password>'
+   export SPICE_SALT="$(sed -n 's/^PASSWORD_HASH_KEY=//p' .env)"
+   python3 scripts/smoke_test.py upload
+   python3 seed/sample/load_sample_data.py
+   python3 scripts/smoke_test.py check
+   ```
+
+Open http://localhost:8080 and sign in as the super user. Stop with `docker compose --profile fhir --profile sync down`
+(add `-v` to delete the data).
+
+### Build options
+
+`build-all.sh` skips tests by default; add `--with-tests` to run them. The FHIR server is a HAPI fork with its own
+parent, so it is only built with `--with-fhir-server`; leave that out if you only run the core profile. `spice-web` is
+built as part of the gateway image and `spice-mobile` in its own repository. The root `pom.xml` is a plain aggregator
+over the sibling checkouts; the services keep their own poms.
+
+## Password hash key
+
+`init-env.sh` writes `PASSWORD_HASH_KEY` to `.env`: a new random value for each install, or the one you pass in. The web
+and mobile apps hash each password with this key before sending it, so stored passwords depend on it.
+
+- Keep `.env` safe and backed up. Once users exist, the key cannot change: their passwords would stop working.
+- The web app gets the key when its image is built. A mobile build needs the same value.
+- To reuse a key, for example one a mobile build already has, run `PASSWORD_HASH_KEY=<key> scripts/init-env.sh`.
 
 ### FHIR identifier base URL
 
@@ -68,7 +131,8 @@ services do not call them; if you query them directly, they will not match your 
 
 A new database starts with the two system roles and the open URIs only. Load the reference set for the roles, API permissions, default
 menus, workflows, form metadata and medical lookups that are not tied to a programme. Role names are hard-coded in the services, so
-each programme's roles, menus and permissions are a separate set, loaded after `reference` in any order:
+each programme's roles, menus and permissions are a separate set, loaded after `reference`. `bangladesh` also needs
+`africa` loaded before it (#69):
 
 | Set | Holds |
 |---|---|
@@ -78,8 +142,8 @@ each programme's roles, menus and permissions are a separate set, loaded after `
 | `sierra-leone` | Sierra Leone role names, their permissions and one menu (the migrations hold no role rows for them) |
 
 ```bash
-scripts/seed.sh load reference
-scripts/seed.sh load bangladesh      # for a Bangladesh deployment; add africa or sierra-leone the same way
+scripts/seed.sh load reference africa bangladesh   # Bangladesh
+scripts/seed.sh load reference sierra-leone        # Sierra Leone
 ```
 
 Each file is one transaction. Load a set on a database that has not had it yet: it skips rows that already exist and merges API permission roles, but it deletes a role or menu row that a newer migration created under another id. Sign out and in again afterwards.
@@ -112,15 +176,8 @@ Policy:
 - **Java: LTS releases only.** A bump changes the `pom.xml` files, every CI workflow and this table in the same pull request.
 - **Patch updates** (Spring Boot 3.5.x, HAPI patch releases) go in as needed. **Minor and major updates** get an issue first.
 - **CI is the reference.** If this table and a workflow disagree, fix the table.
-- The services depend on `com.mdtlabs.coreplatform:common-service:0.0.2-SNAPSHOT`, which the aggregator
+- The services depend on `com.mdtlabs.coreplatform:common-service:0.1.0`, which the aggregator
   builds from source. Tagged releases of common-service are published separately (see its README).
-
-## Planned contents
-
-- One `docker-compose` file for the full stack
-- Key generation script
-- Seed data: reference data and synthetic sample data
-- Quickstart and documentation
 
 `ci-templates/` holds the shared GitHub Actions workflow templates.
 
