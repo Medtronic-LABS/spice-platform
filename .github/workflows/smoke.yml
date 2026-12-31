@@ -45,7 +45,7 @@ jobs:
         run: |
           [ -n "$GH_TOKEN" ] || { echo "Secret SPICE_REPOS_TOKEN (read access to the Medtronic-LABS spice-* repositories) is not set." >&2; exit 1; }
           for repo in spice-common-service spice-user-service spice-service spice-notification-service \
-                      spice-offline-service spice-cfr-service spice-fhir-mapper spice-fhir-server spice-web; do
+                      spice-offline-service spice-fhir-mapper spice-fhir-server spice-web; do
             git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/Medtronic-LABS/${repo}.git" "$repo"
             git -C "$repo" remote set-url origin "https://github.com/Medtronic-LABS/${repo}.git"
           done
