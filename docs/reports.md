@@ -1,6 +1,6 @@
 # Reports: flatten FHIR data and chart it in Metabase
 
-Status: **the profile, indexes, views and a starter dashboard are in; CI and the care-cascade views are still to do.** Tracked in [#77](https://github.com/Medtronic-LABS/spice-platform/issues/77).
+Status: **the profile, indexes, views and a starter dashboard are in; CI and the care-cascade views are still to do.** Tracked in [#55](https://github.com/Medtronic-LABS/spice-platform/issues/55).
 This page records what a proof of concept showed, which the `reports` compose profile is built on, and how to run the profile.
 
 ## The pattern
@@ -63,7 +63,7 @@ Where the project stands, from the maintainers' own repositories:
 
 | Pitfall | What to do |
 |---|---|
-| The identifier base URL differs between deployments, so a ViewDefinition that hard-codes it returns nulls | Match identifier systems by suffix (`system.endsWith('encounter-type')`). Related: #49 |
+| The identifier base URL differs between deployments, so a ViewDefinition that hard-codes it returns nulls | Match identifier systems by suffix (`system.endsWith('encounter-type')`). Related: #37 |
 | A resource whose current version row is missing from `hfj_res_ver` is skipped by the direct database read | Ship a pre-check query that counts them, and report the count |
 | Deleted resources must not appear, and incremental loads must carry deletes | Use the engine's incremental mode and test deletes |
 | Some encounters have an epoch-zero (1969) start date | Filter or flag them in the views that chart over time |

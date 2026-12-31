@@ -132,7 +132,7 @@ services do not call them; if you query them directly, they will not match your 
 A new database starts with the two system roles and the open URIs only. Load the reference set for the roles, API permissions, default
 menus, workflows, form metadata and medical lookups that are not tied to a programme. Role names are hard-coded in the services, so
 each programme's roles, menus and permissions are a separate set, loaded after `reference`. `bangladesh` also needs
-`africa` loaded before it (#69):
+`africa` loaded before it (#51):
 
 | Set | Holds |
 |---|---|
