@@ -83,6 +83,8 @@ services:
     environment:
       <<: *service-env
       APP_VERSION: ${APP_VERSION:-0.0.0}
+      # Serves /v3/api-docs (to signed-in callers only); off unless you ask, e.g. to export the API reference.
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
       # A new database has no accounts: user-service creates these two on first start (scripts/init-env.sh fills them in).
       SUPER_USER_NAME: ${SUPER_USER_NAME:-}
       SUPER_USER_PASSWORD: ${SUPER_USER_PASSWORD:-}

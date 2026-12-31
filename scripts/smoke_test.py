@@ -3,6 +3,7 @@
 
   scripts/smoke_test.py upload   upload seed/sample/locations.xlsx (the sample loader needs the locations first)
   scripts/smoke_test.py check    log in as the sample users and call the main APIs; exit 1 if any check fails
+  scripts/smoke_test.py spec F   save the user-service OpenAPI spec to file F (needs SWAGGER_ENABLED=true)
 
 Environment:
   SPICE_URL        gateway address, default http://localhost:8080
@@ -17,6 +18,7 @@ so they do not depend on the amount of sample data.
 """
 import hashlib
 import hmac
+import json
 import os
 import sys
 from pathlib import Path
@@ -98,6 +100,20 @@ def upload_locations():
     print("locations uploaded")
 
 
+def export_spec(out):
+    c = login(need("SPICE_USERNAME"), need("SPICE_PASSWORD"), "web", need("SPICE_SALT"))
+    if not c:
+        sys.exit("admin login failed")
+    r = c.call("GET", "/user-service/v3/api-docs")
+    spec = r.json() if r.status_code == 200 else {}
+    if not spec.get("paths"):
+        sys.exit(f"no spec: HTTP {r.status_code} {r.text[:200]}")
+    # The generated server is the container's own address; readers need their gateway and the service prefix.
+    spec["servers"] = [{"url": "https://{host}/user-service", "variables": {"host": {"default": "localhost:8080"}}}]
+    Path(out).write_text(json.dumps(spec, indent=2))
+    print(f"{len(spec['paths'])} paths saved to {out}")
+
+
 def run_checks():
     salt = need("SPICE_SALT")
     admin = login(need("SPICE_USERNAME"), need("SPICE_PASSWORD"), "web", salt)
@@ -146,6 +162,8 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "upload":
         upload_locations()
+    elif mode == "spec" and len(sys.argv) > 2:
+        export_spec(sys.argv[2])
     elif mode == "check":
         sys.exit(run_checks())
     else:
