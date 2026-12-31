@@ -3,7 +3,7 @@
 
   scripts/smoke_test.py upload   upload seed/sample/locations.xlsx (the sample loader needs the locations first)
   scripts/smoke_test.py check    log in as the sample users and call the main APIs; exit 1 if any check fails
-  scripts/smoke_test.py spec F   save the user-service OpenAPI spec to file F (needs SWAGGER_ENABLED=true)
+  scripts/smoke_test.py spec DIR save each service's OpenAPI spec into DIR (needs SWAGGER_ENABLED=true and the fhir and sync profiles)
 
 Environment:
   SPICE_URL        gateway address, default http://localhost:8080
@@ -29,6 +29,16 @@ BASE = os.environ.get("SPICE_URL", "http://localhost:8080").rstrip("/")
 SAMPLE = Path(__file__).resolve().parent.parent / "seed" / "sample"
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "Spice@2026demo")
 failures = []
+# Published spec name -> (gateway prefix, path of the document in the service).
+SPECS = {
+    "spice-user-service": ("user-service", "/v3/api-docs"),
+    "spice-admin-service": ("admin-service", "/admin/swagger-ui/v3/api-docs"),
+    "spice-service": ("spice-service", "/spice/swagger-ui/v3/api-docs"),
+    "spice-cql-service": ("cql-service", "/cql/swagger-ui/v3/api-docs"),
+    "spice-fhir-mapper": ("fhir-mapper", "/fhir/swagger-ui/v3/api-docs"),
+    "spice-notification-service": ("notification-service", "/v3/api-docs"),
+    "spice-offline-service": ("offline-service", "/v3/api-docs"),
+}
 
 
 def need(name):
@@ -100,18 +110,24 @@ def upload_locations():
     print("locations uploaded")
 
 
-def export_spec(out):
+def export_specs(out_dir):
     c = login(need("SPICE_USERNAME"), need("SPICE_PASSWORD"), "web", need("SPICE_SALT"))
     if not c:
         sys.exit("admin login failed")
-    r = c.call("GET", "/user-service/v3/api-docs")
-    spec = r.json() if r.status_code == 200 else {}
-    if not spec.get("paths"):
-        sys.exit(f"no spec: HTTP {r.status_code} {r.text[:200]}")
-    # The generated server is the container's own address; readers need their gateway and the service prefix.
-    spec["servers"] = [{"url": "https://{host}/user-service", "variables": {"host": {"default": "localhost:8080"}}}]
-    Path(out).write_text(json.dumps(spec, indent=2))
-    print(f"{len(spec['paths'])} paths saved to {out}")
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, (prefix, path) in SPECS.items():
+        r = c.call("GET", f"/{prefix}{path}")
+        try:
+            spec = r.json() if r.status_code == 200 else {}
+        except ValueError:
+            spec = {}
+        if not spec.get("paths"):
+            sys.exit(f"no spec for {name}: HTTP {r.status_code} {r.text[:200]}")
+        # The generated server is the container's own address; readers need their gateway and the service prefix.
+        spec["servers"] = [{"url": f"https://{{host}}/{prefix}", "variables": {"host": {"default": "localhost:8080"}}}]
+        (out / f"{name}.json").write_text(json.dumps(spec, indent=2))
+        print(f"{name}: {len(spec['paths'])} paths")
 
 
 def run_checks():
@@ -163,7 +179,7 @@ if __name__ == "__main__":
     if mode == "upload":
         upload_locations()
     elif mode == "spec" and len(sys.argv) > 2:
-        export_spec(sys.argv[2])
+        export_specs(sys.argv[2])
     elif mode == "check":
         sys.exit(run_checks())
     else:

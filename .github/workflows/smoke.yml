@@ -97,17 +97,19 @@ jobs:
         run: python3 scripts/smoke_test.py check
 
       # Runs only after the smoke test passed, and publishes only from main once the token and organisation are set.
-      - name: Export the API spec
+      - name: Export the API specs
         working-directory: spice-platform
-        run: python3 scripts/smoke_test.py spec "${RUNNER_TEMP}/user-service.json"
+        run: python3 scripts/smoke_test.py spec "${RUNNER_TEMP}/specs"
 
-      - name: Publish the API spec to GitBook
+      - name: Publish the API specs to GitBook
         if: github.ref == 'refs/heads/main' && vars.GITBOOK_ORGANIZATION_ID != ''
         env:
           GITBOOK_TOKEN: ${{ secrets.GITBOOK_TOKEN }}
-        run: >-
-          npx -y @gitbook/cli@0.34.11 openapi publish --spec spice-user-service
-          --organization "${{ vars.GITBOOK_ORGANIZATION_ID }}" "${RUNNER_TEMP}/user-service.json"
+        run: |
+          for spec in "${RUNNER_TEMP}"/specs/*.json; do
+            npx -y @gitbook/cli@0.34.11 openapi publish --spec "$(basename "$spec" .json)" \
+              --organization "${{ vars.GITBOOK_ORGANIZATION_ID }}" "$spec"
+          done
 
       - name: Service logs
         if: failure()
