@@ -41,7 +41,7 @@ jobs:
       - name: Check out the other repositories
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.SPICE_REPOS_TOKEN }}
+          GH_TOKEN: ${{ secrets.SPICE_REPOS_TOKEN || github.token }}
         run: |
           [ -n "$GH_TOKEN" ] || { echo "Secret SPICE_REPOS_TOKEN (read access to the Medtronic-LABS spice-* repositories) is not set." >&2; exit 1; }
           for repo in spice-common-service spice-user-service spice-service spice-notification-service \
