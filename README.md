@@ -16,7 +16,7 @@ release yet.
 |---|---|
 | [`spice-common-service`](https://github.com/Medtronic-LABS/spice-common-service) | Shared Java library used by the backend services |
 | [`spice-user-service`](https://github.com/Medtronic-LABS/spice-user-service) | User and authentication services |
-| [`spice-service`](https://github.com/Medtronic-LABS/spice-service) | Core, admin and CQL services |
+| [`spice-service`](https://github.com/Medtronic-LABS/spice-service) | Core and admin services |
 | [`spice-notification-service`](https://github.com/Medtronic-LABS/spice-notification-service) | Notifications |
 | [`spice-offline-service`](https://github.com/Medtronic-LABS/spice-offline-service) | Offline sync |
 | [`spice-cfr-service`](https://github.com/Medtronic-LABS/spice-cfr-service) | Reporting service |
@@ -35,7 +35,7 @@ flowchart LR
   gw --> sync[offline and notification services]
   core --> pg[(PostgreSQL)]
   core --> redis[(Redis)]
-  core --> mapper[FHIR mapper and CQL service]
+  core --> mapper[FHIR mapper]
   sync --> mq[(RabbitMQ)]
   mapper --> fhir[FHIR server, HAPI]
   fhir --> fhirdb[(PostgreSQL, fhir_db)]
@@ -48,7 +48,7 @@ service. Only the gateway publishes a port (and Metabase, in the `reports` profi
 | Profile | Adds | Needed for |
 |---|---|---|
 | (core) | gateway with the web app, auth, user, admin and SPICE services, PostgreSQL, Redis | the web app |
-| `fhir` | FHIR server, FHIR mapper, CQL service | creating facilities and users, clinical data |
+| `fhir` | FHIR server, FHIR mapper | creating facilities and users, clinical data |
 | `sync` (needs `fhir`) | RabbitMQ, offline and notification services | the mobile app |
 | `reports` (needs `fhir`) | flatten engine and Metabase ([docs/reports.md](docs/reports.md)) | charts over the FHIR data |
 

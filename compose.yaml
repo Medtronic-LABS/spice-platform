@@ -7,7 +7,7 @@
 #
 # Only the gateway publishes a port.
 #
-# Profiles (add with --profile NAME): fhir (FHIR server, mapper, CQL: facilities and users) and sync (RabbitMQ,
+# Profiles (add with --profile NAME): fhir (FHIR server, mapper: facilities and users) and sync (RabbitMQ,
 # offline-service, notification-service: the mobile app); sync needs fhir. There is no reporting profile: reporting
 # depends on the ETL, which is not part of this set yet.
 name: spice
@@ -222,29 +222,6 @@ services:
       - fhirserver
     entrypoint: ["sh", "-c", "until code=$$(curl -s -o /dev/null -w '%{http_code}' http://fhirserver:8091/fhir/metadata); [ \"$$code\" = 200 ] || [ \"$$code\" = 401 ]; do sleep 5; done"]
 
-  cqlservice:
-    profiles: ["fhir"]
-    build:
-      context: ../spice-service/cql-service
-    environment:
-      <<: *service-env
-      HAPI_SERVER_URL: http://fhirserver:8091/fhir/
-      CQL_PATH: /cql
-      VALUESET_PATH: /valueset
-    volumes:
-      - cql:/cql
-      - valueset:/valueset
-    depends_on:
-      <<: *depends-on-data
-      fhirserver-ready:
-        condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8094 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3"]
-      interval: 10s
-      timeout: 5s
-      retries: 18
-      start_period: 40s
-
   fhirmapper:
     profiles: ["fhir"]
     build:
@@ -253,7 +230,6 @@ services:
       <<: *service-env
       HAPI_SERVER_URL: http://fhirserver:8091/fhir/
       HAPI_IDENTIFIER_URL: ${IDENTIFIER_BASE_URL:-http://medtroniclabs.org/}
-      CQL_SERVICE: http://cqlservice:8094
       SPICE_SERVICE: http://spiceservice:8087
       NOTIFICATION_SERVICE: http://notificationservice:8084
       SMART_ANC_ENABLED: "false"
@@ -336,7 +312,6 @@ services:
       context: ../spice-offline-service
     environment:
       <<: *service-env
-      CQL_SERVICE: http://cqlservice:8094
       SPICE_SERVICE: http://spiceservice:8087
       RABBIT_MQ_HOST: rabbitmq
       RABBIT_MQ_PORT: "5672"
@@ -463,6 +438,4 @@ volumes:
   postgres_data:
   redis_data:
   reports_data:
-  cql:
-  valueset:
   rabbitmq_data:

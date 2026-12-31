@@ -34,7 +34,6 @@ SPECS = {
     "spice-user-service": ("user-service", "/v3/api-docs"),
     "spice-admin-service": ("admin-service", "/admin/swagger-ui/v3/api-docs"),
     "spice-service": ("spice-service", "/spice/swagger-ui/v3/api-docs"),
-    "spice-cql-service": ("cql-service", "/cql/swagger-ui/v3/api-docs"),
     "spice-fhir-mapper": ("fhir-mapper", "/fhir/swagger-ui/v3/api-docs"),
     "spice-notification-service": ("notification-service", "/v3/api-docs"),
     "spice-offline-service": ("offline-service", "/v3/api-docs"),
