@@ -14,6 +14,8 @@ ENV REACT_APP_BASE_URL=$REACT_APP_BASE_URL \
     REACT_APP_COMMIT_URL_TEMPLATE=$REACT_APP_COMMIT_URL_TEMPLATE \
     REACT_APP_REPO_NAMES=$REACT_APP_REPO_NAMES
 RUN npm run build
+# The app reads its settings from /config.json when it loads, not from the build.
+RUN node -e 'const c=Object.fromEntries(Object.entries(process.env).filter(([k])=>k.startsWith("REACT_APP_")));require("fs").writeFileSync("build/config.json",JSON.stringify(c))'
 
 FROM nginx:1.31-alpine
 COPY --from=build /app/build /usr/share/nginx/html
