@@ -3,8 +3,7 @@
 Build, deploy, seed-data and documentation for the SPICE backend. This repository is the home for everything that spans
 more than one service repository.
 
-**Status: work in progress.** The stack runs from a fresh clone, and a nightly smoke test checks this. There is no
-release yet.
+**Status: work in progress.** The stack runs from a fresh clone, and a nightly smoke test checks this.
 
 - [Architecture](#architecture)
 - [Quickstart](#quickstart)
@@ -57,7 +56,7 @@ Java services share. The reporting service (`cfr-service`) and the ETL that fill
 ## Quickstart
 
 You need Git, JDK 25, Maven 3.9 or newer, Docker with Compose, OpenSSL and Python 3. The first build takes a while:
-the whole run below takes 10 to 15 minutes on CI. While the repositories are private you also need access to them.
+the whole run below takes 10 to 15 minutes on CI.
 
 1. Clone and build. The service images copy the built jars.
 
@@ -67,6 +66,9 @@ the whole run below takes 10 to 15 minutes on CI. While the repositories are pri
    scripts/clone-all.sh                        # clones the other repositories next to this one (--ssh for SSH)
    scripts/build-all.sh --with-fhir-server
    ```
+
+   To build a release instead of the latest `main`, check out its tag here and fetch the same tag for the others:
+   `git checkout <tag> && SPICE_REF=<tag> scripts/clone-all.sh`.
 
 2. Create `.env` and the keys. It asks for the super user's name and password.
 
