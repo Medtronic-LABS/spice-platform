@@ -422,6 +422,9 @@ services:
       args:
         REACT_APP_BASE_URL: ${PUBLIC_URL:-http://localhost:8080}
         REACT_APP_PASSWORD_HASH_KEY: ${PASSWORD_HASH_KEY:-}
+        # Commit links on the Info page. A fork points these at its own repositories; an empty template turns the links off.
+        REACT_APP_COMMIT_URL_TEMPLATE: ${COMMIT_URL_TEMPLATE-https://github.com/Medtronic-LABS/{repo}/commit/{commit}}
+        REACT_APP_REPO_NAMES: ${REPO_NAMES:-admin-service=spice-service,auth-service=spice-user-service,fhir-mapper=spice-fhir-mapper,fhir-server=spice-fhir-server,notification-service=spice-notification-service,offline-service=spice-offline-service,spice-service=spice-service,spice-web=spice-web,user-service=spice-user-service}
     ports:
       - "${GATEWAY_PORT:-8080}:80"
     depends_on:
