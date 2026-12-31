@@ -24,7 +24,6 @@
 		<module>../spice-service</module>
 		<module>../spice-notification-service</module>
 		<module>../spice-offline-service</module>
-		<module>../spice-cfr-service</module>
 		<module>../spice-fhir-mapper</module>
 	</modules>
 </project>

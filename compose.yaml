@@ -141,7 +141,7 @@ services:
       FHIR_SERVICE: http://fhirmapper:8092
       NOTIFICATION_SERVICE: http://notificationservice:8084
       OFFLINE_SERVICE: http://offlineservice:8093
-      # cfr-service is not part of this stack: the Tele Support dashboard counts need it, nothing else here does.
+      # cfr-service is not published: the Tele Support dashboard counts need it, nothing else here does.
       CFR_SERVICE: ${CFR_SERVICE:-http://cfrservice:8050}
       # Unset placeholders in the service's config stop it at start-up; none of these is used here (cloud storage settings).
       AWS_ENVIRONMENT: ""

@@ -19,7 +19,6 @@ release yet.
 | [`spice-service`](https://github.com/Medtronic-LABS/spice-service) | Core and admin services |
 | [`spice-notification-service`](https://github.com/Medtronic-LABS/spice-notification-service) | Notifications |
 | [`spice-offline-service`](https://github.com/Medtronic-LABS/spice-offline-service) | Offline sync |
-| [`spice-cfr-service`](https://github.com/Medtronic-LABS/spice-cfr-service) | Reporting service |
 | [`spice-fhir-mapper`](https://github.com/Medtronic-LABS/spice-fhir-mapper) | Maps SPICE data to FHIR |
 | [`spice-fhir-server`](https://github.com/Medtronic-LABS/spice-fhir-server) | FHIR server (HAPI-based) |
 | [`spice-web`](https://github.com/Medtronic-LABS/spice-web) | Web application |
@@ -53,7 +52,7 @@ service. Only the gateway publishes a port (and Metabase, in the `reports` profi
 | `reports` (needs `fhir`) | flatten engine and Metabase ([docs/reports.md](docs/reports.md)) | charts over the FHIR data |
 
 The user service's database migrations create the schema on first start. `spice-common-service` is a library the
-Java services share. `spice-cfr-service` is not part of the Compose stack.
+Java services share. The reporting service (`cfr-service`) and the ETL that fills its tables are not published yet, so the web app's Tele Support dashboard does not work on this stack.
 
 ## Quickstart
 
@@ -161,7 +160,7 @@ otherwise from SNOMED International). Then put your codes in the `codes` column 
 
 | Component | Version | Set in |
 |---|---|---|
-| Java services (common, user, spice, notification, offline, cfr, fhir-mapper) | Java 25, Spring Boot 3.5.16, Maven 3.9+ | each repo's `pom.xml` parent |
+| Java services (common, user, spice, notification, offline, fhir-mapper) | Java 25, Spring Boot 3.5.16, Maven 3.9+ | each repo's `pom.xml` parent |
 | `spice-fhir-server` | Java 25, HAPI FHIR 8.10.0 (its own parent) | its `pom.xml` |
 | `spice-mobile` | JDK 21 to build | `.github/workflows/ci.yml` |
 | `spice-web` | Node 22 in CI | `.github/workflows/ci.yml` |

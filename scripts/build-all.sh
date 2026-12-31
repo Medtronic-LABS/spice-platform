@@ -18,7 +18,7 @@ for flag in "$@"; do
 done
 
 for repo in spice-common-service spice-user-service spice-service spice-notification-service \
-            spice-offline-service spice-cfr-service spice-fhir-mapper; do
+            spice-offline-service spice-fhir-mapper; do
   if [[ ! -d "${workspace}/${repo}" ]]; then
     echo "${repo} not found next to spice-platform. Run scripts/clone-all.sh first." >&2
     exit 1

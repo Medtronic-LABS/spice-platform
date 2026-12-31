@@ -6,7 +6,7 @@ set -euo pipefail
 ORG="${SPICE_GITHUB_ORG:-Medtronic-LABS}"
 REPOS=(
   spice-common-service spice-user-service spice-service spice-notification-service
-  spice-offline-service spice-cfr-service spice-fhir-mapper spice-fhir-server
+  spice-offline-service spice-fhir-mapper spice-fhir-server
   spice-web spice-mobile
 )
 
